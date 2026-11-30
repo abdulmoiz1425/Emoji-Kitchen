@@ -1308,8 +1308,8 @@ COMBO_PAGE_TEXT = {
     '/emoji-combos/funny/': ('Funny Emoji Combos to Copy & Paste: Reactions & Memes',
                              'Copy and paste funny emoji combos for reactions, jokes, memes and group chats. Pick a playful set that fits the tone of your message and the moment.',
                              'Funny emoji combos bring faces, objects, animals and symbols together to make a reaction more playful.'),
-    '/emoji-combos/pink/': ('Pink Emoji Combos to Copy & Paste: Hearts, Bows, Flowers',
-                            'Copy and paste pink emoji combos made of hearts, bows, flowers and pastel symbols for bios, captions, profiles and messages. Tap Copy to use one.',
+    '/emoji-combos/pink/': ('Pink Emoji Combos + Every Pink Emoji to Copy & Paste',
+                            'Copy and paste pink emoji combos and single pink emojis 🩷🎀🌸 for bios, captions and chats, with baby pink, pink and white, cute and aesthetic sets.',
                             'Pink emoji combos bring together hearts, flowers, bows, ribbons and other symbols that suit a pink or pastel visual theme.'),
 }
 GUIDES = {   # page -> the guide the document adds before the FAQs
@@ -6708,3 +6708,38 @@ class ReadyMadeDecannibalizeTests(PageTestCase):
     def test_meta_is_not_shared_with_the_hub(self):
         self.assertNotEqual(self.parse(READY_MADE).meta['description'], self.parse('/emoji-combos/').meta['description'])
         self.assertNotEqual(_clean(self.parse(READY_MADE).title), _clean(self.parse('/emoji-combos/').title))
+
+
+# ── Spec 2026-11-30: pink and friendship combo pages (snippet + search intent) ──
+
+class PinkFriendshipCtrTests(PageTestCase):
+    PINK = '/emoji-combos/pink/'
+    FRIENDS = '/emoji-combos/friendship/'
+
+    def test_pink_has_a_single_pink_emoji_section_outside_the_combos_array(self):
+        html = self.fetch(self.PINK)
+        page = self.parse(self.PINK)
+        self.assertIn('<h2 id="all-pink-emojis">All Pink Emojis to Copy and Paste</h2>', html)
+        self.assertIn('href="#all-pink-emojis"', html)
+        self.assertLess(html.index('id="all-pink-emojis"'), html.index('<h2>Pink Emoji Sets</h2>'))
+        self.assertEqual(page.meta.get('og:title'), 'Pink Emoji Combos + Every Pink Emoji to Copy & Paste')
+        self.assertNotIn('🐽', combo_counts.template_sets('emoji_combos_pink.html'))
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+        self.assertIn('Which emojis are pink?', [q['name'] for q in faq['mainEntity']])
+        self.assertEqual(len(faq['mainEntity']), len(views.PINK_EMOJI_COMBOS_FAQS))
+
+    def test_friendship_snippet_filters_and_faq(self):
+        page = self.parse(self.FRIENDS)
+        html = self.fetch(self.FRIENDS)
+        self.assertEqual(_clean(page.title), 'Best Friend Emoji Combos to Copy & Paste: Bestie, BFF')
+        self.assertEqual(page.meta['description'],
+                         'Copy and paste friendship emoji combos for your best friend, bestie or friend group chat: '
+                         'sweet, funny, thank-you and long-distance sets for texts.')
+        self.assertEqual([_clean(h) for h in page.h1], ['Best Friend and Friendship Emoji Combos to Copy and Paste'])
+        self.assertIn('👯 Best friends', html)
+        self.assertIn('🍿 Friend group', html)
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+        names = [q['name'] for q in faq['mainEntity']]
+        self.assertEqual(len(names), 5)
+        self.assertIn('What is a good emoji combo for a friend group?', names)
+        self.assertNotIn('Do these work in WhatsApp and Instagram?', names)

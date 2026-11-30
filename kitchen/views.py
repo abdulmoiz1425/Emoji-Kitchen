@@ -502,6 +502,10 @@ PINK_EMOJI_COMBOS_FAQS = [
         'question': 'When should I use pink emoji combos?',
         'answer': 'Pink sets fit aesthetic bios, soft captions, and colour-matched profile accents. Shorter sequences read better in usernames; preview colours because platforms draw pink symbols differently.',
     },
+    {
+        'question': 'Which emojis are pink?',
+        'answer': 'Common pink emojis include 🩷 pink heart, 💗 growing heart, 💖 sparkling heart, 🎀 ribbon, 🌸 cherry blossom, 🌷 tulip, 🦩 flamingo and 🐷 pig face. Platforms draw their own artwork, so the shade varies by device.',
+    },
 ]
 
 

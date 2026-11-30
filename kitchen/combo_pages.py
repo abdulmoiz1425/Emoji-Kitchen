@@ -222,18 +222,18 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
  'friendship': {'slug': 'friendship',
                 'label': 'Friendship',
                 'badge': '🫶 Friendship Emoji Combos',
-                'title': 'Friendship Emoji Combos to Copy & Paste for Besties',
-                'meta': 'Copy and paste friendship emoji combos for best friends, group chats and long-distance '
-                        'friends: sweet, thank-you and funny sets for texts and captions.',
-                'h1': 'Friendship Emoji Combos to Copy and Paste',
+                'title': 'Best Friend Emoji Combos to Copy & Paste: Bestie, BFF',
+                'meta': 'Copy and paste friendship emoji combos for your best friend, bestie or friend group chat: '
+                        'sweet, funny, thank-you and long-distance sets for texts.',
+                'h1': 'Best Friend and Friendship Emoji Combos to Copy and Paste',
                 'intro': ['Friendship emoji combos cover the things friends actually say: you matter to me, I am '
                           'here, thank you, and I cannot believe you did that. Tap Copy on a set and paste it into a '
                           'text, a caption or a group chat.',
-                          'The sets are split by situation: besties, group chats, friends who live far away, '
-                          'thank-you messages and chaotic-duo jokes. Friends often pick one matching set to use '
+                          'The sets are split by situation: besties and BFFs, friend group chats, friends who live '
+                          'far away, thank-you messages and chaotic-duo jokes. Friends often pick one matching set to use '
                           'together, which makes it feel like your own.'],
-                'filters': [('bestie', '👯 Besties'),
-                            ('group', '🍿 Group chat'),
+                'filters': [('bestie', '👯 Best friends'),
+                            ('group', '🍿 Friend group'),
                             ('far', '✈️ Long distance'),
                             ('thanks', '🙏 Thank you'),
                             ('funny', '😂 Funny')],
@@ -312,9 +312,10 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                          ('Can I use the same combo with my friends in a group chat?',
                           'Yes. A shared set works like a small sign for the group. Pick something short so it is '
                           'easy to type or paste.'),
-                         ('Do these work in WhatsApp and Instagram?',
-                          'They are text characters, so they paste into most chat and social apps. The look differs '
-                          'by app and device.'),
+                         ('What is a good emoji combo for a friend group?',
+                          'Pick one short set that fits what the group does together, such as 🍿🎬👯 for movie '
+                          'nights or 🙌🌟👯 for a squad. Paste it as the group name or at the end of plans so it '
+                          'becomes the group’s sign.'),
                          ('Is there a friendship mashup in Emoji Kitchen?',
                           'Some pairs exist, for example 🤗 + 💕, but not every pair is supported. Open the mixer, '
                           'choose two emojis and the preview shows whether the pair works.')],
