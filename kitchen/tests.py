@@ -416,7 +416,7 @@ class InternalLinkTests(PageTestCase):
             '/emoji-generator/': set(HUBS) - {'/emoji-generator/'},
             '/emoji-keyboard/': set(HUBS) - {'/emoji-keyboard/'},
             '/emoji-combos/': {'/', READY_MADE} | set(COMBOS) | set(MORE_COMBOS),
-            READY_MADE: {'/'} | set(COMBOS),
+            READY_MADE: {'/', '/emoji-combos/'} | set(COMBOS),
             '/blog/': set(POSTS),
         }
         for combo in COMBOS:
@@ -1293,9 +1293,9 @@ COMBO_PAGE_TEXT = {
     # path: (title, meta description, first sentence of the new introduction)
     '/emoji-combos/': (views.EMOJI_COMBOS_HUB_TITLE, views.EMOJI_COMBOS_HUB_META,
                        'Emoji combos are short rows of emojis that work together to say one thing'),
-    READY_MADE: ('Ready Made Emoji Combo: 100+ Sets to Copy & Paste',
-                       'Tap to copy 100+ emoji combos for bios, captions and chats: cute, aesthetic, love, funny and pink sets. Want an image? Mix emojis with Emoji Kitchen.',
-                       'Emoji combos are groups of two or more emoji characters used together to express a mood, topic or visual style.'),
+    READY_MADE: ('Ready Made Emoji Combo List: Search & Copy 100+ Sets',
+                       'Search and filter 100+ ready made emoji combo sets in one list, then tap Copy. Every cute, aesthetic, love, funny and pink set on the site is here.',
+                       'This is the full Ready Made Emoji Combo list: every copy-and-paste set from our theme pages, gathered in one place you can search and filter.'),
     '/emoji-combos/love/': ('Love Emoji Combos to Copy & Paste for Texts & Captions',
                             'Copy and paste love emoji combos with hearts, roses and soft faces for romantic texts, anniversaries, captions and bios. Tap Copy to use one.',
                             'Love emoji combos bring hearts, faces, flowers and other symbols together to add tone to a message.'),
@@ -4393,12 +4393,12 @@ class ComboCountsTests(SimpleTestCase):
 
     def test_ready_made_title_and_meta_use_a_number_only_when_the_count_supports_it(self):
         title, meta = views.ready_made_emoji_combo_copy(138)
-        self.assertTrue(title.startswith('Ready Made Emoji Combo: 100+ Sets'))
-        self.assertIn('Tap to copy 100+ emoji combos', meta)
+        self.assertTrue(title.startswith('Ready Made Emoji Combo List: Search & Copy 100+ Sets'))
+        self.assertIn('Search and filter 100+ ready made emoji combo sets', meta)
         title, meta = views.ready_made_emoji_combo_copy(99)
         self.assertIsNone(re.search(r'\d', title + meta))
-        self.assertTrue(title.startswith('Ready Made Emoji Combo: Sets to Copy & Paste'))
-        self.assertTrue(views.ready_made_emoji_combo_copy(250)[0].startswith('Ready Made Emoji Combo: 200+ '))
+        self.assertTrue(title.startswith('Ready Made Emoji Combo List: Search & Copy Sets'))
+        self.assertTrue(views.ready_made_emoji_combo_copy(250)[0].startswith('Ready Made Emoji Combo List: Search & Copy 200+ '))
         for count in (0, 99, 100, 250):
             title, meta = views.ready_made_emoji_combo_copy(count)
             self.assertLessEqual(len(title), 60, count)
@@ -4500,7 +4500,7 @@ class ComboCategoryPageTests(PageTestCase):
 
     def test_ready_made_page_is_titled_ready_made_emoji_combo(self):
         page = self.parse(READY_MADE)
-        self.assertEqual(page.h1, ['Ready Made Emoji Combo'])
+        self.assertEqual(page.h1, ['Ready Made Emoji Combo List'])
         self.assertIn('Ready Made Emoji Combo', _clean(page.title))
         self.assertEqual(page.canonical, COMBO_SITE + READY_MADE)
 
@@ -4588,8 +4588,8 @@ class ComboCategoryPageTests(PageTestCase):
         distinct = combo_counts.distinct_set_count('ready_made_emoji_combo.html')
         floor = combo_counts.floor_hundreds(distinct)
         self.assertGreaterEqual(floor, 100)
-        self.assertTrue(_clean(page.title).startswith(f'Ready Made Emoji Combo: {floor}+ '), page.title)
-        self.assertIn(f'copy {floor}+ emoji combos', page.meta['description'])
+        self.assertTrue(_clean(page.title).startswith(f'Ready Made Emoji Combo List: Search & Copy {floor}+ '), page.title)
+        self.assertIn(f'filter {floor}+ ready made emoji combo sets', page.meta['description'])
         self.assertEqual(re.findall(r'\d+', _clean(page.title)), [str(floor)])
         self.assertEqual(re.findall(r'\d+', page.meta['description']), [str(floor)])
         self.assertEqual(re.findall(r'\d+', page.h1[0]), [])
@@ -6695,3 +6695,16 @@ class ChristmasSeasonalPushTests(PageTestCase):
     def test_home_cute_and_aesthetic_link_to_the_christmas_page(self):
         for path in ['/', '/emoji-combos/cute/', '/emoji-combos/aesthetic/']:
             self.assertIn(self.PATH, [href for href, _text, _attrs in self.parse(path).body_links], path)
+
+
+# ── Spec 2026-11-26: /ready-made-emoji-combo/ stops competing with the hub ─────
+
+class ReadyMadeDecannibalizeTests(PageTestCase):
+    def test_h1_and_exact_match_link_back_to_the_hub(self):
+        page = self.parse(READY_MADE)
+        self.assertEqual([_clean(h) for h in page.h1], ['Ready Made Emoji Combo List'])
+        self.assertIn(('/emoji-combos/', 'emoji combos'), [(h, _clean(t)) for h, t, _a in page.body_links])
+
+    def test_meta_is_not_shared_with_the_hub(self):
+        self.assertNotEqual(self.parse(READY_MADE).meta['description'], self.parse('/emoji-combos/').meta['description'])
+        self.assertNotEqual(_clean(self.parse(READY_MADE).title), _clean(self.parse('/emoji-combos/').title))

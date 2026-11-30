@@ -959,10 +959,11 @@ def ready_made_emoji_combo_copy(count):
     """Title and meta for /ready-made-emoji-combo/. A '100+' style number is used only when the real count supports it."""
     floor = floor_hundreds(count)
     lead = f'{floor}+ ' if floor else ''
-    title = f'Ready Made Emoji Combo: {lead}Sets to Copy & Paste'
+    # Spec 2026-11-26: this page is the full searchable list; /emoji-combos/ owns "emoji combos".
+    title = f'Ready Made Emoji Combo List: Search & Copy {lead}Sets'
     meta = (
-        f'Tap to copy {lead}emoji combos for bios, captions and chats: cute, aesthetic, love, funny and pink sets. '
-        'Want an image? Mix emojis with Emoji Kitchen.'
+        f'Search and filter {lead}ready made emoji combo sets in one list, then tap Copy. '
+        'Every cute, aesthetic, love, funny and pink set on the site is here.'
     )
     return title, meta
 
