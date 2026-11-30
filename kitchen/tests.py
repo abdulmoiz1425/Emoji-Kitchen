@@ -2776,6 +2776,23 @@ class GoogleMessagesBlogSeedTests(TestCase):
         for slug in self.INBOUND:
             self.assertNotIn(self.MARKER, BlogPost.objects.get(slug=slug).content)
 
+    def test_snippet_and_quick_answer_spec_2026_11_24(self):
+        call_command('seed_google_messages_blog_post', '--apply', stdout=io.StringIO())
+        post = BlogPost.objects.get(slug=self.SLUG)
+        snippet = ('Send Emoji Kitchen stickers in Google Messages in seconds: tap a Gboard suggestion or attach a '
+                   'saved mashup. Fixes for missing or blurry stickers too.')
+        self.assertEqual(post.seo_title, 'Emoji Kitchen in Google Messages: Send Mashups & Fix Issues')
+        self.assertEqual(post.og_title, post.seo_title)
+        for field in ('seo_description', 'og_description', 'excerpt'):
+            self.assertEqual(getattr(post, field), snippet, field)
+        self.assertLessEqual(len(snippet), 150)
+        quick = post.content.index('<p><strong>Quick answer:</strong> With Gboard as your keyboard')
+        note = post.content.index('<p><strong>Quick note:</strong>')
+        self.assertLess(quick, note)
+        self.assertNotIn('<p>', post.content[post.content.index('</p>', quick):note].replace('</p>', '', 1).strip())
+        html = self.client.get(f'/blog/{self.SLUG}/').content.decode()
+        self.assertIn('<title>Emoji Kitchen in Google Messages: Send Mashups &amp; Fix Issues</title>', html)
+
     def test_apply_creates_post_with_schema_cover_and_unofficial_wording(self):
         call_command('seed_google_messages_blog_post', '--apply', stdout=io.StringIO())
         self.assertEqual(BlogPost.objects.filter(slug=self.SLUG).count(), 1)

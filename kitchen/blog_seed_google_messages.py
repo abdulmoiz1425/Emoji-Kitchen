@@ -8,17 +8,18 @@ from pathlib import Path
 
 SLUG = 'emoji-kitchen-google-messages'
 
+# Spec 2026-11-24: snippet leads with the outcome; the H1 (title) stays as it was.
+SNIPPET_TITLE = 'Emoji Kitchen in Google Messages: Send Mashups & Fix Issues'
+SNIPPET = (
+    'Send Emoji Kitchen stickers in Google Messages in seconds: tap a Gboard '
+    'suggestion or attach a saved mashup. Fixes for missing or blurry stickers too.'
+)
+
 FIELDS = {
     'title': 'How to Use Emoji Kitchen in Google Messages (Android Guide)',
-    'excerpt': (
-        'Learn how to send Emoji Kitchen mashups in Google Messages with Gboard, '
-        'attach a saved image, and fix stickers that don\'t show or send blurry.'
-    ),
-    'seo_title': 'How to Use Emoji Kitchen in Google Messages (Android Guide)',
-    'seo_description': (
-        'Learn how to send Emoji Kitchen mashups in Google Messages with Gboard, '
-        'attach a saved image, and fix stickers that don\'t show or send blurry.'
-    ),
+    'excerpt': SNIPPET,
+    'seo_title': SNIPPET_TITLE,
+    'seo_description': SNIPPET,
     'focus_keyword_title': 'emoji kitchen google messages',
     'focus_keyword_description': 'emoji kitchen google messages',
     'seo_keywords': (
@@ -28,11 +29,8 @@ FIELDS = {
         'emoji kitchen not showing in google messages, '
         'how to use emoji kitchen in google messages'
     ),
-    'og_title': 'How to Use Emoji Kitchen in Google Messages (Android Guide)',
-    'og_description': (
-        'Learn how to send Emoji Kitchen mashups in Google Messages with Gboard, '
-        'attach a saved image, and fix stickers that don\'t show or send blurry.'
-    ),
+    'og_title': SNIPPET_TITLE,
+    'og_description': SNIPPET,
     'canonical_url': 'https://emojikitchenhub.com/blog/emoji-kitchen-google-messages/',
 }
 
