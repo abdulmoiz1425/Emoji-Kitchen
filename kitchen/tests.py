@@ -6743,3 +6743,24 @@ class PinkFriendshipCtrTests(PageTestCase):
         self.assertEqual(len(names), 5)
         self.assertIn('What is a good emoji combo for a friend group?', names)
         self.assertNotIn('Do these work in WhatsApp and Instagram?', names)
+
+
+# ── Spec 2026-11-23 v2, reconciled with the 26 Nov hub rewrite (a638862) ──────
+
+class HubCtrV2ReconciledTests(PageTestCase):
+    def test_hub_keeps_its_snippet_and_adds_picks_and_theme_faqs(self):
+        page = self.parse('/emoji-combos/')
+        self.assertEqual(_clean(page.title), views.EMOJI_COMBOS_HUB_TITLE)
+        self.assertIn('Copy & Paste', views.EMOJI_COMBOS_HUB_TITLE)
+        html = self.fetch('/emoji-combos/')
+        self.assertEqual(html.count('class="combo-card__copy"'), 12)
+        for emoji in ('🧸🍓🤍', '🤡📸💀', '🫶💌🌹', '🎂🥳🎈'):
+            self.assertIn(f'data-combo="{emoji}"', html)
+        library = set(combo_counts.template_sets('ready_made_emoji_combo.html'))
+        for _label, emoji in views.EMOJI_COMBOS_HUB_PICKS:
+            self.assertIn(emoji, library, emoji)
+        self.assertEqual(len({e for _l, e in views.EMOJI_COMBOS_HUB_PICKS}), len(views.EMOJI_COMBOS_HUB_PICKS))
+        names = [q['name'] for q in [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]['mainEntity']]
+        self.assertIn('Where can I find cute, funny or aesthetic emoji combos?', names)
+        self.assertIn('Do you have Christmas, birthday or love emoji combos?', names)
+        self.assertEqual(len(names), 8)

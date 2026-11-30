@@ -902,6 +902,11 @@ EMOJI_COMBOS_HUB_PICKS = [
     ('Study mode', '📚☕🧠'),
     ('Beach post', '🌊🐚☀️'),
     ('Christmas', '🎄🎁❄️'),
+    # spec 2026-11-23 v2: more copyable sets in the server-rendered row for the main cute/funny/love/birthday themes
+    ('Cute', '🧸🍓🤍'),
+    ('Funny', '🤡📸💀'),
+    ('Love', '🫶💌🌹'),
+    ('Birthday', '🎂🥳🎈'),
 ]
 
 # Hub-only questions. They must not repeat the FAQ on /ready-made-emoji-combo/ (EMOJI_COMBOS_PAGE_FAQS).
@@ -934,6 +939,17 @@ EMOJI_COMBOS_HUB_FAQS = [
         'answer': 'No. A combo is a row of separate emoji characters that pastes as text. An Emoji Kitchen mashup is a '
                   'single image that blends two emoji designs. You can make mashups with the free mixer on this site, '
                   'which is an unofficial fan site and is not made or endorsed by Google.',
+    },
+    {
+        'question': 'Where can I find cute, funny or aesthetic emoji combos?',
+        'answer': 'The quick picks on this page mix all three. For a longer list in one style, open the cute, funny or '
+                  'aesthetic emoji combos pages. Each one has its own Copy buttons and groups its sets by mood or look.',
+    },
+    {
+        'question': 'Do you have Christmas, birthday or love emoji combos?',
+        'answer': 'Yes. The Christmas, birthday and love emoji combos pages collect holiday greetings, party wishes and '
+                  'romantic sets you can copy and paste. The Ready Made Emoji Combo list also includes them alongside '
+                  'every other theme.',
     },
     {
         'question': 'Will an emoji combo look the same for the person I send it to?',
