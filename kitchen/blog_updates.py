@@ -190,7 +190,8 @@ def replace_under_heading(blocks, heading, first, count, new_blocks):
     return blocks[:start] + new_blocks + blocks[end:], f'replaced {count} paragraph(s) with {len(new_blocks)}'
 
 
-def replace_paragraph_containing(blocks, heading, needle, new_block):
+def replace_paragraph_containing(blocks, heading, needle, new_block, tag='p'):
+    """Replace the one block (a paragraph unless `tag` says otherwise) in a section whose text contains `needle`."""
     hits = _find_heading(blocks, heading)
     if len(hits) != 1:
         raise BlockError(f'heading "{heading}" found {len(hits)} times (expected exactly 1)')
@@ -198,10 +199,62 @@ def replace_paragraph_containing(blocks, heading, needle, new_block):
     j = next((k for k in range(i + 1, len(blocks)) if blocks[k].tag == 'h2'), len(blocks))
     if any(b.html == new_block.html for b in blocks[i:j]):
         return blocks, 'already applied'
-    found = [k for k in range(i + 1, j) if blocks[k].tag == 'p' and norm(needle) in norm(blocks[k].text)]
+    found = [k for k in range(i + 1, j) if blocks[k].tag == tag and norm(needle) in norm(blocks[k].text)]
     if len(found) != 1:
         raise BlockError(f'paragraph containing "{needle}" found {len(found)} times (expected exactly 1)')
     return blocks[:found[0]] + [new_block] + blocks[found[0] + 1:], 'replaced 1 paragraph'
+
+
+def remove_paragraph_containing(blocks, needle):
+    """Delete every paragraph whose text contains `needle` (editor leftovers). No-op when none is left."""
+    keep = [b for b in blocks if not (b.tag == 'p' and norm(needle) in norm(b.text))]
+    if len(keep) == len(blocks):
+        return blocks, 'already applied'
+    return keep, f'removed {len(blocks) - len(keep)} paragraph(s)'
+
+
+def drop_title_line(blocks, text):
+    """Delete a duplicate title line (a heading or paragraph repeating the post title) when it is the
+    first block. No-op when that text is no longer anywhere in the post."""
+    if blocks and norm(blocks[0].text) == norm(text):
+        return blocks[1:], 'removed 1 block'
+    if any(norm(b.text) == norm(text) for b in blocks):
+        raise BlockError(f'title line "{text}" is not the first block')
+    return blocks, 'already applied'
+
+
+def rename_heading(blocks, old, new, tags=('h2',)):
+    """Rename one heading. 'already applied' when `new` exists and `old` does not."""
+    old_hits, new_hits = _find_heading(blocks, old, tags), _find_heading(blocks, new, tags)
+    if new_hits and not old_hits:
+        return blocks, 'already applied'
+    if len(old_hits) != 1:
+        raise BlockError(f'heading "{old}" found {len(old_hits)} times (expected exactly 1)')
+    i = old_hits[0]
+    tag = blocks[i].tag
+    blocks = list(blocks)
+    blocks[i] = Block(tag, f'<{tag}>{_esc(new)}</{tag}>')
+    return blocks, 'renamed 1 heading'
+
+
+def insert_after_quick_answer(blocks, new_block, skip_if):
+    """Insert `new_block` right after the intro's "Quick answer" paragraph, unless some block already
+    contains `skip_if` (so a post that has the note anywhere is left alone)."""
+    if any(norm(skip_if) in norm(b.text) for b in blocks):
+        return blocks, 'already applied'
+    end = next((i for i, b in enumerate(blocks) if b.tag == 'h2'), len(blocks))
+    hits = [i for i in range(end) if blocks[i].tag == 'p' and _starts_with(blocks[i], 'quick answer')]
+    if len(hits) != 1:
+        raise BlockError(f'"Quick answer" paragraph found {len(hits)} times before the first H2 (expected exactly 1)')
+    k = hits[0] + 1
+    return blocks[:k] + [new_block] + blocks[k:], 'inserted 1 paragraph'
+
+
+def raw_p(html):
+    """A paragraph whose HTML (links, bold) is written by hand. `html` must be a whole <p>…</p>."""
+    if not (html.startswith('<p>') and html.endswith('</p>')):
+        raise ValueError('raw_p needs a whole <p>…</p> element')
+    return Block('p', html)
 
 
 def rename_toc_entry(blocks, old, new):

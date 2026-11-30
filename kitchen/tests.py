@@ -1613,7 +1613,7 @@ OLD_TITLES = {   # the titles the live posts had before this update
 
 
 # how many of each post's original blocks the document tells us to replace (intro + named sections + one contents entry)
-EXPECTED_CHANGED_BLOCKS = {'emoji-kitchen-gboard': 10, 'emoji-kitchen-samsung': 9,
+EXPECTED_CHANGED_BLOCKS = {'emoji-kitchen-gboard': 14, 'emoji-kitchen-samsung': 16,
                            'emoji-kitchen-iphone': 9, 'emoji-kitchen-whatsapp': 15}
 
 
@@ -1657,6 +1657,26 @@ class BlogUpdateHelpersTests(BlogUpdateTestCase):
             blocks = blog_updates.split_blocks(source)
             self.assertGreater(len(blocks), 50, slug)
             self.assertEqual(blog_updates.plain(blog_updates.join_blocks(blocks)), blog_updates.plain(source), slug)
+
+    def test_new_helpers_are_idempotent(self):
+        blocks = blog_updates.split_blocks('<p>Title line</p><p>Intro</p><p>Quick answer: do it.</p>'
+                                           '<h2>Old name</h2><p>[Image: placeholder]</p><p>Body</p>')
+        blocks, note = blog_updates.drop_title_line(blocks, 'Title line')
+        self.assertEqual(note, 'removed 1 block')
+        self.assertEqual(blog_updates.drop_title_line(blocks, 'Title line')[1], 'already applied')
+        blocks, _ = blog_updates.rename_heading(blocks, 'Old name', 'New & name')
+        self.assertEqual(blog_updates.rename_heading(blocks, 'Old name', 'New & name')[1], 'already applied')
+        with self.assertRaises(blog_updates.BlockError):
+            blog_updates.rename_heading(blocks, 'Missing', 'Other')
+        blocks, _ = blog_updates.remove_paragraph_containing(blocks, '[Image:')
+        self.assertEqual(blog_updates.remove_paragraph_containing(blocks, '[Image:')[1], 'already applied')
+        note_block = blog_updates.raw_p('<p><strong>Quick note:</strong> unofficial, fan-made.</p>')
+        blocks, _ = blog_updates.insert_after_quick_answer(blocks, note_block, 'unofficial, fan-made')
+        self.assertEqual([b.text for b in blocks][:3], ['Intro', 'Quick answer: do it.', 'Quick note: unofficial, fan-made.'])
+        self.assertEqual(blog_updates.insert_after_quick_answer(blocks, note_block, 'unofficial, fan-made')[1],
+                         'already applied')
+        self.assertNotIn('[Image:', blog_updates.join_blocks(blocks))
+        self.assertIn('<h2>New &amp; name</h2>', blog_updates.join_blocks(blocks))
 
     def test_text_outside_a_block_is_refused_not_dropped(self):
         with self.assertRaises(blog_updates.BlockError):
@@ -1781,8 +1801,8 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
 
     def test_every_post_has_one_quick_answer_with_the_documents_text(self):
         quick = {
-            'emoji-kitchen-gboard': 'Open a compatible application on an Android device and make sure Gboard is the active keyboard.',
-            'emoji-kitchen-samsung': "If you want to use Google's Emoji Kitchen on a supported Samsung Galaxy phone",
+            'emoji-kitchen-gboard': 'Make Gboard your active keyboard, open a chat, tap the emoji button and tap an emoji.',
+            'emoji-kitchen-samsung': 'Install Gboard from the Play Store, then go to Settings > General management',
             'emoji-kitchen-iphone': 'Open the browser-based mixer, select two supported emojis and check whether a result appears.',
             'emoji-kitchen-whatsapp': 'On a supported Android setup, Gboard may provide Emoji Kitchen suggestions',
         }
@@ -1804,6 +1824,46 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
         self.assertIn('Using Emoji Kitchen on iPhone', toc.text)
         self.assertNotIn('Make Your Next Emoji Mix on iPhone', toc.text)
 
+    def test_gboard_cleanup_spec_2026_11_17(self):
+        content = self.post('emoji-kitchen-gboard').content
+        text = blog_updates.plain(content)
+        self.assertNotIn('[Image:', text)
+        self.assertNotIn('Keep the Gboard article', text)
+        self.assertNotIn('Emoji Kitchen Gboard: How to Use, Enable & Fix It', text)
+        heads = self.headings('emoji-kitchen-gboard')
+        self.assertEqual(heads[0], 'What Is Emoji Kitchen in Gboard?')
+        self.assertIn('How to Use Emoji Kitchen on Gboard, Step by Step', heads)
+        self.assertNotIn('How to Use Emoji Kitchen Gboard on Android', heads)
+        for href in ['href="/emoji-combos/"', 'href="/"', 'href="/blog/emoji-kitchen-samsung/"']:
+            self.assertIn(href, content)
+        blocks = blog_updates.split_blocks(content)
+        self.assertTrue(blog_updates.norm(blocks[0].text).startswith('emoji kitchen is built into gboard'))
+
+    def test_samsung_snippet_spec_2026_11_23(self):
+        content = self.post('emoji-kitchen-samsung').content
+        text = blog_updates.plain(content)
+        self.assertNotIn('Emoji Kitchen Samsung:', text)
+        heads = self.headings('emoji-kitchen-samsung')
+        self.assertEqual(heads[0], 'Does Samsung Have Emoji Kitchen?')
+        self.assertIn('How to Get Emoji Kitchen on Your Samsung Galaxy', heads)
+        self.assertIn('Emoji Kitchen on Samsung: FAQ', heads)
+        self.assertNotIn('Emoji Kitchen Samsung FAQs', heads)
+        for href in ['/blog/emoji-kitchen-gboard/', '/', '/emoji-combos/', '/blog/emoji-kitchen-whatsapp/',
+                     '/blog/how-to-save-download-emoji-kitchen-stickers/', '/emoji-generator/', '/emoji-maker/']:
+            self.assertIn(f'href="{href}"', content, href)
+
+    def test_unofficial_quick_note_follows_the_quick_answer_on_three_posts(self):
+        for slug in ['emoji-kitchen-gboard', 'emoji-kitchen-samsung', 'emoji-kitchen-whatsapp']:
+            blocks = blog_updates.split_blocks(self.post(slug).content)
+            notes = [i for i, b in enumerate(blocks) if 'unofficial, fan-made' in b.text]
+            self.assertEqual(len(notes), 1, slug)
+            self.assertTrue(blog_updates.norm(blocks[notes[0] - 1].text).startswith('quick answer'), slug)
+            self.assertIn('not run by Google', blocks[notes[0]].text, slug)
+            html = self.fetch(f'/blog/{slug}/')
+            faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+            for entity in faq['mainEntity']:
+                self.assertNotIn('Quick note', entity['acceptedAnswer']['text'], slug)
+
     def test_the_whatsapp_independence_note_is_kept(self):
         text = blog_updates.plain(self.post('emoji-kitchen-whatsapp').content)
         self.assertIn('Editorial note: Emoji Kitchen Hub is an independent tool website', text)
@@ -1817,13 +1877,17 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
         self.assertIn('WhatsApp does not create the mashup itself.', whatsapp)
         self.assertIn('they are not the same product.', blog_updates.plain(self.post('emoji-kitchen-samsung').content))
 
-    def test_samsung_replaces_the_first_two_paragraphs_and_keeps_the_third(self):
+    def test_samsung_replaces_the_first_two_paragraphs_and_the_unverified_dated_claim(self):
         text = blog_updates.plain(self.post('emoji-kitchen-samsung').content)
         self.assertNotIn('but it does not come from Samsung Keyboard', text)
         self.assertNotIn('This distinction matters because Samsung also offers', text)
-        self.assertIn('Google still identifies Emoji Kitchen as a Gboard feature.', text)
+        # spec 2026-11-23: the third paragraph's "June 2026" claim had no source, so it was replaced
+        self.assertNotIn('June 2026', text)
+        self.assertIn("In short: to get Google's Emoji Kitchen stickers on a Galaxy phone", text)
 
     def test_links_added_to_the_posts_work(self):
+        BlogPost.objects.create(title='Save and download', slug='how-to-save-download-emoji-kitchen-stickers',
+                                excerpt='x', content='<p>x</p>', status=BlogPost.STATUS_PUBLISHED)
         for slug in OLD_TITLES:
             for target in re.findall(r'<a href="(/[^"]*)"', self.post(slug).content):
                 self.assertEqual(self.client.get(target).status_code, 200, f'{slug} links to {target}')

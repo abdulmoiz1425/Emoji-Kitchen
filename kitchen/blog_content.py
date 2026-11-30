@@ -14,40 +14,73 @@ SAMSUNG = '/blog/emoji-kitchen-samsung/'
 IPHONE = '/blog/emoji-kitchen-iphone/'
 WHATSAPP = '/blog/emoji-kitchen-whatsapp/'
 
+# The visible "unofficial, not Google" line used on the newer posts (on-pc, discord, not-working).
+QUICK_NOTE_GBOARD = bu.raw_p(
+    '<p><strong>Quick note:</strong> Emoji Kitchen Hub (<a href="/">emojikitchenhub.com</a>) is an '
+    '<strong>unofficial, fan-made</strong> website. It is <strong>not run by Google</strong> and isn\'t affiliated '
+    'with Google, Gboard, or Android. Google\'s own Emoji Kitchen feature is a separate product, and what it offers '
+    'can differ from the mixer on this site.</p>')
+QUICK_NOTE_SAMSUNG = bu.raw_p(
+    '<p><strong>Quick note:</strong> Emoji Kitchen Hub (<a href="/">emojikitchenhub.com</a>) is an '
+    '<strong>unofficial, fan-made</strong> website. It is <strong>not run by Google</strong> and isn\'t affiliated '
+    'with Google, Gboard, Android, or Samsung. Google\'s own Emoji Kitchen feature is a separate product, and what '
+    'it offers can differ from the mixer on this site.</p>')
+UNOFFICIAL_MARKER = 'unofficial, fan-made'
+
+GBOARD_OTHER_DEVICES_LINKS = links([('iPhone guide', IPHONE), ('Samsung Galaxy guide', SAMSUNG), ('WhatsApp guide', WHATSAPP)])
+GBOARD_OTHER_DEVICES_P = p('For Apple devices, use the iPhone guide. On a Samsung Galaxy phone, the Samsung guide '
+                           'explains how to switch from Samsung Keyboard to Gboard. For sending a mashup in a chat, '
+                           'see the WhatsApp guide.')
+
 POST_UPDATES = {
     # ───────────────────────────────────────────────────────────────── Gboard
     'emoji-kitchen-gboard': {
         'fields': {
-            'title': 'How to Use Emoji Kitchen in Gboard on Android',
-            'excerpt': 'Learn how to access Emoji Kitchen through Gboard on supported Android devices, choose available '
-                       'combinations, and troubleshoot missing suggestions.',
-            'seo_title': 'How to Use Emoji Kitchen in Gboard on Android',
-            'seo_description': 'Learn how to use Emoji Kitchen through Gboard on Android, find supported emoji mashups '
-                               'and troubleshoot missing sticker suggestions.',
+            'title': 'How to Use Emoji Kitchen on Gboard (Android Guide)',
+            'excerpt': 'Use Emoji Kitchen on Gboard: turn it on, pick a pair, send the mashup sticker, and fix it when '
+                       'suggestions are missing on Android.',
+            'seo_title': 'Emoji Kitchen on Gboard: How to Use It and Fix It',
+            'seo_description': 'Mix two emojis into one sticker with Gboard on Android: the steps, Browse and favorites, '
+                               'and what to do when Emoji Kitchen is not showing.',
         },
         'operations': [
-            ('introduction and quick answer', partial(bu.replace_intro, lead=1, new_blocks=[
-                p("Google's Emoji Kitchen lets users explore sticker-style combinations through supported Gboard "
-                  "experiences on Android. The feature is different from placing two ordinary emoji characters next "
-                  "to each other in a text message."),
-                p('This guide focuses on accessing the feature through Gboard, selecting available combinations and '
-                  'troubleshooting situations where suggestions do not appear. The exact interface can vary by device, '
-                  'app and software version.'),
-                quick('Open a compatible application on an Android device and make sure Gboard is the active keyboard. '
-                      'Open its emoji interface, choose an emoji and check for supported combination suggestions. If no '
-                      'suitable result appears, try a different pair and confirm that the keyboard and application are '
-                      'up to date.'),
+            # spec 2026-11-17: the duplicate title heading goes, and the intro starts right under the H1
+            ('duplicate title heading', partial(bu.drop_title_line, text='Emoji Kitchen Gboard: How to Use, Enable & Fix It')),
+            ('introduction and quick answer', partial(bu.replace_intro, lead=0, new_blocks=[
+                p("Emoji Kitchen is built into Gboard, Google's keyboard for Android. Pick an emoji and Gboard can "
+                  'suggest sticker-style mashups that mix it with another emoji, which you can send in chats like any '
+                  'other sticker.'),
+                p("This guide covers how to turn it on, how to pick a pair, how Browse and favorites work, and what to "
+                  "check when mashups don't show up. Menus can vary a little by phone, app and Gboard version."),
+                quick('Make Gboard your active keyboard, open a chat, tap the emoji button and tap an emoji. Mashup '
+                      'suggestions usually appear above the emoji panel; tap a second emoji to change the mix, then tap '
+                      'a sticker to send it. No suggestions? Try a different pair or update Gboard.'),
+                QUICK_NOTE_GBOARD,
             ])),
+            ('how-to heading', partial(bu.rename_heading, old='How to Use Emoji Kitchen Gboard on Android',
+                                       new='How to Use Emoji Kitchen on Gboard, Step by Step')),
+            ('editor note in the how-to section', partial(bu.replace_paragraph_containing,
+                heading='How to Use Emoji Kitchen on Gboard, Step by Step', needle='Keep the Gboard article focused',
+                new_block=bu.raw_p('<p>Want pair ideas first? Browse ready-made sets on our <a href="/emoji-combos/">emoji '
+                                   'combos</a> page, or test two emojis in the <a href="/">Emoji Kitchen Hub mixer</a> to '
+                                   'see if a mashup exists.</p>'))),
+            ('image placeholder', partial(bu.remove_paragraph_containing, needle='[Image: Gboard emoji panel')),
             ('cross-device section', partial(bu.replace_section, old_heading='Gboard Emoji Kitchen on iPhone and Other Devices', new_blocks=[
                 h2('Using Emoji Kitchen on Other Devices'),
                 p('This article focuses on the Gboard workflow on Android. The browser-based mixer on Emoji Kitchen Hub '
                   'is a separate option for exploring supported combinations without relying on the same keyboard interface.'),
-                p('For Apple-device instructions, use the dedicated iPhone guide. For sharing a mashup through WhatsApp, '
-                  'consult the WhatsApp-specific guide.'),
-                links([('iPhone guide', IPHONE), ('WhatsApp guide', WHATSAPP)]),
+                GBOARD_OTHER_DEVICES_P,
+                GBOARD_OTHER_DEVICES_LINKS,
                 p('The browser tool and Gboard can differ in supported combinations, controls, output and saving behavior. '
                   'Follow the instructions for the product you are actually using.'),
             ])),
+            # the section above is already live under its new heading, so its two changed blocks are edited in place
+            ('cross-device guide sentence', partial(bu.replace_paragraph_containing,
+                heading='Using Emoji Kitchen on Other Devices', needle='For Apple-device instructions',
+                new_block=GBOARD_OTHER_DEVICES_P)),
+            ('cross-device guide links', partial(bu.replace_paragraph_containing,
+                heading='Using Emoji Kitchen on Other Devices', needle='iPhone guide', tag='ul',
+                new_block=GBOARD_OTHER_DEVICES_LINKS)),
             ('final call to action', partial(bu.replace_section, old_heading='Make Your Next Gboard Emoji Mashup', new_blocks=[
                 h2('Try Emoji Kitchen on Your Android Device'),
                 p('Once Gboard is active, choose a compatible emoji pair and check whether a sticker-style suggestion '
@@ -63,23 +96,26 @@ POST_UPDATES = {
     'emoji-kitchen-samsung': {
         'fields': {
             'title': 'How to Use Emoji Kitchen on Samsung Galaxy Phones',
-            'excerpt': "Learn how Gboard's Emoji Kitchen differs from Samsung Keyboard, how to pick the right keyboard, "
-                       'and what to check when suggestions are missing.',
-            'seo_title': 'How to Use Emoji Kitchen on Samsung Galaxy Phones',
-            'seo_description': "Learn how Gboard differs from Samsung Keyboard, how to use Google's Emoji "
-                               'Kitchen on a Galaxy phone, and how to fix missing suggestions.',
+            'excerpt': 'Samsung Keyboard has no Emoji Kitchen. Switch to Gboard on your Galaxy, send mashup stickers, or '
+                       'use a browser mixer and keep Samsung Keyboard.',
+            'seo_title': 'Emoji Kitchen on Samsung: How to Get It on Galaxy Phones',
+            'seo_description': "Samsung Keyboard doesn't include Emoji Kitchen, but Gboard does. Here's how to switch on "
+                               'a Galaxy phone, send mashups, and fix missing suggestions.',
         },
         'operations': [
-            ('introduction and quick answer', partial(bu.replace_intro, lead=1, new_blocks=[
-                p("Samsung Galaxy phones can provide more than one keyboard experience, so it is important to distinguish "
-                  "Samsung Keyboard from Google's Gboard. Google's Emoji Kitchen is associated with supported Gboard "
-                  "experiences, while Samsung's own emoji and sticker tools may have different features."),
-                p("This guide explains what to check when you want to use Google's Emoji Kitchen on a Samsung phone. The "
-                  'exact settings and menus can vary by device model and software version.'),
-                quick("If you want to use Google's Emoji Kitchen on a supported Samsung Galaxy phone, check whether Gboard "
-                      'is installed, enabled and selected as the active keyboard. Then open a compatible application and '
-                      'look for available emoji combination suggestions. If the feature is missing, try another supported '
-                      'pair and check the current keyboard settings.'),
+            # spec 2026-11-23: lead=0 also drops the duplicate "Emoji Kitchen Samsung: ..." title line
+            ('introduction and quick answer', partial(bu.replace_intro, lead=0, new_blocks=[
+                p("Looked for Emoji Kitchen on your Samsung Galaxy and found nothing? That's normal. Galaxy phones come "
+                  "with Samsung Keyboard, and Emoji Kitchen is a feature of Gboard, Google's keyboard. Samsung Keyboard "
+                  "has its own emoji and sticker tools, but not Google's mashups."),
+                bu.raw_p('<p>This guide shows how to switch to Gboard in a few taps, how to send a mashup sticker, what '
+                         "to do when suggestions don't appear, and how to make mashups in your browser if you'd rather "
+                         'keep Samsung Keyboard. For the Gboard feature itself, see our <a href="/blog/emoji-kitchen-gboard/">'
+                         'Emoji Kitchen on Gboard guide</a>. Menus can vary by Galaxy model and One UI version.</p>'),
+                quick('Install Gboard from the Play Store, then go to Settings > General management > Keyboard list and '
+                      'default > Default keyboard and pick Gboard. Open any chat, tap the emoji button and tap an emoji: '
+                      'mashup stickers appear above the emoji panel. Nothing shows? Try another pair or update Gboard.'),
+                QUICK_NOTE_SAMSUNG,
             ])),
             ('"Does Samsung Have Emoji Kitchen?" explanation', partial(bu.replace_under_heading,
                 heading='Does Samsung Have Emoji Kitchen?', first=0, count=2, new_blocks=[
@@ -89,6 +125,28 @@ POST_UPDATES = {
                 p("If you want Google's Emoji Kitchen, check the active keyboard and follow the current Gboard "
                   'instructions for your device.'),
             ])),
+            ('unverified dated claim', partial(bu.replace_paragraph_containing,
+                heading='Does Samsung Have Emoji Kitchen?', needle='June 2026 Android update', new_block=p(
+                "In short: to get Google's Emoji Kitchen stickers on a Galaxy phone, you need Gboard installed and set "
+                'as your keyboard, or you can use a browser-based mixer instead.'))),
+            ('set-up heading', partial(bu.rename_heading, old='How to Get Emoji Kitchen Samsung Working on Your Galaxy',
+                                       new='How to Get Emoji Kitchen on Your Samsung Galaxy')),
+            ('FAQ heading', partial(bu.rename_heading, old='Emoji Kitchen Samsung FAQs', new='Emoji Kitchen on Samsung: FAQ')),
+            ('mixer and combos link', partial(bu.replace_paragraph_containing,
+                heading='How to Get Emoji Kitchen on Your Samsung Galaxy', needle='You can also use Emoji Kitchen on our site',
+                new_block=bu.raw_p('<p>Want to see which pairs exist before you type? Test two emojis in the '
+                                   '<a href="/">Emoji Kitchen Hub mixer</a>, or browse ready-made sets on our '
+                                   '<a href="/emoji-combos/">emoji combos</a> page.</p>'))),
+            ('WhatsApp and save guide links', partial(bu.replace_paragraph_containing,
+                heading='How to Use Emoji Kitchen on Samsung Without Gboard', needle='WhatsApp guide can also help',
+                new_block=bu.raw_p('<p>Sending mashups in WhatsApp? Our <a href="/blog/emoji-kitchen-whatsapp/">WhatsApp '
+                                   'guide</a> covers stickers and saved images, and the '
+                                   '<a href="/blog/how-to-save-download-emoji-kitchen-stickers/">save and download guide</a> '
+                                   'shows how to keep a mashup on your phone.</p>'))),
+            ('generator and maker links', partial(bu.replace_paragraph_containing,
+                heading='Best Way to Use Emoji Kitchen on a Samsung Phone', needle='free emoji generator covers another way',
+                new_block=bu.raw_p('<p>Want a random mashup for ideas? Try the <a href="/emoji-generator/">emoji '
+                                   'generator</a>, or build your own pair with the <a href="/emoji-maker/">emoji maker</a>.</p>'))),
             ('final summary', partial(bu.replace_section, old_heading='Conclusion', new_blocks=[
                 h2('Choosing the Right Emoji Workflow on Samsung'),
                 p("Use Gboard when you specifically want to access Google's Emoji Kitchen on a supported Android setup. "
@@ -160,6 +218,9 @@ POST_UPDATES = {
                       'the available copy or download controls only where they are supported, and attach the saved image '
                       'when the destination application requires it.'),
             ])),
+            # spec 2026-11-17 §5: the visible unofficial / not-Google line, nothing else changes
+            ('unofficial quick note', partial(bu.insert_after_quick_answer, new_block=QUICK_NOTE_GBOARD,
+                                              skip_if=UNOFFICIAL_MARKER)),
             ('"What Is Emoji Kitchen on WhatsApp?" section', partial(bu.replace_section, old_heading='What Is Emoji Kitchen on WhatsApp?', new_blocks=[
                 h2('What Is Emoji Kitchen in WhatsApp?'),
                 p("Emoji Kitchen is Google's sticker-mixing feature, while WhatsApp is one of the applications in which a "
