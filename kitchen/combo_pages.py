@@ -535,20 +535,44 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
  'christmas': {'slug': 'christmas',
                'label': 'Christmas',
                'badge': '🎄 Christmas Emoji Combos',
-               'title': 'Christmas Emoji Combos to Copy & Paste for Cards & Chats',
-               'meta': 'Copy and paste Christmas emoji combos for greetings, captions and group chats: cozy, '
-                       'festive, funny and New Year sets. Tap Copy to use any set.',
-               'h1': 'Christmas Emoji Combos to Copy and Paste',
+               'title': 'Cute Christmas Emoji Combos to Copy & Paste (Xmas Sets)',
+               'meta': 'Copy and paste cute Christmas emoji combos for cards, bios and group chats: aesthetic, '
+                       'cozy, funny and New Year Xmas sets. Tap Copy on any set to use it.',
+               'h1': 'Cute Christmas Emoji Combos to Copy and Paste',
                'intro': ['Christmas emoji combos bring trees, gifts, snow and warm drinks together for greetings, '
-                         'captions and family group chats. Tap Copy on a set and paste it into your message.',
-                         'The sets are grouped by feeling: cozy nights in, festive and bright, funny holiday '
-                         'moments, and wishes that bridge into the New Year. A set that matches the words you write '
-                         'looks better than a long row of festive symbols.'],
-               'filters': [('cozy', '☕ Cozy'),
+                         'captions, Xmas bios and family group chats. Tap Copy on a set and paste it into your message.',
+                         'The sets are grouped by feeling: cute, aesthetic, cozy nights in, festive and bright, funny '
+                         'holiday moments, and wishes that bridge into the New Year. A set that matches the words you '
+                         'write looks better than a long row of festive symbols.'],
+               'filters': [('cute', '🎀 Cute'),
+                           ('aesthetic', '✨ Aesthetic'),
+                           ('cozy', '☕ Cozy'),
                            ('festive', '🎄 Festive'),
                            ('funny', '😂 Funny'),
                            ('wishes', '🥂 Wishes')],
-               'combos': [('cozy', 'Cozy night', '☕🎄📖'),
+               'combos': [('cute', 'Bow on the tree', '🎀🎄🩷'),
+                          ('cute', 'Little reindeer', '🦌🎀✨'),
+                          ('cute', 'Penguin hug', '🐧🧣💙'),
+                          ('cute', 'Polar bear snow', '🐻\u200d❄️❄️🤍'),
+                          ('cute', 'Sugar cookie', '🍪⭐🩷'),
+                          ('cute', 'Mitten heart', '🧤❤️❄️'),
+                          ('cute', 'Snowflake kiss', '😘❄️🎄'),
+                          ('cute', 'Teddy gift', '🧸🎁🎀'),
+                          ('cute', 'Santa hat smile', '🎅😊💝'),
+                          ('cute', 'Hot cocoa bear', '🧸☕🍫'),
+                          ('cute', 'Tiny tree', '🌲🎀⭐'),
+                          ('cute', 'Gingerbread love', '🍪🏠💕'),
+                          ('aesthetic', 'Soft white Xmas', '🤍🕯️❄️'),
+                          ('aesthetic', 'Pine and gold', '🌲✨💛'),
+                          ('aesthetic', 'Red ribbon', '🎀❤️🎁'),
+                          ('aesthetic', 'Frosted window', '🪟❄️🕯️'),
+                          ('aesthetic', 'Fairy lights', '✨🎄🌙'),
+                          ('aesthetic', 'Silver bells', '🔔🤍✨'),
+                          ('aesthetic', 'Winter berry', '🍒🌿❄️'),
+                          ('aesthetic', 'Midnight snow', '🌌❄️🤍'),
+                          ('aesthetic', 'Ornament glow', '🔴🟢✨'),
+                          ('aesthetic', 'Velvet night', '🍷🕯️🎄'),
+                          ('cozy', 'Cozy night', '☕🎄📖'),
                           ('cozy', 'Candlelight', '🕯️🎄🤍'),
                           ('cozy', 'Warm scarf', '🍫☕🧣'),
                           ('cozy', 'Snowed in', '🌨️🏠🕯️'),
@@ -603,6 +627,10 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                              ['🎄 and 🎁 are the core of the season, 🎅 adds the Santa and cookies jokes, and ☃️ and ❄️ '
                               'set the winter scene. ☕, 🍫 and 🧣 bring in warmth and coziness. 🥂 and 🎆 turn the '
                               'greeting toward the New Year.']),
+                            ('Cute and Aesthetic Christmas Emoji Combos',
+                             ['For a cute set, mix a bow, a soft color or a small animal with one holiday symbol, such '
+                              'as 🎀🎄🩷 or 🐧🧣💙. For an aesthetic Xmas bio, keep to two colors, for example white '
+                              'and gold with 🤍🕯️❄️ or 🌲✨💛, so the line looks calm rather than busy.']),
                             ('Christmas Mashups in Emoji Kitchen',
                              ['Emoji Kitchen does not have mashups for 🎄, 🎅, ☃️ or ❄️. It does have pairs with 🎁, so '
                               'you can make gift-themed stickers. Pairs vary, so check the preview in the mixer.'])],
@@ -618,9 +646,10 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                         ('What if my group celebrates different holidays?',
                          'Use a general greeting such as “happy holidays” with a neutral symbol like ❄️ or ✨, and '
                          'keep Christmas sets for people who celebrate it.'),
-                        ('Why do some emojis show as boxes?',
-                         'Newer emojis may not display on older devices. If a friend has an old phone, use classic '
-                         'ones such as 🎄, 🎁 and ⭐.'),
+                        ('What are some cute Christmas emoji combos?',
+                         'Try 🎀🎄🩷 for a bow on the tree, 🐧🧣💙 for a penguin in a scarf or 🧸🎁🎀 for a teddy '
+                         'gift. Bows, soft pinks and small animals keep a set cute. Classic emojis such as 🎄, 🎁 and '
+                         '⭐ show on almost every phone.'),
                         ('Does Emoji Kitchen have Christmas mashups?',
                          'Not for 🎄, 🎅, ☃️ or ❄️. It does have pairs with 🎁, so you can mix a gift with a heart, a '
                          'face or a star.')],

@@ -6668,3 +6668,30 @@ class StickerCopySendTests(PageTestCase):
         for path in self.PAGES:
             ids = re.findall(r'\sid="([^"]+)"', self.fetch(path))
             self.assertEqual(len(ids), len(set(ids)), path)
+
+
+# ── Spec 2026-11-25: Christmas combos seasonal push ───────────────────────────
+
+class ChristmasSeasonalPushTests(PageTestCase):
+    PATH = '/emoji-combos/christmas/'
+
+    def test_snippet_h1_count_and_featured_cute_sets(self):
+        page = self.parse(self.PATH)
+        self.assertEqual(_clean(page.title), 'Cute Christmas Emoji Combos to Copy & Paste (Xmas Sets)')
+        self.assertTrue(page.meta['description'].startswith('Copy and paste cute Christmas emoji combos'))
+        self.assertEqual([_clean(h) for h in page.h1], ['Cute Christmas Emoji Combos to Copy and Paste'])
+        html = self.fetch(self.PATH)
+        self.assertIn('<span id="combo-count">66</span>', html)
+        grid = html[html.index('id="combo-grid"'):]
+        self.assertLess(grid.index('Bow on the tree'), grid.index('Cozy night') if 'Cozy night' in grid else len(grid))
+        self.assertIn('data-filter="cute"', html)
+        self.assertIn('data-filter="aesthetic"', html)
+        self.assertIn('Cute and Aesthetic Christmas Emoji Combos', page.h2)
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+        self.assertEqual(len(faq['mainEntity']), 5)
+        self.assertIn('What are some cute Christmas emoji combos?', [q['name'] for q in faq['mainEntity']])
+        self.assertIn('🐻\u200d❄️❄️🤍', html)
+
+    def test_home_cute_and_aesthetic_link_to_the_christmas_page(self):
+        for path in ['/', '/emoji-combos/cute/', '/emoji-combos/aesthetic/']:
+            self.assertIn(self.PATH, [href for href, _text, _attrs in self.parse(path).body_links], path)
