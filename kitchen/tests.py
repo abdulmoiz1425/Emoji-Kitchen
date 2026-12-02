@@ -856,18 +856,23 @@ class HomePageContentTests(PageTestCase):
 
     def test_title_and_meta_description(self):
         page = self.parse('/')
-        self.assertEqual(_clean(page.title), 'Emoji Kitchen Mixer: Mix Two Emojis Free')
+        # 2026-12-02 ranking push: lead with "Emoji Kitchen online" and name the "emoji mixer"
+        self.assertEqual(_clean(page.title), 'Emoji Kitchen Online: Free Emoji Mixer to Mix Two Emojis')
+        self.assertLessEqual(len(_clean(page.title)), 60)
         self.assertEqual(page.meta['description'],
-                         'Mix two emojis into one sticker with this free Emoji Kitchen mixer. '
-                         'Works in your browser on iPhone, Android or PC. Copy or download, no sign-up.')
-        self.assertEqual(page.meta['og:title'], 'Emoji Kitchen Mixer: Mix Two Emojis Free')
+                         'Use Emoji Kitchen online with this free emoji mixer: combine two emojis into one sticker '
+                         'on iPhone, Android or PC, then copy or download it. No sign-up.')
+        self.assertLessEqual(len(page.meta['description']), 160)
+        self.assertEqual(page.meta['og:title'], 'Emoji Kitchen Online: Free Emoji Mixer to Mix Two Emojis')
         self.assertEqual(len(page.h1), 1)
-        self.assertEqual(_clean(page.h1[0]), 'Emoji Kitchen Mixer: Mix Two Emojis into Custom Stickers')
+        self.assertEqual(_clean(page.h1[0]), 'Emoji Kitchen Online: Mix Two Emojis into Custom Stickers')
+        self.assertIn('<h2>Emoji Mixer: Pick Two Emojis to Mix</h2>', self.home())
+        self.assertIn('href="/emoji-kitchen-guide/" style="text-decoration:underline;text-underline-offset:3px">how to use Emoji Kitchen guide</a>', self.home())
 
     def test_introduction_under_the_h1(self):
         html = self.home()
         for text in [
-            'Need a reaction that says more than a single emoji? Emoji Kitchen Hub lets you combine two compatible emojis into a sticker-style image.',
+            'Need a reaction that says more than a single emoji? Emoji Kitchen Hub is a free emoji mixer that lets you combine two compatible emojis into a sticker-style image, right in your browser.',
             'The tool works in your browser, so you can experiment with different pairs without installing separate design software.',
         ]:
             self.assertIn(text, html)
