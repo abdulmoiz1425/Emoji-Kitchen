@@ -1150,8 +1150,33 @@ def emoji_keyboard_for_pc(request):
     return render(request, 'kitchen/emoji_keyboard_for_pc.html', context)
 
 
+# spec 2026-12-02: the guide answers the basic how-to questions (none repeat the homepage FAQ)
+EMOJI_KITCHEN_GUIDE_FAQS = [
+    {
+        'question': 'How do I use Emoji Kitchen?',
+        'answer': 'Pick two emojis. In Gboard on Android, tap an emoji in the emoji panel and choose a mashup from the sticker row. On Emoji Kitchen Hub, choose two emojis in the browser mixer, then copy or download the result.',
+    },
+    {
+        'question': 'Do I need Gboard to use Emoji Kitchen?',
+        'answer': "Gboard is the main way to get Google's Emoji Kitchen stickers on Android. Without it, including on iPhone or a computer, you can mix supported pairs in a browser on this site and save the image.",
+    },
+    {
+        'question': 'What are some good Emoji Kitchen combinations to try?',
+        'answer': 'Fun pairs to start with include 😂 + 💀, 🥺 + 🎀, 🦄 + 🌈, 😴 + ☕ and 🐼 + 😴. Faces, hearts, animals and food usually have the most mashups.',
+    },
+    {
+        'question': 'Why does my emoji pair not make a mashup?',
+        'answer': 'Emoji Kitchen only has artwork for certain pairs. If a pair shows nothing, try a different second emoji or a face, heart or animal instead.',
+    },
+    {
+        'question': 'Is Emoji Kitchen Hub made by Google?',
+        'answer': "No. Emoji Kitchen Hub is an unofficial fan-made website. It is not run by or affiliated with Google. Emoji Kitchen itself is Google's feature.",
+    },
+]
+
+
 def emoji_kitchen_guide(request):
-    context = {'canonical_url': absolute_site_url(reverse('emoji_kitchen_guide'))}
+    context = {'canonical_url': absolute_site_url(reverse('emoji_kitchen_guide')), 'faqs': EMOJI_KITCHEN_GUIDE_FAQS}
     return render(request, 'kitchen/emoji_kitchen_guide.html', context)
 
 

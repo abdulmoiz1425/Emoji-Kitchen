@@ -1569,30 +1569,58 @@ class EmojiKitchenGuidePageTests(PageTestCase):
 
     def test_the_page_holds_the_text_that_used_to_sit_above_the_blog_cards(self):
         html = self.fetch(self.GUIDE)
-        for text in ('These guides explain practical ways to mix sticker-style mashups', 'unofficial, fan-made website',
+        for text in ('Emoji Kitchen mixes two emojis into one sticker-style image', 'unofficial, fan-made website',
                      'What you will find here', 'How to choose a guide', 'Tools and collections alongside the guides',
-                     'About this independent site'):
+                     'About this independent site', 'How to Use Emoji Kitchen in 3 Steps',
+                     'Emoji Kitchen Combinations to Try', 'Tips for Creative Sticker Combinations'):
             self.assertIn(text, html, text)
         page = self.parse(self.GUIDE)
         self.assertEqual(len(page.h1), 1)
-        self.assertIn('<h1>Emoji Kitchen Guide</h1>', html)
+        self.assertIn('<h1>How to Use Emoji Kitchen (Plus Combos to Try)</h1>', html)
         self.assertEqual(page.canonical, COMBO_SITE + self.GUIDE)
         self.assertEqual(page.meta['og:url'], COMBO_SITE + self.GUIDE)
 
     def test_it_links_to_the_blog_and_the_pages_the_old_text_linked_to(self):
         html = self.fetch(self.GUIDE)
-        for href in ('/blog/', '/emoji-keyboard/', '/', '/emoji-combos/', '/emoji-keyboard-for-pc/', '/about-us/', '/disclaimer/', '/contact/'):
+        for href in ('/blog/', '/emoji-keyboard/', '/', '/emoji-combos/', '/emoji-keyboard-for-pc/', '/about-us/', '/disclaimer/', '/contact/',
+                     '/blog/emoji-kitchen-google-messages/', '/blog/emoji-kitchen-not-working/',
+                     '/blog/how-to-save-download-emoji-kitchen-stickers/'):
             self.assertIn(f'href="{href}"', html, href)
         self.assertNotIn('featured article below', html)
 
     def test_title_and_description_are_unique_and_a_sensible_length(self):
         page = self.parse(self.GUIDE)
-        self.assertEqual(_clean(page.title), 'Emoji Kitchen Guide: How to Use It on Any Device')
+        self.assertEqual(_clean(page.title), 'How to Use Emoji Kitchen: Steps and Combos to Try')
         self.assertLessEqual(len(_clean(page.title)), 60)
         self.assertLessEqual(len(page.meta['description']), 170)
         blog = self.parse('/blog/')
         self.assertNotEqual(_clean(page.title), _clean(blog.title))
         self.assertNotEqual(page.meta['description'], blog.meta['description'])
+
+    def test_how_to_faq_is_shown_and_in_faqpage_json_ld(self):
+        html = self.fetch(self.GUIDE)
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage']
+        self.assertEqual(len(faq), 1)
+        questions = [e['name'] for e in faq[0]['mainEntity']]
+        self.assertEqual(questions, [f['question'] for f in views.EMOJI_KITCHEN_GUIDE_FAQS])
+        self.assertEqual(len(questions), 5)
+        for question in questions:
+            self.assertIn(django_escape(question), html)
+        home_questions = {f['question'] for f in views.FAQS}
+        self.assertFalse(home_questions & set(questions))
+
+    def test_combinations_to_try_open_real_mashups_in_the_mixer(self):
+        from urllib.parse import parse_qs, unquote
+        html = self.fetch(self.GUIDE)
+        mixer = [unescape(h) for h in re.findall(r'href="(/\?emoji1=[^"]+)"', html)]
+        self.assertEqual(len(mixer), 12)
+        self.assertEqual(len(set(mixer)), 12)
+        for href in mixer:
+            query = parse_qs(urlparse(href).query)
+            self.assertTrue(views.combo_image_url(unquote(query['emoji1'][0]), unquote(query['emoji2'][0])), href)
+            self.assertTrue(href.endswith('#kitchen'), href)
+        self.assertNotIn('gstatic.com/android/keyboard/emojikitchen', html)
+        self.assertIn('unofficial, fan-made website', html)
 
     def test_the_guide_is_in_the_sitemap(self):
         self.assertIn('/emoji-kitchen-guide/', self.client.get('/sitemap.xml').content.decode())
@@ -2783,6 +2811,7 @@ class GoogleMessagesBlogSeedTests(TestCase):
         '/emoji-combos/love/',
         '/emoji-combos/funny/',
         '/blog/emoji-kitchen-whatsapp/',
+        '/emoji-kitchen-guide/',
     )
 
     def setUp(self):
