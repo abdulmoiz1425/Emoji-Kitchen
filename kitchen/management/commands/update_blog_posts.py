@@ -61,8 +61,12 @@ class Command(BaseCommand):
         failed = [s for s, plan in plans.items() if not plan.ok]
         if failed:
             raise CommandError(f'Cannot update {", ".join(failed)} (see above). Nothing was changed.')
+        changes = sum(len(p.field_changes) + sum(1 for _, s, _ in p.operations if s == 'will change') for p in plans.values())
+        if options['apply'] and not changes:
+            # nothing to save: do not write a backup (it could replace an earlier one) or bump updated_at
+            self.stdout.write(self.style.SUCCESS('\nEverything is already up to date. Nothing was changed.'))
+            return
         if not options['apply']:
-            changes = sum(len(p.field_changes) + sum(1 for _, s, _ in p.operations if s == 'will change') for p in plans.values())
             self.stdout.write(self.style.WARNING(
                 f'\nDRY RUN: nothing was changed. {changes} change(s) are ready. Run again with --apply to save them.'
                 if changes else '\nDRY RUN: everything is already up to date. Nothing to do.'))
@@ -92,6 +96,10 @@ class Command(BaseCommand):
         backup_dir.mkdir(parents=True, exist_ok=True)
         stamp = timezone.now().strftime('%Y%m%d-%H%M%S')
         backup_path = backup_dir / f'blog_posts_{stamp}.json'
+        n = 1
+        while backup_path.exists():   # never overwrite an earlier backup written in the same second
+            n += 1
+            backup_path = backup_dir / f'blog_posts_{stamp}-{n}.json'
         backup = {slug: {f: getattr(posts[slug], f) for f in BACKUP_FIELDS} for slug in plans}
         backup_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2), encoding='utf-8')
         self.stdout.write(f'\nBackup written: {backup_path}')

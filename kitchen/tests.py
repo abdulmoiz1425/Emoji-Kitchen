@@ -1807,6 +1807,30 @@ class BlogUpdateCommandTests(BlogUpdateTestCase):
             post = self.post(slug)
             self.assertEqual((post.title, post.excerpt, post.seo_title, post.content), old[slug], slug)
 
+    def test_second_apply_keeps_the_first_backup_and_saves_nothing(self):
+        # 2026-12-02 on production: two --apply runs in the same second wrote the same backup name, so the second
+        # (already-updated) backup replaced the first. A no-op apply now writes nothing at all.
+        old = self.post('emoji-kitchen-gboard').content
+        self.run_command('--apply')
+        stamp = self.post('emoji-kitchen-gboard').updated_at
+        output = self.run_command('--apply')
+        self.assertIn('Everything is already up to date. Nothing was changed.', output)
+        files = list(Path(self.tmp).glob('blog_posts_*.json'))
+        self.assertEqual(len(files), 1)
+        self.assertEqual(json.loads(files[0].read_text(encoding='utf-8'))['emoji-kitchen-gboard']['content'], old)
+        self.assertEqual(self.post('emoji-kitchen-gboard').updated_at, stamp)
+
+    def test_backup_name_never_overwrites_an_existing_file(self):
+        from unittest import mock
+        from django.utils import timezone
+        fixed = timezone.now()
+        earlier = Path(self.tmp) / f"blog_posts_{fixed.strftime('%Y%m%d-%H%M%S')}.json"
+        earlier.write_text('{"earlier": true}', encoding='utf-8')
+        with mock.patch('django.utils.timezone.now', return_value=fixed):
+            self.run_command('--apply', '--post', 'emoji-kitchen-gboard')
+        self.assertEqual(earlier.read_text(encoding='utf-8'), '{"earlier": true}')
+        self.assertEqual(len(list(Path(self.tmp).glob('blog_posts_*.json'))), 2)
+
     def test_running_it_twice_changes_nothing_the_second_time(self):
         self.run_command('--apply')
         after_first = {s: self.post(s).content for s in OLD_TITLES}
@@ -2017,9 +2041,10 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
 
     def test_restore_brings_back_og_fields_and_accepts_old_backups(self):
         BlogPost.objects.filter(slug='emoji-kitchen-whatsapp').update(og_title='Old og')
+        before = set(Path(self.tmp).glob('blog_posts_*.json'))
         self.run_command('--apply', '--post', 'emoji-kitchen-whatsapp')
         self.assertEqual(self.post('emoji-kitchen-whatsapp').og_title, '')
-        backup = sorted(Path(self.tmp).glob('blog_posts_*.json'))[-1]
+        (backup,) = set(Path(self.tmp).glob('blog_posts_*.json')) - before
         call_command('update_blog_posts', '--restore', str(backup), stdout=io.StringIO())
         self.assertEqual(self.post('emoji-kitchen-whatsapp').og_title, 'Old og')
         data = json.loads(backup.read_text(encoding='utf-8'))
