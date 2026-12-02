@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
@@ -1614,7 +1615,7 @@ OLD_TITLES = {   # the titles the live posts had before this update
 
 # how many of each post's original blocks the document tells us to replace (intro + named sections + one contents entry)
 EXPECTED_CHANGED_BLOCKS = {'emoji-kitchen-gboard': 14, 'emoji-kitchen-samsung': 16,
-                           'emoji-kitchen-iphone': 9, 'emoji-kitchen-whatsapp': 15}
+                           'emoji-kitchen-iphone': 9, 'emoji-kitchen-whatsapp': 17}   # whatsapp +2: title line, Android heading (spec 2026-12-01)
 
 
 class BlogUpdateTestCase(TestCase):
@@ -1804,7 +1805,7 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
             'emoji-kitchen-gboard': 'Make Gboard your active keyboard, open a chat, tap the emoji button and tap an emoji.',
             'emoji-kitchen-samsung': 'Install Gboard from the Play Store, then go to Settings > General management',
             'emoji-kitchen-iphone': 'Open the browser-based mixer, select two supported emojis and check whether a result appears.',
-            'emoji-kitchen-whatsapp': 'On a supported Android setup, Gboard may provide Emoji Kitchen suggestions',
+            'emoji-kitchen-whatsapp': 'On Android, set Gboard as your keyboard, open a WhatsApp chat',
         }
         for slug, text in quick.items():
             blocks = blog_updates.split_blocks(self.post(slug).content)
@@ -1863,6 +1864,48 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
             faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
             for entity in faq['mainEntity']:
                 self.assertNotIn('Quick note', entity['acceptedAnswer']['text'], slug)
+
+    def test_whatsapp_snippet_and_cleanup_spec_2026_12_01(self):
+        post = self.post('emoji-kitchen-whatsapp')
+        text = blog_updates.plain(post.content)
+        self.assertNotIn('Emoji Kitchen WhatsApp: How to Create and Send Stickers', text)
+        blocks = blog_updates.split_blocks(post.content)
+        self.assertTrue(blocks[0].text.startswith('Want to send an Emoji Kitchen mashup in a WhatsApp chat?'))
+        intro = blocks[1].html
+        self.assertIn('href="/blog/emoji-kitchen-iphone/"', intro)
+        self.assertIn('href="/blog/how-to-save-download-emoji-kitchen-stickers/"', intro)
+        self.assertEqual(sum(1 for b in blocks if b.text.startswith('Quick note:')), 1)
+        self.assertIn('WhatsApp', next(b.text for b in blocks if b.text.startswith('Quick note:')))
+        heads = self.headings('emoji-kitchen-whatsapp')
+        self.assertIn('How to Send Emoji Kitchen Stickers in WhatsApp on Android', heads)
+        self.assertNotIn('How to Use Emoji Kitchen WhatsApp Stickers on Android', heads)
+        self.assertEqual((post.og_title, post.og_description), ('', ''))
+        page = self.parse('/blog/emoji-kitchen-whatsapp/')
+        html = self.fetch('/blog/emoji-kitchen-whatsapp/')
+        title = re.search(r'<title>(.*?)</title>', html, re.S).group(1).strip()
+        og = re.search(r'<meta property="og:title" content="([^"]*)"', html).group(1)
+        self.assertEqual(unescape(og), unescape(title))
+        self.assertEqual(unescape(title), 'Emoji Kitchen WhatsApp Stickers: Send on Android & iPhone')
+        self.assertEqual(len(page.h1), 1)
+
+    def test_og_fields_are_only_touched_for_posts_that_name_them(self):
+        BlogPost.objects.filter(slug='emoji-kitchen-gboard').update(og_title='Keep me')
+        self.run_command('--apply')
+        self.assertEqual(self.post('emoji-kitchen-gboard').og_title, 'Keep me')
+
+    def test_restore_brings_back_og_fields_and_accepts_old_backups(self):
+        BlogPost.objects.filter(slug='emoji-kitchen-whatsapp').update(og_title='Old og')
+        self.run_command('--apply', '--post', 'emoji-kitchen-whatsapp')
+        self.assertEqual(self.post('emoji-kitchen-whatsapp').og_title, '')
+        backup = sorted(Path(self.tmp).glob('blog_posts_*.json'))[-1]
+        call_command('update_blog_posts', '--restore', str(backup), stdout=io.StringIO())
+        self.assertEqual(self.post('emoji-kitchen-whatsapp').og_title, 'Old og')
+        data = json.loads(backup.read_text(encoding='utf-8'))
+        for saved in data.values():
+            saved.pop('og_title'); saved.pop('og_description')
+        backup.write_text(json.dumps(data), encoding='utf-8')
+        call_command('update_blog_posts', '--restore', str(backup), stdout=io.StringIO())
+        self.assertEqual(self.post('emoji-kitchen-whatsapp').og_title, 'Old og')
 
     def test_the_whatsapp_independence_note_is_kept(self):
         text = blog_updates.plain(self.post('emoji-kitchen-whatsapp').content)

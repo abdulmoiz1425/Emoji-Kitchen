@@ -275,6 +275,13 @@ def rename_toc_entry(blocks, old, new):
 # ── Planning an update for one post ──────────────────────────────────────────
 
 FIELDS = ('title', 'excerpt', 'seo_title', 'seo_description')
+# Social fields are only touched for posts whose update lists them (blank = fall back to the SEO fields).
+OPTIONAL_FIELDS = ('og_title', 'og_description')
+
+
+def fields_for(update):
+    """The fields one post's update manages: the four core ones plus any optional ones it names."""
+    return FIELDS + tuple(f for f in OPTIONAL_FIELDS if f in update['fields'])
 
 
 class PostPlan:
@@ -296,7 +303,7 @@ class PostPlan:
 def plan_post(slug, current, update):
     """`current` is a dict with the post's fields and content; `update` is its entry in POST_UPDATES."""
     plan = PostPlan(slug)
-    for field in FIELDS:
+    for field in fields_for(update):
         new = update['fields'][field]
         if (current.get(field) or '') != new:
             plan.field_changes[field] = (current.get(field) or '', new)

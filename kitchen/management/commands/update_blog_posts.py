@@ -20,7 +20,7 @@ from kitchen import blog_updates
 from kitchen.blog_content import POST_UPDATES
 from kitchen.models import BlogPost
 
-BACKUP_FIELDS = ('title', 'excerpt', 'seo_title', 'seo_description', 'content', 'reading_time')
+BACKUP_FIELDS = ('title', 'excerpt', 'seo_title', 'seo_description', 'og_title', 'og_description', 'content', 'reading_time')
 
 
 def _reading_time(content):
@@ -54,7 +54,7 @@ class Command(BaseCommand):
         plans = {}
         for slug in slugs:
             post = posts[slug]
-            current = {f: getattr(post, f) for f in blog_updates.FIELDS + ('content',)}
+            current = {f: getattr(post, f) for f in blog_updates.fields_for(POST_UPDATES[slug]) + ('content',)}
             plans[slug] = blog_updates.plan_post(slug, current, POST_UPDATES[slug])
         self.report(plans, posts)
 
@@ -103,7 +103,7 @@ class Command(BaseCommand):
                     setattr(post, field, new)
                 post.content = plan.new_content
                 post.reading_time = _reading_time(post.content)
-                post.save(update_fields=list(blog_updates.FIELDS) + ['content', 'reading_time', 'updated_at'])
+                post.save(update_fields=list(blog_updates.fields_for(POST_UPDATES[slug])) + ['content', 'reading_time', 'updated_at'])
             # check the saved result before the transaction is allowed to finish
             for slug, plan in plans.items():
                 fresh = BlogPost.objects.get(slug=slug)
@@ -127,7 +127,9 @@ class Command(BaseCommand):
         with transaction.atomic():
             for slug, saved in backup.items():
                 post = posts[slug]
-                for field in BACKUP_FIELDS:
+                # backups written before og_* were added simply do not have them; leave those fields alone
+                fields = [f for f in BACKUP_FIELDS if f in saved]
+                for field in fields:
                     setattr(post, field, saved[field])
-                post.save(update_fields=list(BACKUP_FIELDS) + ['updated_at'])
+                post.save(update_fields=fields + ['updated_at'])
         self.stdout.write(self.style.SUCCESS(f'Restored {len(backup)} post(s) from {file}.'))

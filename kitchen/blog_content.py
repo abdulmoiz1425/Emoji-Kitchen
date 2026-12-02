@@ -25,6 +25,11 @@ QUICK_NOTE_SAMSUNG = bu.raw_p(
     '<strong>unofficial, fan-made</strong> website. It is <strong>not run by Google</strong> and isn\'t affiliated '
     'with Google, Gboard, Android, or Samsung. Google\'s own Emoji Kitchen feature is a separate product, and what '
     'it offers can differ from the mixer on this site.</p>')
+QUICK_NOTE_WHATSAPP = bu.raw_p(
+    '<p><strong>Quick note:</strong> Emoji Kitchen Hub (<a href="/">emojikitchenhub.com</a>) is an '
+    '<strong>unofficial, fan-made</strong> website. It is <strong>not run by Google</strong> and isn\'t affiliated '
+    'with Google, Gboard, Android, or WhatsApp. Google\'s own Emoji Kitchen feature is a separate product, and what '
+    'it offers can differ from the mixer on this site.</p>')
 UNOFFICIAL_MARKER = 'unofficial, fan-made'
 
 GBOARD_OTHER_DEVICES_LINKS = links([('iPhone guide', IPHONE), ('Samsung Galaxy guide', SAMSUNG), ('WhatsApp guide', WHATSAPP)])
@@ -200,27 +205,37 @@ POST_UPDATES = {
     'emoji-kitchen-whatsapp': {
         'fields': {
             'title': 'How to Share Emoji Kitchen Stickers in WhatsApp',
-            'excerpt': 'Learn how to share Emoji Kitchen mashups in WhatsApp as image stickers, how they differ from '
-                       'text emoji, and how to fix copy or attachment problems.',
-            'seo_title': 'How to Share Emoji Kitchen Stickers in WhatsApp',
-            'seo_description': 'Learn how to share supported emoji mashups in WhatsApp, the difference between '
-                               'text and image stickers, and how to fix sharing problems.',
+            # spec 2026-12-01: snippet rewrite; og_* cleared so they fall back to seo_title / seo_description
+            'excerpt': 'How to send Emoji Kitchen mashups in WhatsApp: Gboard stickers on Android, browser-made images '
+                       "on iPhone or PC, and fixes when they don't show.",
+            'seo_title': 'Emoji Kitchen WhatsApp Stickers: Send on Android & iPhone',
+            'seo_description': 'Send Emoji Kitchen mashups in WhatsApp: use Gboard on Android, or mix two emojis in a '
+                               'browser on iPhone and attach the image. No app download needed.',
+            'og_title': '',
+            'og_description': '',
         },
         'operations': [
-            ('introduction and quick answer', partial(bu.replace_intro, lead=1, new_blocks=[
-                p('Emoji combinations can be shared in WhatsApp in different ways depending on their source and format. A '
-                  'standard emoji is text, while a sticker-style mashup is an image. This difference affects how the '
-                  'result can be copied, attached and sent.'),
-                p('This guide focuses on sharing a supported mashup in WhatsApp. The exact steps depend on whether the '
-                  'result comes from Gboard, a browser-based mixer or another image source.'),
-                quick('On a supported Android setup, Gboard may provide Emoji Kitchen suggestions that can be sent through '
-                      'compatible applications. A browser-based mixer is another option for exploring supported pairs. Use '
-                      'the available copy or download controls only where they are supported, and attach the saved image '
-                      'when the destination application requires it.'),
+            ('duplicate title line', partial(bu.drop_title_line, text='Emoji Kitchen WhatsApp: How to Create and Send Stickers')),
+            ('introduction and quick answer', partial(bu.replace_intro, lead=0, new_blocks=[
+                p('Want to send an Emoji Kitchen mashup in a WhatsApp chat? WhatsApp has no mixer of its own, but you can still '
+                  'send one. On Android, Gboard (Google\'s keyboard) suggests mashup stickers while you type in WhatsApp. On an '
+                  'iPhone or a computer, you make the mashup in a browser first and send it as an image.'),
+                bu.raw_p('<p>This guide covers both ways step by step, why a mashup arrives as a sticker or image rather than an '
+                         'emoji character, and what to check when nothing shows up. iPhone users can also follow our '
+                         '<a href="/blog/emoji-kitchen-iphone/">Emoji Kitchen on iPhone guide</a>, and the '
+                         '<a href="/blog/how-to-save-download-emoji-kitchen-stickers/">save and download guide</a> shows how to keep a '
+                         'mashup for later.</p>'),
+                quick('On Android, set Gboard as your keyboard, open a WhatsApp chat, tap the emoji button and tap an emoji, then '
+                      'tap a mashup sticker above the emoji panel to send it. On iPhone or PC, mix two emojis in the Emoji Kitchen '
+                      'Hub mixer, copy or download the image, and paste or attach it in WhatsApp. No extra app is needed.'),
+                QUICK_NOTE_WHATSAPP,
             ])),
-            # spec 2026-11-17 §5: the visible unofficial / not-Google line, nothing else changes
+            # spec 2026-11-17 §5: the visible unofficial / not-Google line (a no-op once the intro above carries it)
             ('unofficial quick note', partial(bu.insert_after_quick_answer, new_block=QUICK_NOTE_GBOARD,
                                               skip_if=UNOFFICIAL_MARKER)),
+            # spec 2026-12-01 §2c: plainer Android heading
+            ('Android heading', partial(bu.rename_heading, old='How to Use Emoji Kitchen WhatsApp Stickers on Android',
+                                        new='How to Send Emoji Kitchen Stickers in WhatsApp on Android')),
             ('"What Is Emoji Kitchen on WhatsApp?" section', partial(bu.replace_section, old_heading='What Is Emoji Kitchen on WhatsApp?', new_blocks=[
                 h2('What Is Emoji Kitchen in WhatsApp?'),
                 p("Emoji Kitchen is Google's sticker-mixing feature, while WhatsApp is one of the applications in which a "
