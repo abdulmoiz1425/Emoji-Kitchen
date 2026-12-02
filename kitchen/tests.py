@@ -23,6 +23,7 @@ from emoji_kitchen.envfile import load_env
 
 from . import blog_content, blog_updates, explore
 
+from .combo_pages import COMBO_PAGES as COMBO_PAGES_DATA
 from .combo_tags import RESERVED_SLUGS, TAG_PAGES
 from .models import BlogPost
 from .sitemaps import ComboPageSitemap, StaticViewSitemap
@@ -1305,8 +1306,8 @@ COMBO_PAGE_TEXT = {
     '/emoji-combos/love/': ('Love Emoji Combos to Copy & Paste for Texts & Captions',
                             'Copy and paste love emoji combos with hearts, roses and soft faces for romantic texts, anniversaries, captions and bios. Tap Copy to use one.',
                             'Love emoji combos bring hearts, faces, flowers and other symbols together to add tone to a message.'),
-    '/emoji-combos/cute/': ('Cute Emoji Combos to Copy & Paste: Bows, Bunnies, Hearts',
-                            'Copy and paste cute emoji combos with bows, bunnies, flowers, hearts and soft faces for bios, texts and captions. Tap Copy, then paste anywhere.',
+    '/emoji-combos/cute/': ('Cute Emoji Combos & Combinations to Copy and Paste',   # 2026-12-02 ranking push
+                            'Copy and paste cute emoji combos 🎀🐰🤍 for bios, captions, usernames and texts: soft, kawaii, animal, food and Christmas sets. Tap Copy on any cute combo.',
                             'Cute emoji combos often use friendly faces, small animals, hearts, flowers, bows and soft colors.'),
     '/emoji-combos/aesthetic/': ('Aesthetic Emoji Combos to Copy & Paste for Bios, Captions',
                                  'Copy and paste aesthetic emoji combos sorted by mood, color and style, from soft and coquette to dark academia, for bios, captions and stories.',
@@ -1329,6 +1330,25 @@ COLLECTION_MINIMUMS = {
     READY_MADE: (155, 140), '/emoji-combos/love/': (352, 173), '/emoji-combos/cute/': (202, 185),
     '/emoji-combos/aesthetic/': (90, 194), '/emoji-combos/funny/': (159, 149), '/emoji-combos/pink/': (5, 140),
 }
+
+
+class CuteComboRankingPushTests(PageTestCase):
+    """2026-12-02: 'cute emoji combos' slipped 7.7 -> 8.7; the page also gets 'cute combo(s)' and 'cute emoji combinations'."""
+
+    def test_cute_page_answers_the_query_and_links_christmas(self):
+        html = self.fetch('/emoji-combos/cute/')
+        page = self.parse('/emoji-combos/cute/')
+        self.assertEqual(_clean(page.h1[0]), 'Cute Emoji Combos to Copy and Paste')   # H1 unchanged
+        self.assertIn('Looking for a cute emoji combo?', html)
+        self.assertIn('href="/emoji-combos/christmas/">cute Christmas emoji combos</a>', html)
+        self.assertIn('Last updated: December 2, 2026', html)
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+        names = [e['name'] for e in faq['mainEntity']]
+        self.assertEqual(len(names), 13)
+        self.assertIn('What are cute Christmas emoji combos?', names)
+        christmas = {e for _c, _l, e in COMBO_PAGES_DATA['christmas']['combos']}
+        for emoji in ('🎀🎄🩷', '🐧🧣💙', '🧸🎁🎀'):
+            self.assertIn(emoji, christmas)
 
 
 class ComboPagesContentTests(PageTestCase):

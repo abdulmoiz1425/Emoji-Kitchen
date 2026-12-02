@@ -371,6 +371,14 @@ CUTE_EMOJI_COMBOS_FAQS = [
         'answer': 'Two to four emojis work well for most messages and bios. Longer sequences can suit decorative profile layouts, borders, captions, or wallpapers where more visual decoration is expected.',
     },
     {
+        'question': 'What are cute Christmas emoji combos?',
+        'answer': 'Try 🎀🎄🩷 for a bow on the tree, 🐧🧣💙 for a penguin hug or 🧸🎁🎀 for a teddy gift. The Christmas emoji combos page has more cute, cozy and funny holiday sets.',
+    },
+    {
+        'question': 'What is a cute emoji combo for a best friend or a crush?',
+        'answer': 'For a best friend, playful pairs like 🐻🐰🤍 or 🍓🫶✨ work well. For a crush, keep it soft with 🌷💌🥺 or 🫧🎀💗. Short sets read as sweet rather than too much.',
+    },
+    {
         'question': 'When do cute emoji combos work best?',
         'answer': 'They suit friendly messages, thank-you notes, birthday captions, and approachable bios. Prefer two or three symbols in tight spaces, and preview the paste before posting.',
     },
