@@ -1647,7 +1647,7 @@ OLD_TITLES = {   # the titles the live posts had before this update
 
 
 # how many of each post's original blocks the document tells us to replace (intro + named sections + one contents entry)
-EXPECTED_CHANGED_BLOCKS = {'emoji-kitchen-gboard': 14, 'emoji-kitchen-samsung': 16,
+EXPECTED_CHANGED_BLOCKS = {'emoji-kitchen-gboard': 14, 'emoji-kitchen-samsung': 17,   # samsung +1: mixer link (2026-12-02)
                            'emoji-kitchen-iphone': 9, 'emoji-kitchen-whatsapp': 17}   # whatsapp +2: title line, Android heading (spec 2026-12-01)
 
 
@@ -1682,6 +1682,23 @@ class BlogUpdateTestCase(TestCase):
 
     def headings(self, slug, level='h2'):
         return [b.text for b in blog_updates.split_blocks(self.post(slug).content) if b.tag == level]
+
+
+class GboardRefreshOnTheLiveLayoutTests(BlogUpdateTestCase):
+    """The live Gboard post got the combo-links paragraph (seed_combo_page_links) before the 30 Nov update, so it
+    sits between the FAQs and the closing heading. The new FAQs must still land inside the FAQ section."""
+
+    def test_new_faqs_stay_in_the_faq_markup_and_the_combo_paragraph_survives(self):
+        call_command('seed_combo_page_links', '--apply', stdout=io.StringIO())
+        self.run_command('--apply')
+        out = self.run_command()
+        self.assertIn('everything is already up to date', out)
+        content = self.post('emoji-kitchen-gboard').content
+        self.assertIn('Prefer text over stickers?', content)
+        faq = [b for b in _ld_blocks(self.fetch('/blog/emoji-kitchen-gboard/')) if b.get('@type') == 'FAQPage'][0]
+        names = [e['name'] for e in faq['mainEntity']]
+        self.assertEqual(len(names), 11)
+        self.assertIn('What are good Emoji Kitchen combinations to try on Gboard?', names)
 
 
 class BlogUpdateHelpersTests(BlogUpdateTestCase):
@@ -1920,6 +1937,44 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
         self.assertEqual(unescape(og), unescape(title))
         self.assertEqual(unescape(title), 'Emoji Kitchen WhatsApp Stickers: Send on Android & iPhone')
         self.assertEqual(len(page.h1), 1)
+
+    def test_gboard_ranking_refresh_2026_12_02(self):
+        from urllib.parse import parse_qs, unquote
+        post = self.post('emoji-kitchen-gboard')
+        fields = blog_content.POST_UPDATES['emoji-kitchen-gboard']['fields']
+        self.assertEqual(post.seo_title, 'Emoji Kitchen on Gboard: How to Use It and Fix It')   # snippet frozen
+        self.assertEqual(post.seo_title, fields['seo_title'])
+        heads = self.headings('emoji-kitchen-gboard')
+        self.assertEqual(heads.count('Emoji Kitchen Combinations to Try on Gboard'), 1)
+        self.assertLess(heads.index('How to Use Emoji Kitchen on Gboard, Step by Step'),
+                        heads.index('Emoji Kitchen Combinations to Try on Gboard'))
+        content = post.content
+        self.assertIn('href="/emoji-kitchen-guide/"', content)
+        self.assertIn('<a href="/">Emoji Kitchen emoji mixer</a>', content)
+        hrefs = [unescape(h) for h in re.findall(r'href="(/\?emoji1=[^"]+)"', content)]
+        self.assertEqual(len(hrefs), len(blog_content.GBOARD_PAIRS))
+        for href in hrefs:
+            query = parse_qs(urlparse(href).query)
+            self.assertTrue(views.combo_image_url(unquote(query['emoji1'][0]), unquote(query['emoji2'][0])), href)
+        self.assertIn('Emoji stickers', blog_updates.plain(content))
+        html = self.fetch('/blog/emoji-kitchen-gboard/')
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+        names = [e['name'] for e in faq['mainEntity']]
+        self.assertEqual(len(names), 11)
+        self.assertIn('Where is the Emoji stickers setting in Gboard?', names)
+        self.assertEqual(names[-1], 'Is Emoji Kitchen available on iPhone?')
+
+    def test_posts_link_to_the_homepage_mixer_with_descriptive_anchors_2026_12_02(self):
+        self.assertIn('<a href="/">Emoji Kitchen online mixer</a>', self.post('emoji-kitchen-samsung').content)
+        fixtures = {
+            'emoji-kitchen-google-messages.html': '<a href="/">emoji mixer on Emoji Kitchen Hub</a>',
+            'emoji-kitchen-not-working.html': '<a href="/">Emoji Kitchen emoji mixer</a>',
+            'how-to-save-download-emoji-kitchen-stickers.html': '<a href="/">Emoji Kitchen mixer</a>',
+        }
+        for name, anchor in fixtures.items():
+            self.assertIn(anchor, (BLOG_SAMPLES / name).read_text(encoding='utf-8'), name)
+        self.assertNotIn('<a href="/">homepage</a>',
+                         (BLOG_SAMPLES / 'how-to-save-download-emoji-kitchen-stickers.html').read_text(encoding='utf-8'))
 
     def test_og_fields_are_only_touched_for_posts_that_name_them(self):
         BlogPost.objects.filter(slug='emoji-kitchen-gboard').update(og_title='Keep me')

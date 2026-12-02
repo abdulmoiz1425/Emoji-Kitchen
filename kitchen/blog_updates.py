@@ -250,6 +250,29 @@ def insert_after_quick_answer(blocks, new_block, skip_if):
     return blocks[:k] + [new_block] + blocks[k:], 'inserted 1 paragraph'
 
 
+def insert_before_heading(blocks, heading, new_blocks, level='h2'):
+    """Insert `new_blocks` directly before one heading. 'already applied' when the first new block is
+    already in the post (so a re-run, or a post that got the text another way, is left alone)."""
+    if any(b.html == new_blocks[0].html for b in blocks):
+        return blocks, 'already applied'
+    hits = _find_heading(blocks, heading, (level,))
+    if len(hits) != 1:
+        raise BlockError(f'heading "{heading}" found {len(hits)} times (expected exactly 1)')
+    i = hits[0]
+    return blocks[:i] + list(new_blocks) + blocks[i:], f'inserted {len(new_blocks)} block(s) before "{heading}"'
+
+
+def raw(tag, html):
+    """Any whole block (list, heading, paragraph) written by hand. `html` must start with <tag> and end with </tag>."""
+    if not (html.startswith(f'<{tag}') and html.endswith(f'</{tag}>')):
+        raise ValueError(f'raw needs a whole <{tag}>…</{tag}> element')
+    return Block(tag, html)
+
+
+def h3(text):
+    return Block('h3', f'<h3>{_esc(text)}</h3>')
+
+
 def raw_p(html):
     """A paragraph whose HTML (links, bold) is written by hand. `html` must be a whole <p>…</p>."""
     if not (html.startswith('<p>') and html.endswith('</p>')):

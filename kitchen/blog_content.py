@@ -6,7 +6,7 @@ they are written here as ordinary statements for visitors.
 from functools import partial
 
 from . import blog_updates as bu
-from .blog_updates import h2, links, ol, p, quick
+from .blog_updates import h2, h3, links, ol, p, quick
 
 HOME = '/'
 GBOARD = '/blog/emoji-kitchen-gboard/'
@@ -31,6 +31,52 @@ QUICK_NOTE_WHATSAPP = bu.raw_p(
     'with Google, Gboard, Android, or WhatsApp. Google\'s own Emoji Kitchen feature is a separate product, and what '
     'it offers can differ from the mixer on this site.</p>')
 UNOFFICIAL_MARKER = 'unofficial, fan-made'
+
+# 2026-12-02 ranking push for the Gboard post (pos 10.8 -> 13.3 in Nov). Title/meta stay (changed 30 Nov, 14-day freeze).
+# Every pair below is checked against kitchen/data/emoji_combos.json by the tests.
+GBOARD_PAIRS = [
+    ('💙', '🧁', 'a colour swap: a heart repaints the other emoji, here a blue cupcake'),
+    ('😂', '🍋', 'a face on an object: the lemon gets tears of joy'),
+    ('🤔', '🧐', 'two faces fused into one new expression'),
+    ('🤠', '🐸', 'a hat or accessory moves onto an animal'),
+    ('🐟', '⭐', 'two ideas that make a third: a starfish'),
+    ('🥰', '🥰', 'the same emoji twice, for an extra-strong version'),
+]
+
+
+def _mixer_href(first, second):
+    from urllib.parse import quote
+    return f'/?emoji1={quote(first)}&amp;emoji2={quote(second)}#kitchen'
+
+
+GBOARD_COMBOS_BLOCKS = [
+    h2('Emoji Kitchen Combinations to Try on Gboard'),
+    p('Not sure which pair to start with? These kinds of mashups show how Gboard mixes two emojis. Pick the first '
+      'emoji in Gboard, then the second, and look for the sticker above the keyboard.'),
+    bu.raw('ul', '<ul>\n' + '\n'.join(
+        f'<li><a href="{_mixer_href(a, b)}">{a} + {b}</a>: {note}.</li>' for a, b, note in GBOARD_PAIRS) + '\n</ul>'),
+    bu.raw_p('<p>Each link opens the pair in the free <a href="/">Emoji Kitchen emoji mixer</a> on this site, so you can '
+             'preview it in a browser first. For more ideas and the basics in one place, see our '
+             '<a href="/emoji-kitchen-guide/">how to use Emoji Kitchen guide</a>.</p>'),
+]
+
+GBOARD_NOT_SHOWING_EXTRA = [
+    bu.raw_p('<p><strong>Check the sticker setting.</strong> On many Gboard versions, mashup suggestions depend on an '
+             '<strong>Emoji stickers</strong> option in Gboard settings, usually under <em>Emojis, Stickers &amp; '
+             'GIFs</em>. If it is off, turn it on and reopen the chat. Menu names can differ by version.</p>'),
+    p('When a pair has no artwork, Gboard may show a small ghost or a message such as "Nothing to see here" instead '
+      'of a sticker. That means the pair is not supported, not that the feature is broken; pick a different second '
+      'emoji.'),
+]
+
+GBOARD_EXTRA_FAQS = [
+    h3('Where is the Emoji stickers setting in Gboard?'),
+    p('Open Gboard settings and look under Emojis, Stickers & GIFs for an Emoji stickers option. The exact wording '
+      'can change between Gboard versions, so use the search box in Gboard settings if you cannot find it.'),
+    h3('What are good Emoji Kitchen combinations to try on Gboard?'),
+    p('Start with a colour heart plus an object, like 💙 + 🧁, a face plus food, like 😂 + 🍋, or the same emoji '
+      'twice, like 🥰 + 🥰. Faces, hearts, animals and food usually have the most mashups.'),
+]
 
 GBOARD_OTHER_DEVICES_LINKS = links([('iPhone guide', IPHONE), ('Samsung Galaxy guide', SAMSUNG), ('WhatsApp guide', WHATSAPP)])
 GBOARD_OTHER_DEVICES_P = p('For Apple devices, use the iPhone guide. On a Samsung Galaxy phone, the Samsung guide '
@@ -95,6 +141,16 @@ POST_UPDATES = {
                   'guide when you need help sharing the result in a conversation.'),
                 links([('Open the mixer', HOME), ('Read the WhatsApp guide', WHATSAPP)]),
             ])),
+            # 2026-12-02 ranking push: combos to try, two more fixes, two more FAQs, links to the mixer and the guide
+            ('combinations to try', partial(bu.insert_before_heading, heading='How the New Browse and Favorites Experience Works',
+                                            new_blocks=GBOARD_COMBOS_BLOCKS)),
+            ('sticker setting and unsupported pairs', partial(bu.insert_before_heading,
+                                                              heading='Using Emoji Kitchen on Other Devices',
+                                                              new_blocks=GBOARD_NOT_SHOWING_EXTRA)),
+            # placed before the last question, so they stay inside the FAQ section (and its FAQPage data) even on the
+            # live post, where a combo-links paragraph sits between the FAQs and the closing heading
+            ('two more FAQs', partial(bu.insert_before_heading, heading='Is Emoji Kitchen available on iPhone?',
+                                      level='h3', new_blocks=GBOARD_EXTRA_FAQS)),
         ],
     },
     # ──────────────────────────────────────────────────────────────── Samsung
@@ -161,6 +217,12 @@ POST_UPDATES = {
                   'browser-based mixer when you want to test available combinations outside the keyboard workflow.'),
                 links([('Open the browser-based mixer', HOME)]),
             ])),
+            # 2026-12-02 ranking push: one descriptive link to the homepage mixer in the no-Gboard section
+            ('mixer link in the no-Gboard section', partial(bu.replace_paragraph_containing,
+                heading='How to Use Emoji Kitchen on Samsung Without Gboard', needle='A browser mixer is the simplest alternative',
+                new_block=bu.raw_p('<p>A browser mixer is the simplest alternative when you do not want to change keyboards. '
+                                   'Our free <a href="/">Emoji Kitchen online mixer</a> runs in Samsung Internet or Chrome, '
+                                   'so Samsung Keyboard can stay as your everyday keyboard.</p>'))),
         ],
     },
     # ───────────────────────────────────────────────────────────────── iPhone
