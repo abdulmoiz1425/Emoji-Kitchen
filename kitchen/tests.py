@@ -1351,6 +1351,20 @@ class CuteComboRankingPushTests(PageTestCase):
             self.assertIn(emoji, christmas)
 
 
+class ChristmasSeasonalLinksTests(PageTestCase):
+    """2026-12-02: more links into /emoji-combos/christmas/ and a short intro tweak. Title and meta are frozen until 26 Dec."""
+
+    def test_christmas_snippet_is_unchanged_and_more_pages_link_to_it(self):
+        page = self.parse('/emoji-combos/christmas/')
+        self.assertEqual(_clean(page.title), 'Cute Christmas Emoji Combos to Copy & Paste (Xmas Sets)')
+        self.assertEqual(page.meta['description'], 'Copy and paste cute Christmas emoji combos for cards, bios and group '
+                                                   'chats: aesthetic, cozy, funny and New Year Xmas sets. Tap Copy on any set to use it.')
+        self.assertEqual(_clean(page.h1[0]), 'Cute Christmas Emoji Combos to Copy and Paste')
+        self.assertIn('start with a cute Christmas emoji combo like 🎀🎄🩷 or 🐧🧣💙.', self.fetch('/emoji-combos/christmas/'))
+        for path in ('/emoji-combos/', '/emoji-combos/cute/', '/emoji-combos/love/', '/emoji-combos/funny/', '/'):
+            self.assertIn('/emoji-combos/christmas/', self.body_links(path), path)
+
+
 class ComboPagesContentTests(PageTestCase):
     def test_titles_and_meta_descriptions(self):
         for path, (title, meta, _intro) in COMBO_PAGE_TEXT.items():

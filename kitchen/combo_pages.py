@@ -541,7 +541,8 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                        'cozy, funny and New Year Xmas sets. Tap Copy on any set to use it.',
                'h1': 'Cute Christmas Emoji Combos to Copy and Paste',
                'intro': ['Christmas emoji combos bring trees, gifts, snow and warm drinks together for greetings, '
-                         'captions, Xmas bios and family group chats. Tap Copy on a set and paste it into your message.',
+                         'captions, Xmas bios and family group chats. Tap Copy on a set and paste it into your message, or start '
+                         'with a cute Christmas emoji combo like 🎀🎄🩷 or 🐧🧣💙.',
                          'The sets are grouped by feeling: cute, aesthetic, cozy nights in, festive and bright, funny '
                          'holiday moments, and wishes that bridge into the New Year. A set that matches the words you '
                          'write looks better than a long row of festive symbols.'],
