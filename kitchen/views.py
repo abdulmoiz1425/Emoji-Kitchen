@@ -909,6 +909,23 @@ EMOJI_COMBOS_HUB_PICKS = [
     ('Birthday', '🎂🥳🎈'),
 ]
 
+# 2026-12-02 ranking push: common "reaction" combos and what people usually mean by them. Plain text, with a Copy
+# button each. Meanings are the everyday readings, written cautiously (they vary between friend groups).
+EMOJI_COMBOS_HUB_MEANINGS = [
+    ('🥺👉👈', 'Shy ask', 'Um, can I ask you something? Used before a favour or a small confession.'),
+    ('💀💀💀', "I'm dead (laughing)", 'Something was so funny you "died". Common in group chats between friends.'),
+    ('😭🙏', 'Please / thank you so much', 'Begging for a favour, or very grateful after one.'),
+    ('👀🍿', 'Watching the drama', 'You are following a spicy thread or argument and want to see how it ends.'),
+    ('👁️👄👁️', 'Speechless', 'A blank stare after something shocking or awkward.'),
+    ('🤨📸', 'Caught in 4K', 'You noticed something suspicious and have the proof.'),
+    ('💅✨', 'Unbothered', 'Calm, confident and not letting anything spoil the mood.'),
+    ('🥹🫶', "That's so sweet", 'Touched by a kind message, sending love back.'),
+    ('🫠☕', 'Running on coffee', 'Tired, melting a little, and powered by caffeine.'),
+    ('🔥🔥🔥', 'This is amazing', 'Hype for a great photo, outfit, song or idea.'),
+    ('🙈💕', 'Shy crush', 'Embarrassed but happy, often after a compliment.'),
+    ('🫡✅', 'On it', 'A quick "got it, will do" reply for friends or teammates.'),
+]
+
 # Hub-only questions. They must not repeat the FAQ on /ready-made-emoji-combo/ (EMOJI_COMBOS_PAGE_FAQS).
 EMOJI_COMBOS_HUB_FAQS = [
     {
@@ -916,6 +933,12 @@ EMOJI_COMBOS_HUB_FAQS = [
         'answer': 'An emoji combo is a short row of standard emojis placed next to each other so they read as one idea, '
                   'such as a mood, an inside joke or a profile style. Because every emoji in the row is an ordinary '
                   'Unicode character, the whole combo copies and pastes like text.',
+    },
+    {
+        'question': 'What is the most common emoji combo?',
+        'answer': 'There is no official ranking, and favourites change with trends and friend groups. Reaction combos '
+                  'such as 🥺👉👈 (a shy ask), 💀💀💀 (laughing hard) and 👀🍿 (watching drama) are widely recognised, '
+                  'and the Popular Emoji Combos and What They Mean section on this page explains them with a Copy button.',
     },
     {
         'question': 'Where do I find the full list of emoji combos to copy?',
@@ -996,6 +1019,7 @@ def emoji_combos(request):
         'page_meta': EMOJI_COMBOS_HUB_META,
         'faqs': EMOJI_COMBOS_HUB_FAQS,
         'picks': [{'label': label, 'emoji': emoji} for label, emoji in EMOJI_COMBOS_HUB_PICKS],
+        'meanings': [{'emoji': emoji, 'label': label, 'note': note} for emoji, label, note in EMOJI_COMBOS_HUB_MEANINGS],
         'categories': [
             {'href': reverse(url_name), 'label': label, 'blurb': blurb}
             for url_name, label, blurb in EMOJI_COMBOS_HUB_CATEGORIES

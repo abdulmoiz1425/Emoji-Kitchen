@@ -17,7 +17,7 @@
     <div class="section-head section-head--center animate-up">
       <span class="section-badge">🎭 Emoji Combos</span>
       <h1>Emoji Combos to Copy &amp; Paste for Every Mood</h1>
-      <p>Emoji combos are short rows of emojis that work together to say one thing: a mood, a joke, a season or a profile style. Pick a theme below, or open the <a href="{% url 'ready_made_emoji_combo' %}">Ready Made Emoji Combo</a> page to browse, search and copy sets in one tap.</p>
+      <p>Emoji combos are short rows of emojis that work together to say one thing: a mood, a joke, a season or a profile style. Find the right emoji combo for a bio, caption or reply: pick a theme below, or open the <a href="{% url 'ready_made_emoji_combo' %}">Ready Made Emoji Combo</a> page to browse, search and copy sets in one tap.</p>
       <a href="{% url 'ready_made_emoji_combo' %}" class="btn btn--primary" style="margin-top:8px">Open Ready Made Emoji Combo 🎭</a>
       <form method="get" action="{% url 'emoji_combos_search' %}" role="search" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px">
         <input type="search" name="q" class="combo-search" maxlength="60" placeholder="Search every combo by word or emoji…" aria-label="Search emoji combos" autocomplete="off" required style="flex:1 1 260px;max-width:420px" />
@@ -79,6 +79,53 @@
         <li><strong>Mark an occasion.</strong> Birthdays, anniversaries, Christmas and New Year all have sets that people reuse every year.</li>
       </ul>
       <p>The best emoji combos are short and focused. Pick one theme, choose emojis that share a colour or a feeling, and stop before the row turns into noise. The theme and keyword pages below are organised that way, so every set already follows one idea.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ COMBO MEANINGS ══ -->
+<section class="section" style="padding-top:0" id="combo-meanings">
+  <div class="container container--narrow">
+    <div class="section-head section-head--center animate-up">
+      <h2>Popular Emoji Combos and What They Mean</h2>
+      <p>Some emoji combos are used so often that they work like short phrases. Here is what each one usually means and when it fits. Tap <strong>Copy</strong> to use it.</p>
+    </div>
+    <div class="combo-tool animate-up">
+      <div class="combo-grid" id="hub-meanings" data-copy-grid>
+        {% for c in meanings %}<div class="combo-card" title="{{ c.note }}">
+          <span class="combo-card__emoji">{{ c.emoji }}</span>
+          <span class="combo-card__label">{{ c.label }}</span>
+          <button class="combo-card__copy" data-combo="{{ c.emoji }}">📋 Copy</button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="blog-detail__content" style="margin-top:24px">
+      <ul>
+        {% for c in meanings %}<li><strong>{{ c.emoji }} {{ c.label }}:</strong> {{ c.note }}</li>
+        {% endfor %}
+      </ul>
+      <p>Meanings shift between friend groups and age groups. 💀 and 😭 often mean laughing rather than sadness in casual chats, but someone who reads them literally may not get the joke. With family, teachers or coworkers, a plain sentence or a simple 🙂👍 is the safer emoji combo. For more reaction sets, open the <a href="/emoji-combos/funny/">funny emoji combos</a> page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ BY USE CASE ══ -->
+<section class="section" style="padding-top:0">
+  <div class="container container--narrow">
+    <div class="blog-detail__content">
+      <h2>Pick an Emoji Combo by Where You Will Use It</h2>
+      <p>The same emoji combo can feel right in a chat and wrong in a bio. Start from where it will be seen:</p>
+      <h3>Instagram, TikTok and Discord bios</h3>
+      <p>Bios have little space, so two or three emojis that match your interests work best, such as 📚☕🌙 for a reader or 🎧🎮✨ for a gamer. The <a href="/emoji-combos/bio/">emoji combos for bio</a> page sorts sets by hobby, and <a href="/emoji-combos/aesthetic/">aesthetic emoji combos</a> help a profile keep one colour story.</p>
+      <h3>Photo captions and stories</h3>
+      <p>Match the combo to the picture: 🌊🐚☀️ for a beach post, 🍂☕🧣 for autumn, 🎄🎁✨ in December. Seasonal and themed sets live on the <a href="/emoji-combos/christmas/">Christmas emoji combos</a>, <a href="/emoji-combos/ocean/">ocean emoji combos</a> and <a href="/emoji-combos/cute/">cute emoji combos</a> pages.</p>
+      <h3>Texts to a partner or crush</h3>
+      <p>Soft hearts and flowers say more than a row of red hearts: try 🫶💌🌹 or 🥰🌷✨. See <a href="/emoji-combos/love/">love emoji combos</a> for romantic sets and <a href="/emoji-combos/heart/">heart emoji combos</a> for every heart colour.</p>
+      <h3>Group chats and replies</h3>
+      <p>Short reaction combos keep a chat moving, like the ones in the meanings list above. Inside jokes with friends fit the <a href="/emoji-combos/friendship/">best friend emoji combos</a>, and birthdays in the group chat have their own <a href="/emoji-combos/birthday/">birthday emoji combos</a>.</p>
+      <h3>Usernames and display names</h3>
+      <p>One or two emojis next to a name are enough, for example ⭐ or 🐰🎀. Some apps limit which characters a username may contain, so test it first; display names usually accept emojis even when usernames do not. The <a href="/emoji-combos/kawaii/">kawaii emoji combos</a> and <a href="/emoji-combos/sparkles/">sparkles emoji combos</a> pages have short sets that suit names.</p>
     </div>
   </div>
 </section>

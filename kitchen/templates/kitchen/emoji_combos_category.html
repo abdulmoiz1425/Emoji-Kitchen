@@ -15,6 +15,7 @@
 <section class="section" style="padding-bottom:0">
   <div class="container container--narrow">
     <div class="section-head section-head--center animate-up">
+      {% with crumb=page.label|add:" Emoji Combos" %}{% include "kitchen/_combo_breadcrumb.html" %}{% endwith %}
       <span class="section-badge">{{ page.badge }}</span>
       <h1>{{ page.h1 }}</h1>
       <p class="section-head__sub" style="font-size:.78rem;color:var(--t3);margin-top:-8px">

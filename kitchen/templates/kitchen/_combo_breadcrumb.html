@@ -1,0 +1,5 @@
+{# Breadcrumb for combo theme/keyword pages: Emoji Kitchen > Emoji Combos > this page (visible + BreadcrumbList JSON-LD). #}
+<nav class="combo-breadcrumb" aria-label="Breadcrumb" style="font-size:.8rem;color:var(--t3);margin-bottom:10px">
+  <a href="{% url 'home' %}">Emoji Kitchen</a> &rsaquo; <a href="{% url 'emoji_combos' %}">Emoji Combos</a> &rsaquo; <span aria-current="page">{{ crumb }}</span>
+</nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emoji Kitchen", "item": "{{ SITE_URL }}/"}, {"@type": "ListItem", "position": 2, "name": "Emoji Combos", "item": "{{ SITE_URL }}/emoji-combos/"}, {"@type": "ListItem", "position": 3, "name": "{{ crumb|escapejs }}", "item": "{{ canonical_url }}"}]}</script>

@@ -4605,7 +4605,8 @@ class ComboCategoryPageTests(PageTestCase):
                         'How to Copy and Paste Emoji Combos on iPhone, Android and PC',
                         'Tips for Making Your Own Emoji Combo', 'Emoji Combos: Questions and Answers'):
             self.assertIn(heading, html)
-        self.assertEqual(html.count('class="combo-card__copy"'), len(views.EMOJI_COMBOS_HUB_PICKS))
+        self.assertEqual(html.count('class="combo-card__copy"'),
+                         len(views.EMOJI_COMBOS_HUB_PICKS) + len(views.EMOJI_COMBOS_HUB_MEANINGS))
         self.assertIn('data-copy-grid', html)
         self.assertIn('kitchen/js/combo_copy.js', html)
         self.assertEqual(len(re.findall(r'<details class="faq-item[ "]', html)), len(views.EMOJI_COMBOS_HUB_FAQS))
@@ -4622,6 +4623,43 @@ class ComboCategoryPageTests(PageTestCase):
             self.assertIn(path, self.body_links('/emoji-combos/'), path)
         self.assertIn('unofficial fan site', html)
         self.assertGreater(len(_visible_text(html).split()), 1200)
+
+    def test_hub_explains_popular_combo_meanings_and_use_cases_2026_12_02(self):
+        html = self.fetch('/emoji-combos/')
+        page = self.parse('/emoji-combos/')
+        for heading in ('Popular Emoji Combos and What They Mean', 'Pick an Emoji Combo by Where You Will Use It',
+                        'Instagram, TikTok and Discord bios', 'Group chats and replies'):
+            self.assertIn(heading, html)
+        grid = html[html.index('id="hub-meanings"'):]
+        grid = grid[:grid.index('</div>\n    </div>')]
+        for emoji, label, note in views.EMOJI_COMBOS_HUB_MEANINGS:
+            self.assertIn(f'data-combo="{emoji}"', grid, emoji)
+            self.assertIn(django_escape(note), html, emoji)
+        emojis = [e for e, _l, _n in views.EMOJI_COMBOS_HUB_MEANINGS]
+        self.assertEqual(len(emojis), len(set(emojis)))
+        links = self.body_links('/emoji-combos/')
+        for path in ('/emoji-combos/bio/', '/emoji-combos/funny/', '/emoji-combos/friendship/', '/emoji-combos/christmas/'):
+            self.assertIn(path, links, path)
+        # the title and H1 stay as they were (recrawled 27 Nov), and the copy is not stuffed
+        self.assertEqual(_clean(page.title), 'Emoji Combos: Copy & Paste Ideas for Every Mood')
+        text = _visible_text(html).lower()
+        self.assertLess(text.count('emoji combo') / len(text.split()), 0.04)
+
+    def test_every_theme_and_keyword_page_has_a_breadcrumb_to_the_hub(self):
+        for path in COMBOS + MORE_COMBOS + TAG_PATHS:
+            html = self.fetch(path)
+            nav = html[html.index('class="combo-breadcrumb"'):]
+            nav = nav[:nav.index('</nav>')]
+            self.assertIn('<a href="/emoji-combos/">Emoji Combos</a>', nav, path)
+            self.assertIn('<a href="/">Emoji Kitchen</a>', nav, path)
+            crumbs = [b for b in _ld_blocks(html) if b.get('@type') == 'BreadcrumbList']
+            self.assertEqual(len(crumbs), 1, path)
+            items = crumbs[0]['itemListElement']
+            self.assertEqual([i['position'] for i in items], [1, 2, 3], path)
+            self.assertEqual(items[1]['item'], COMBO_SITE + '/emoji-combos/', path)
+            self.assertEqual(items[2]['item'], COMBO_SITE + path, path)
+            self.assertTrue(items[2]['name'].endswith('Emoji Combos'), path)
+            self.assertIn(f'aria-current="page">{items[2]["name"]}</span>', nav, path)
 
     def test_ready_made_page_keeps_all_the_content_the_hub_used_to_have(self):
         html = self.fetch(READY_MADE)
@@ -6825,7 +6863,8 @@ class HubCtrV2ReconciledTests(PageTestCase):
         self.assertEqual(_clean(page.title), views.EMOJI_COMBOS_HUB_TITLE)
         self.assertIn('Copy & Paste', views.EMOJI_COMBOS_HUB_TITLE)
         html = self.fetch('/emoji-combos/')
-        self.assertEqual(html.count('class="combo-card__copy"'), 12)
+        picks = html[html.index('id="hub-picks"'):html.index('id="hub-meanings"')]   # 12 picks; meanings grid added 12-02
+        self.assertEqual(picks.count('class="combo-card__copy"'), 12)
         for emoji in ('🧸🍓🤍', '🤡📸💀', '🫶💌🌹', '🎂🥳🎈'):
             self.assertIn(f'data-combo="{emoji}"', html)
         library = set(combo_counts.template_sets('ready_made_emoji_combo.html'))
@@ -6835,4 +6874,4 @@ class HubCtrV2ReconciledTests(PageTestCase):
         names = [q['name'] for q in [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]['mainEntity']]
         self.assertIn('Where can I find cute, funny or aesthetic emoji combos?', names)
         self.assertIn('Do you have Christmas, birthday or love emoji combos?', names)
-        self.assertEqual(len(names), 8)
+        self.assertEqual(len(names), 9)   # 2026-12-02: + 'What is the most common emoji combo?'
