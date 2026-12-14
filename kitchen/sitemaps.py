@@ -90,6 +90,8 @@ COMBO_PAGE_URL_NAMES = (
     'emoji_combos_bio',
     'emoji_combos_dark',
     'emoji_combos_christmas',
+    'emoji_combos_new-year',
+    'emoji_combos_winter',
 )
 
 

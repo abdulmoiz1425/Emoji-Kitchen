@@ -57,6 +57,8 @@ MORE_COMBOS = [
     '/emoji-combos/bio/',
     '/emoji-combos/dark/',
     '/emoji-combos/christmas/',
+    '/emoji-combos/new-year/',
+    '/emoji-combos/winter/',
 ]
 LEGAL = ['/about-us/', '/contact/', '/privacy/', '/terms/', '/disclaimer/', '/cookie-policy/']
 ALL_PAGES = HUBS + [READY_MADE, PC] + COMBOS + MORE_COMBOS + ['/blog/'] + POSTS + LEGAL
@@ -274,9 +276,9 @@ class SitemapTests(PageTestCase):
     def test_counts_and_drafts(self):
         locs = self.locations()
         self.assertEqual(len(StaticViewSitemap().items()), 16)   # 12 pages + art editor + dot art generator + mood finder + guide
-        # hub + ready made + 5 older + 6 category pages + one page per keyword
-        self.assertEqual(len(ComboPageSitemap().items()), 13 + len(TAG_PAGES))
-        self.assertEqual(len(locs), 16 + 13 + len(TAG_PAGES) + len(POST_SLUGS))
+        # hub + ready made + 5 older + 8 category pages + one page per keyword
+        self.assertEqual(len(ComboPageSitemap().items()), 15 + len(TAG_PAGES))
+        self.assertEqual(len(locs), 16 + 15 + len(TAG_PAGES) + len(POST_SLUGS))
         self.assertFalse(any('hidden-draft' in l for l in locs))
 
     def test_every_sitemap_url_is_clean(self):
@@ -4682,7 +4684,7 @@ class ComboCategoryPageTests(PageTestCase):
         links = self.body_links(READY_MADE)
         for path in MORE_COMBOS:
             self.assertIn(path, links)
-        for theme in ['Birthday', 'Friendship', 'Sad', 'Dark', 'Christmas']:
+        for theme in ['Birthday', 'Friendship', 'Sad', 'Dark', 'Christmas', 'New Year', 'Winter']:
             self.assertIn(f'<h3>{theme} Emoji Combos</h3>', html)
         self.assertIn('<h3>Emoji Combos for Bio</h3>', html)
         self.assertIn('<h2>Want One Image Instead of a Row of Emojis?</h2>', html)
@@ -4704,7 +4706,7 @@ class ComboCategoryPageTests(PageTestCase):
         links = self.body_links('/emoji-combos/')
         for path in [READY_MADE] + COMBOS + MORE_COMBOS:
             self.assertIn(path, links, f'hub does not link to {path}')
-        self.assertEqual(len(re.findall(r'<a href="/emoji-combos/[a-z]+/" class="feature-card', html)),
+        self.assertEqual(len(re.findall(r'<a href="/emoji-combos/[a-z-]+/" class="feature-card', html)),
                          len(COMBOS) + len(MORE_COMBOS))
         self.assertEqual(page.canonical, COMBO_SITE + '/emoji-combos/')
         self.assertIsNone(re.search(r'\d', _clean(page.title) + page.meta['description'] + page.h1[0]))
@@ -6994,3 +6996,30 @@ class HubCtrV2ReconciledTests(PageTestCase):
         self.assertIn('Where can I find cute, funny or aesthetic emoji combos?', names)
         self.assertIn('Do you have Christmas, birthday or love emoji combos?', names)
         self.assertEqual(len(names), 9)   # 2026-12-02: + 'What is the most common emoji combo?'
+
+
+class SeasonalComboPagesDecember2026Tests(PageTestCase):
+    """2026-12-14: new /emoji-combos/new-year/ and /emoji-combos/winter/ pages, links from the hub and Christmas."""
+
+    def _check(self, path, title):
+        response = self.client.get(path)
+        self.assertEqual(response.status_code, 200)
+        page = self.parse(path)
+        self.assertEqual(_clean(page.title), title)
+        self.assertEqual(len(page.h1), 1)
+        self.assertEqual(page.canonical, 'https://emojikitchenhub.com' + path)
+        self.assertIn('https://emojikitchenhub.com' + path, self.fetch('/sitemap.xml'))
+        self.assertIn(path, self.body_links('/emoji-combos/'))
+
+    def test_new_year_page(self):
+        self._check('/emoji-combos/new-year/', 'New Year Emoji Combos to Copy & Paste: Wishes & NYE')
+        self.assertIn('/emoji-combos/new-year/', self.body_links('/emoji-combos/christmas/'))
+
+    def test_winter_page(self):
+        self._check('/emoji-combos/winter/', 'Winter Emoji Combos to Copy & Paste: Cozy & Aesthetic')
+        self.assertIn('/emoji-combos/winter/', self.body_links('/emoji-combos/christmas/'))
+        self.assertIn('/emoji-combos/new-year/', self.body_links('/emoji-combos/winter/'))
+
+    def test_christmas_snippet_still_frozen(self):
+        page = self.parse('/emoji-combos/christmas/')
+        self.assertEqual(_clean(page.title), 'Cute Christmas Emoji Combos to Copy & Paste (Xmas Sets)')

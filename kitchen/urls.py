@@ -31,6 +31,8 @@ urlpatterns = [
     path('emoji-combos/bio/', views.emoji_combos_category, {'slug': 'bio'}, name='emoji_combos_bio'),
     path('emoji-combos/dark/', views.emoji_combos_category, {'slug': 'dark'}, name='emoji_combos_dark'),
     path('emoji-combos/christmas/', views.emoji_combos_category, {'slug': 'christmas'}, name='emoji_combos_christmas'),
+    path('emoji-combos/new-year/', views.emoji_combos_category, {'slug': 'new-year'}, name='emoji_combos_new-year'),
+    path('emoji-combos/winter/', views.emoji_combos_category, {'slug': 'winter'}, name='emoji_combos_winter'),
     path('emoji-combos/search/', views.emoji_combos_search, name='emoji_combos_search'),
     path('emoji-combos/mood/', views.emoji_combos_mood, name='emoji_combos_mood'),
     # Keyword pages. Every fixed page above is matched first; a slug that is not a known keyword is a 404.

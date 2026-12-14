@@ -1002,6 +1002,8 @@ EMOJI_COMBOS_HUB_CATEGORIES = [
     ('emoji_combos_sad', 'Sad', 'Rainy and heartbreak sets for low moods.'),
     ('emoji_combos_dark', 'Dark', 'Gothic, witchy and dark academia looks.'),
     ('emoji_combos_christmas', 'Christmas', 'Cozy, festive and funny holiday sets.'),
+    ('emoji_combos_new-year', 'New Year', 'Countdown, wishes, resolutions and Lunar New Year sets.'),
+    ('emoji_combos_winter', 'Winter', 'Snow, cozy, pink winter and cold weather sets.'),
     ('emoji_combos_bio', 'Bio', 'Sets sorted by interest for your profile.'),
 ]
 
