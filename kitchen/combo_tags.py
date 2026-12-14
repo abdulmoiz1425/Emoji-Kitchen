@@ -13,7 +13,7 @@ by the test suite, and the sets on a page are unique within that page.
 # Url names of the pages that already own a slug, so a tag can never shadow one of them.
 RESERVED_SLUGS = frozenset({
     'love', 'cute', 'aesthetic', 'funny', 'pink', 'birthday', 'sad', 'friendship', 'bio', 'dark',
-    'christmas', 'new-year', 'winter', 'search', 'mood', 'tag', 'tags',
+    'christmas', 'new-year', 'winter', 'valentines', 'search', 'mood', 'tag', 'tags',
 })
 
 MASHUP_NOTE = 'Mashups are pictures, so send them as an image or sticker rather than pasting them as text.'

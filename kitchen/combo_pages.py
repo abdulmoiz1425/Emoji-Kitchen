@@ -882,4 +882,127 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
             'siblings': [('christmas', 'Christmas emoji combos'),
                          ('new-year', 'New Year emoji combos'),
                          ('cute', 'cute emoji combos')],
-            'siblings_cta': 'Celebrating the holidays? See <a href="/emoji-combos/christmas/">Christmas emoji combos</a>. Counting down to midnight? Browse <a href="/emoji-combos/new-year/">New Year emoji combos</a>. For sweeter sets all year, try <a href="/emoji-combos/cute/">cute emoji combos</a>.'}}
+            'siblings_cta': 'Celebrating the holidays? See <a href="/emoji-combos/christmas/">Christmas emoji combos</a>. Counting down to midnight? Browse <a href="/emoji-combos/new-year/">New Year emoji combos</a>. For sweeter sets all year, try <a href="/emoji-combos/cute/">cute emoji combos</a>.'},
+ 'valentines': {'slug': 'valentines',
+                'label': 'Valentine’s Day',
+                'badge': '💘 Valentine’s Day Emoji Combos',
+                'title': "Valentine's Day Emoji Combos to Copy & Paste: Cute Sets",
+                'meta': "Copy and paste Valentine's Day emoji combos for texts, cards and captions: cute, romantic, crush, Galentine's, funny and self-love sets. Tap Copy.",
+                'h1': 'Valentine’s Day Emoji Combos to Copy and Paste',
+                'intro': ['Valentine’s Day emoji combos turn a short “be mine” text, a card caption or a story post into '
+                          'something that feels made for one person. Tap Copy on a set and paste it after your words, or '
+                          'start with an easy one like 💘💌🥺.',
+                          'The sets are grouped by who they are for: a partner, a crush, your best friends on '
+                          'Galentine’s Day, or yourself. There are cute and aesthetic looks too, plus a few jokes for '
+                          'anyone who would rather laugh on Valentine’s Day itself.'],
+                'filters': [('partner', '💑 For your partner'),
+                            ('crush', '🙈 Crush'),
+                            ('cute', '🐰 Cute'),
+                            ('aesthetic', '🌹 Aesthetic'),
+                            ('galentine', '👯 Galentine’s'),
+                            ('funny', '😂 Funny'),
+                            ('single', '🍫 Self-love')],
+                'combos': [
+                            ('partner', 'Be mine', '💘💌🥺'),
+                            ('partner', 'Forever yours', '💍💞♾️'),
+                            ('partner', 'Love you more', '❤️‍🔥🫶💯'),
+                            ('partner', 'Dinner date', '🍝🕯️🍷'),
+                            ('partner', 'Roses for you', '🌹💐💝'),
+                            ('partner', 'Sealed with a kiss', '💌💋🤍'),
+                            ('partner', 'My person', '🫂❤️🏡'),
+                            ('partner', 'Chocolate and roses', '🍫🌹💕'),
+                            ('crush', 'Secret admirer', '🕵️💌💗'),
+                            ('crush', 'Butterflies', '🦋😳💓'),
+                            ('crush', 'Thinking of you', '💭💘🌙'),
+                            ('crush', 'Will you be mine?', '👉👈💘'),
+                            ('crush', 'Blushing', '😊💞🌸'),
+                            ('crush', 'Heart eyes', '😍💘✨'),
+                            ('crush', 'Cupid’s arrow', '🏹💘😵‍💫'),
+                            ('crush', 'Love note', '📝💗🤭'),
+                            ('cute', 'Teddy love', '🧸💝🎀'),
+                            ('cute', 'Bunny hug', '🐰🤗💕'),
+                            ('cute', 'Love birds', '🦜💞🌷'),
+                            ('cute', 'Strawberry kiss', '🍓💋🩷'),
+                            ('cute', 'Cupcake crush', '🧁💘🎀'),
+                            ('cute', 'Puppy valentine', '🐶💘🦴'),
+                            ('cute', 'Kitty valentine', '🐱💌🩷'),
+                            ('cute', 'Little heart', '🐣💗🌷'),
+                            ('aesthetic', 'Red and pink', '❤️🩷🌹'),
+                            ('aesthetic', 'Rose petals', '🥀🌹🕯️'),
+                            ('aesthetic', 'Love letter', '✉️🕊️🤍'),
+                            ('aesthetic', 'Blossom love', '🌸💗☁️'),
+                            ('aesthetic', 'Swan and roses', '🦢🌹🤍'),
+                            ('aesthetic', 'Candlelit', '🕯️🍷🌹'),
+                            ('aesthetic', 'Cherry red', '🍒❤️🖤'),
+                            ('aesthetic', 'Ballet pink', '🩰🩷💌'),
+                            ('galentine', 'Galentine’s brunch', '🥞🥂👯‍♀️'),
+                            ('galentine', 'Besties forever', '👯‍♀️💖🌷'),
+                            ('galentine', 'Girls’ night', '💅🍿💗'),
+                            ('galentine', 'Pink purse', '👛🩷✨'),
+                            ('galentine', 'Friend love', '🫶🌼💛'),
+                            ('galentine', 'Pizza with the girls', '🍕💘👯'),
+                            ('galentine', 'Spa day', '🧖‍♀️🫧💗'),
+                            ('galentine', 'Matching hearts', '👭💞🎀'),
+                            ('funny', 'My bed is my valentine', '🛏️💘😴'),
+                            ('funny', 'Pizza is my valentine', '🍕❤️😋'),
+                            ('funny', 'Cupid missed', '🏹💔😂'),
+                            ('funny', 'Chocolate thief', '🍫🫣😈'),
+                            ('funny', 'Cheesy line', '🧀💘😏'),
+                            ('funny', 'Allergic to love', '🌬️💘🤧'),
+                            ('funny', 'Too much candy', '🍬🍭🤢'),
+                            ('funny', 'Wi-Fi valentine', '📶❤️📱'),
+                            ('single', 'Self love', '🛁🕯️💖'),
+                            ('single', 'Me and my chocolate', '🍫🫶😌'),
+                            ('single', 'Party of one', '🍷🎬🛋️'),
+                            ('single', 'Dog is my valentine', '🐶❤️🏡'),
+                            ('single', 'Treat yourself', '🛍️💐😎'),
+                            ('single', 'Buy your own flowers', '💐🪞💗'),
+                            ('single', 'Queen energy', '💅✨👑'),
+                            ('single', 'Solo movie night', '🍿🎬🧸'),
+                ],
+                'sections': [('Writing a Valentine’s Message With Emojis',
+                              ['Write the sentence first, then let a short set finish it, for example: “Happy '
+                               'Valentine’s Day. Still my favourite person. 🫂❤️🏡”. Hearts and roses suit a partner, a '
+                               'shy face or a pointing pair suits a crush, and flowers or a brunch set keep it light for '
+                               'friends.',
+                               'Think about who will read it. A crush you barely know may find a row of kiss marks too '
+                               'much, while a long-term partner will probably enjoy it. When in doubt, choose fewer emojis '
+                               'and softer colors.']),
+                             ('What the Classic Valentine Emojis Mean',
+                              ['💘 is the heart with Cupid’s arrow, so it fits a first “I like you”. 💌 is a love letter, '
+                               '💝 a heart wrapped as a gift, and 🌹 the classic red rose. 💞 and 💕 feel playful, while ❤️ '
+                               'is the most direct. 🍫 and 💐 are the gifts people actually give on the day.']),
+                             ('Galentine’s Day and Self-Love Sets',
+                              ['Galentine’s Day, on February 13, is a day for celebrating friends, often with brunch or '
+                               'a night in. The Galentine’s sets use bright hearts, flowers and food rather than kisses, so '
+                               'nobody reads them as romantic. The self-love sets are for anyone spending the day solo and '
+                               'happy about it.']),
+                             ('Valentine Mashups in Emoji Kitchen',
+                              ['Emoji Kitchen has no mashups for 🧸 or 🩷, but it does have pairs for 💘, 💌, 💝, 🌹 and 🍫 '
+                               'with smiling faces. Mix a love face with a rose or a letter to make a sticker, then send it '
+                               'as an image. Pairs vary, so check the preview in the mixer first.'])],
+                'mashups': [('🥰', '🌹'), ('😍', '💘'), ('🥺', '💌'), ('🍫', '🥰'), ('🐻', '💝'), ('😘', '💋')],
+                'mashup_note': 'These pair love faces with roses, letters and chocolate, because Emoji Kitchen has no '
+                               'mashups for 🧸 or 🩷. Mashups are pictures, so send them as an image or sticker.',
+                'faqs': [('What is a good emoji combo for Valentine’s Day?',
+                          '💘💌🥺 is a sweet “be mine”. Use 🌹💐💝 for roses and a gift, 💌💋🤍 to sign off a message, '
+                          'or 🫂❤️🏡 for a long-term partner.'),
+                         ('What emojis should I send to my crush on Valentine’s Day?',
+                          'Keep it light: 👉👈💘 asks the question, 😊💞🌸 shows you are blushing, and 💭💘🌙 says you '
+                          'have been thinking about them.'),
+                         ('Are there Galentine’s Day emoji combos for friends?',
+                          'Yes. Try 👯‍♀️💖🌷 for best friends, 🥞🥂👯‍♀️ for a brunch plan or 💅🍿💗 for a night in. '
+                          'They avoid kisses, so they read as friendship.'),
+                         ('Do Valentine emoji combos work on iPhone and Android?',
+                          'Yes. They are standard emoji characters, so they paste into iMessage, WhatsApp, Instagram and '
+                          'most other apps. Each platform draws its own artwork, so colors can look a little different.'),
+                         ('Can I make a Valentine sticker with Emoji Kitchen?',
+                          'Yes, for some pairs. 🥰 + 🌹, 😍 + 💘 and 🥺 + 💌 all have mashups. Emoji Kitchen Hub is an '
+                          'unofficial fan site, not Google’s, and the mashup is an image you send as a sticker.')],
+                'siblings': [('love', 'love emoji combos'),
+                             ('friendship', 'friendship emoji combos'),
+                             ('pink', 'pink emoji combos')],
+                'siblings_cta': 'Want romantic sets for every day of the year? See <a href="/emoji-combos/love/">love '
+                                'emoji combos</a>. Celebrating your besties? Browse <a href="/emoji-combos/friendship/">'
+                                'friendship emoji combos</a>. Going all in on the color? Try <a href="/emoji-combos/pink/">'
+                                'pink emoji combos</a>.'}}
