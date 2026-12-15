@@ -17,13 +17,19 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
               'h1': 'Birthday Emoji Combos to Copy and Paste',
               'intro': ['A birthday message lands faster with a few well-chosen emojis. Pick a set below, tap Copy '
                         'and paste it into a wish, a story caption or a group chat.',
-                        'The sets are grouped by tone: sweet wishes for family and friends, party sets for the day '
-                        'itself, funny ones for friends who like a joke, and quick belated and thank-you sets. In a '
-                        'text, two to four emojis is enough to let your words stand out.'],
+                        'The sets are grouped by who you are writing to and the tone you want: sweet wishes, party '
+                        'sets, aesthetic sets for stories, picks for a best friend, a birthday girl or boy, siblings '
+                        'and parents, plus funny, belated and thank-you sets. In a text, two to four emojis is enough '
+                        'to let your words stand out.'],
               'filters': [('wishes', '🎂 Wishes'),
                           ('party', '🥳 Party'),
                           ('funny', '😂 Funny'),
-                          ('thanks', '🙏 Belated & thanks')],
+                          ('thanks', '🙏 Belated & thanks'),
+                          ('bestie', '👯 Best friend'),
+                          ('her', '🎀 For her'),
+                          ('him', '🧢 For him'),
+                          ('family', '🏡 Siblings & family'),
+                          ('aesthetic', '🤍 Aesthetic')],
               'combos': [('wishes', 'Classic wish', '🎂🎉🎈'),
                          ('wishes', 'From the heart', '🎁💖🥳'),
                          ('wishes', 'Make a wish', '🎂🕯️✨'),
@@ -75,7 +81,44 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                          ('thanks', 'Best day', '🥹📸🎂'),
                          ('thanks', 'Sweet messages', '💬💗🎂'),
                          ('thanks', 'Gift received', '📦🎁😍'),
-                         ('thanks', 'Grateful', '🌼🙏🎂')],
+                         ('thanks', 'Grateful', '🌼🙏🎂'),
+                         ('bestie', 'Bestie birthday', '👯\u200d♀️🎂💖'),
+                         ('bestie', 'Ride or die', '🫂🎉💯'),
+                         ('bestie', 'Partner in crime', '😜🎂🤝'),
+                         ('bestie', 'Soul sister', '💞🎂🌸'),
+                         ('bestie', 'Inside joke', '🤭🎈🎂'),
+                         ('bestie', 'Forever friends', '♾️🎂🫶'),
+                         ('bestie', 'Matching energy', '👭🥳✨'),
+                         ('bestie', 'Bestie hug', '🤗🎁💛'),
+                         ('bestie', 'Brunch date', '🥞🥂🎂'),
+                         ('her', 'Birthday girl', '👑🎀🎂'),
+                         ('her', 'Princess day', '👸🎂💖'),
+                         ('her', 'Ballet bow', '🩰🎀🎂'),
+                         ('her', 'Flowers for her', '💐👑💕'),
+                         ('her', 'Glam birthday', '💄💅🥂'),
+                         ('her', 'Sparkle queen', '✨👸🎉'),
+                         ('him', 'Birthday boy', '🧢🎂🎉'),
+                         ('him', 'Game day', '🎮🏆🎂'),
+                         ('him', 'Big guy', '💪🎂🔥'),
+                         ('him', 'Football fan', '⚽🎂🥳'),
+                         ('him', 'Cool king', '🤴🎂😎'),
+                         ('him', 'Burger and cake', '🍔🎂🥤'),
+                         ('family', 'Little brother', '👦🎂🎈'),
+                         ('family', 'Bro fist', '🤜🤛🎂'),
+                         ('family', 'Sister day', '👧🎂🌷'),
+                         ('family', 'For mom', '👩🎂💐'),
+                         ('family', 'For dad', '👨🎂☕'),
+                         ('family', 'Grandma', '👵💐🎂'),
+                         ('family', 'Family table', '🏡🎂❤️'),
+                         ('family', 'First birthday', '👶🎂🎈'),
+                         ('aesthetic', 'Soft cake', '🤍🎂☁️'),
+                         ('aesthetic', 'Pearl and bow', '🎀🤍🕊️'),
+                         ('aesthetic', 'Candles and moon', '🕯️🌙🤍'),
+                         ('aesthetic', 'Butterfly wish', '🦋🎂✨'),
+                         ('aesthetic', 'Champagne glow', '🍾✨🤍'),
+                         ('aesthetic', 'Daisy cake', '🌼🧁🤍'),
+                         ('aesthetic', 'Lilac day', '💜🎂🫧'),
+                         ('aesthetic', 'Strawberry shortcake', '🍓🍰🤍')],
               'sections': [('How to Write a Birthday Message With Emojis',
                             ['Say the wish in words first, then let the emojis add the mood. Put the name and one '
                              'warm sentence up front and finish with a set, for example: “Happy birthday, Sam! Hope '
@@ -84,6 +127,20 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                              'party set suits a group chat, and a joke set is best kept for friends who will get it. '
                              'For a card or a caption that will be read by many people, a short, clear set works '
                              'better than a long one.']),
+                           ('Birthday Emoji Combos for a Best Friend, Girl or Boy',
+                            ['For a best friend, choose a set that hints at your friendship: a hug, two friends side '
+                             'by side or a cheeky face next to the cake. Pair it with a line only the two of you '
+                             'would get, for example “Happy birthday to my partner in crime 😜🎂🤝”.',
+                             'For a birthday girl, a crown, bow or flowers beside the cake reads as a small '
+                             'celebration of her. For a birthday boy, a cap, a game controller or a favorite sport '
+                             'does the same job without extra words. Treat these as starting points and pick what '
+                             'the person actually likes. For a brother, sister, mom or dad, the family sets keep the '
+                             'message warm and simple.']),
+                           ('Aesthetic Birthday Emoji Combos for Stories and Captions',
+                            ['Aesthetic sets use soft colors and fewer symbols: white hearts, bows, clouds, '
+                             'butterflies and a single cake or candle. They suit an Instagram story, a birthday post '
+                             'or a WhatsApp status where the photo does most of the work. Put the set at the end of '
+                             'the caption so the words come first.']),
                            ('What the Common Birthday Emojis Say',
                             ['🎂 is the celebration itself and 🎈 keeps the tone light. 🎁 says you thought of the '
                              'person, 🥳 is the “let’s celebrate” face, and 🕯️ points to the wish. A heart or flower '
@@ -95,12 +152,14 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                         '🎂🎉🎈 is a simple starting point. Add a heart or flower for family and close friends, or a '
                         'joke emoji for friends who like humor. The words you write with it matter more than the '
                         'exact set.'),
-                       ('Can I paste these into a birthday card or caption?',
-                        'Yes. They are text characters, so they paste into captions, stories, cards and chats. Check '
-                        'the preview before you post, because each app draws emoji in its own style.'),
-                       ('How many emojis should I use in a birthday message?',
-                        'Two to four is usually enough. Fewer emojis keep the message easy to read, especially on a '
-                        'small screen.'),
+                       ('Do these birthday emoji combos work on iPhone and WhatsApp?',
+                        'Yes. They are standard emoji characters, so they paste into WhatsApp, Instagram, iMessage '
+                        'and other apps on iPhone and Android. Each app draws emoji in its own style, so check the '
+                        'preview before you send or post.'),
+                       ('What is a good birthday emoji combo for a best friend?',
+                        '😜🎂🤝 or 🫂🎉💯 suit a friend you joke with, and 🤗🎁💛 is a softer choice. Add a line that '
+                        'only the two of you would understand. That personal touch matters more than the exact '
+                        'emojis.'),
                        ('Why does an emoji show up as a box on my friend’s phone?',
                         'Newer emojis such as 🥹 and 🫶 may not display on older devices. If the person has an older '
                         'phone, swap them for a classic emoji such as 🥰 or ❤️.'),
