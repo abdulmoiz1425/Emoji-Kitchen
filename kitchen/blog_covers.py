@@ -28,6 +28,12 @@ COVER_FILES = {
     'emoji-kitchen-google-messages': 'emoji-kitchen-google-messages-cover.webp',
     'emoji-kitchen-instagram': 'emoji-kitchen-instagram-cover.webp',
     'thanksgiving-emoji-combos': 'thanksgiving-emoji-combos-cover.webp',
+    'emoji-kitchen-new-year': 'emoji-kitchen-new-year-cover.webp',
+    'valentines-day-emoji-combos': 'valentines-day-emoji-combos-cover.webp',
+    'thank-you-emoji-combos': 'thank-you-emoji-combos-cover.webp',
+    'sorry-emoji-combos': 'sorry-emoji-combos-cover.webp',
+    'congratulations-emoji-combos': 'congratulations-emoji-combos-cover.webp',
+    'emoji-kitchen-google-docs': 'emoji-kitchen-google-docs-cover.webp',
 }
 
 # Native pixel size of the original artwork, used to keep aspect ratio.
@@ -41,6 +47,12 @@ COVER_SOURCE_SIZE = {
     'emoji-kitchen-google-messages': (1672, 941),
     'emoji-kitchen-instagram': (1672, 941),
     'thanksgiving-emoji-combos': (1672, 941),
+    'emoji-kitchen-new-year': (1672, 941),
+    'valentines-day-emoji-combos': (1672, 941),
+    'thank-you-emoji-combos': (1672, 941),
+    'sorry-emoji-combos': (1672, 941),
+    'congratulations-emoji-combos': (1672, 941),
+    'emoji-kitchen-google-docs': (1672, 941),
     'emoji-kitchen-iphone': (1536, 1024),
     'emoji-kitchen-whatsapp': (1536, 1024),
 }

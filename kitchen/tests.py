@@ -5097,6 +5097,12 @@ FAQ_FIXTURE_COUNTS = {
     'emoji-kitchen-whatsapp.html': 7,
     'how-to-save-download-emoji-kitchen-stickers.html': 6,
     'thanksgiving-emoji-combos.html': 6,
+    'emoji-kitchen-new-year.html': 5,
+    'valentines-day-emoji-combos.html': 7,
+    'thank-you-emoji-combos.html': 6,
+    'sorry-emoji-combos.html': 6,
+    'congratulations-emoji-combos.html': 6,
+    'emoji-kitchen-google-docs.html': 9,
 }
 
 # Legal footer language that must not appear in any extracted answer.
@@ -5481,7 +5487,7 @@ class CompressedBlogCoverTests(TestCase):
         from PIL import Image
         from io import BytesIO
 
-        self.assertEqual(len(COVER_FILES), 11)
+        self.assertEqual(len(COVER_FILES), 17)
         self.assertEqual(set(COVER_FILES), set(COVER_SOURCE_SIZE))
         for slug in COVER_FILES:
             path = fixture_cover_path(slug)
@@ -5546,7 +5552,7 @@ class CompressedBlogCoverTests(TestCase):
 
         first = io.StringIO()
         call_command('compress_blog_covers', '--apply', stdout=first)
-        self.assertIn('Updated 11', first.getvalue())
+        self.assertIn('Updated 17', first.getvalue())
         updated = {}
         for slug in COVER_FILES:
             post = BlogPost.objects.get(slug=slug)
@@ -7105,3 +7111,53 @@ class SeasonalComboPagesDecember2026Tests(PageTestCase):
     def test_christmas_snippet_still_frozen(self):
         page = self.parse('/emoji-combos/christmas/')
         self.assertEqual(_clean(page.title), 'Cute Christmas Emoji Combos to Copy & Paste (Xmas Sets)')
+
+
+class BlogBatch1SeedTests(PageTestCase):
+    """2026-12-31: seed_blog_batch1 publishes six blog posts idempotently with covers and verified pairs."""
+
+    def _run(self, *args):
+        import io
+        out = io.StringIO()
+        call_command('seed_blog_batch1', *args, stdout=out)
+        return out.getvalue()
+
+    def test_dry_run_writes_nothing(self):
+        from .blog_seed_batch1 import BATCH1_SLUGS
+        out = self._run()
+        self.assertIn('Dry run only', out)
+        self.assertEqual(BlogPost.objects.filter(slug__in=BATCH1_SLUGS).count(), 0)
+
+    def test_apply_is_idempotent_and_renders_all_six_posts(self):
+        from .blog_seed_batch1 import BATCH1_POSTS, BATCH1_SLUGS
+        with override_settings(MEDIA_ROOT=tempfile.mkdtemp()):
+            self._run('--apply')
+            self.assertEqual(BlogPost.objects.filter(slug__in=BATCH1_SLUGS).count(), 6)
+            before = {
+                p.slug: (p.updated_at, p.featured_image.name, p.og_image.name)
+                for p in BlogPost.objects.filter(slug__in=BATCH1_SLUGS)
+            }
+            out2 = self._run('--apply')
+            self.assertIn('created=0, updated=0, unchanged=6', out2)
+            for p in BlogPost.objects.filter(slug__in=BATCH1_SLUGS):
+                self.assertEqual((p.updated_at, p.featured_image.name, p.og_image.name), before[p.slug])
+
+            for spec in BATCH1_POSTS:
+                slug = spec['slug']
+                url = f'/blog/{slug}/'
+                resp = self.client.get(url)
+                self.assertEqual(resp.status_code, 200, slug)
+                html = resp.content.decode('utf-8')
+                page = self.parse(url)
+                self.assertEqual(len(page.h1), 1, slug)
+                self.assertEqual(page.canonical, f'https://emojikitchenhub.com{url}', slug)
+                self.assertIn('unofficial, fan-made', html.lower(), slug)
+                self.assertLessEqual(len(spec['fields']['seo_title']), 70, slug)
+                self.assertLessEqual(len(spec['fields']['seo_description']), 160, slug)
+                ld_types = [b.get('@type') for b in _ld_blocks(html)]
+                self.assertIn('FAQPage', ld_types, slug)
+                self.assertIn(f'https://emojikitchenhub.com{url}', self.fetch('/sitemap.xml'))
+
+            # New Year and Valentine's combo pages link to the new blog posts when published
+            self.assertIn('/blog/emoji-kitchen-new-year/', self.body_links('/emoji-combos/new-year/'))
+            self.assertIn('/blog/valentines-day-emoji-combos/', self.body_links('/emoji-combos/valentines/'))
