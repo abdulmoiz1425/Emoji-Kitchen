@@ -583,6 +583,10 @@ AESTHETIC_EMOJI_COMBOS_FAQS = [
         'answer': 'Short sets such as ☁️🫧🤍, 🎀🩷✨ or 🌙🪐⭐ fit well because they create a mood without taking over the bio. Match the set to your profile colours and content.',
     },
     {
+        'question': 'Which aesthetic emojis work for Instagram highlight covers?',
+        'answer': 'Use one emoji per highlight so it stays clear inside the small circle, such as 🤍 for About, ✈️ for Travel, 🍓 for Food or 🎧 for Music. Keep all covers in one colour family, like white and cream or pink, so the row looks consistent.',
+    },
+    {
         'question': 'Can I use these sets on TikTok, Discord and WhatsApp?',
         'answer': 'Yes. Standard emojis work in most apps, though their artwork may differ by platform. Decorative text symbols can also depend on font support.',
     },
@@ -643,8 +647,8 @@ LOVE_EMOJI_COMBOS_FAQS = [
         'answer': 'Apps and operating systems use their own emoji artwork. The underlying Unicode characters stay the same, but their visual design can change on Apple, Google, Samsung, or Microsoft platforms.',
     },
     {
-        'question': 'Why does an emoji show as a square or empty box?',
-        'answer': 'The device, operating system, app, or font may not support that character. Remove the unsupported symbol or replace it with a more widely supported emoji.',
+        'question': 'What are good couple or deep love emoji combos to copy and paste?',
+        'answer': 'For a couple caption or bio, try 👫💗🏡, 📸👩‍❤️‍👨✨ or 🤝💞🌇. For a deeper romantic text, try 🫀♾️🕯️, 🌙🫀🔐 or Always yours ❤️‍🔥🫶. Keep it to three emojis for a clean bio line, and use the Valentine’s Day combos page if you want February 14 card wishes.',
     },
     {
         'question': 'Are love emoji combos the same as Emoji Kitchen stickers?',

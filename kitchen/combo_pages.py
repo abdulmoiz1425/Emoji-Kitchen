@@ -11,9 +11,9 @@ unique inside its page and across all category pages.
 COMBO_PAGES = {'birthday': {'slug': 'birthday',
               'label': 'Birthday',
               'badge': '🎂 Birthday Emoji Combos',
-              'title': 'Birthday Emoji Combos to Copy & Paste for Wishes',
-              'meta': 'Copy and paste birthday emoji combos for wishes, captions and cards: sweet, party, funny and '
-                      'belated sets, plus Emoji Kitchen party mashups.',
+              'title': 'Birthday Emoji Combos to Copy & Paste: Aesthetic & Funny',
+              'meta': 'Copy and paste birthday emoji combos for a best friend, a girl, a boy, siblings or parents: '
+                      'aesthetic, sweet, party and funny sets for wishes and captions.',
               'h1': 'Birthday Emoji Combos to Copy and Paste',
               'intro': ['A birthday message lands faster with a few well-chosen emojis. Pick a set below, tap Copy '
                         'and paste it into a wish, a story caption or a group chat.',
@@ -178,21 +178,49 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
          'label': 'Sad',
          'badge': '🥀 Sad Emoji Combos',
          'title': 'Sad Emoji Combos to Copy & Paste for Moods & Captions',
-         'meta': 'Copy and paste sad emoji combos for hard days, heartbreak and quiet moods. Rainy, wilted and '
-                 'broken-heart sets for captions, statuses and chats.',
+         'meta': 'Copy and paste sad emoji combos for aesthetic moods, heartbreak, crying and sad captions: '
+                 'broken-heart, rainy and late-night emoji text in one tap.',
          'h1': 'Sad Emoji Combos to Copy and Paste',
          'intro': ['Sometimes a single crying face does not say enough. These sad emoji combos pair faces with rain, '
-                   'wilted flowers, hearts and moons to show how you feel in a status, a caption or a message to a '
-                   'friend. Tap Copy and paste.',
-                   'The sets are sorted by feeling: quietly sad, heartbroken, missing someone, tired, and sad but '
-                   'trying to smile. A combo is a small way to signal your mood. If a low mood lasts or feels heavy, '
-                   'talking to a friend, a family member or a local support service helps more than any emoji.'],
-         'filters': [('quiet', '🌧️ Quiet'),
+                   'wilted flowers, broken hearts and moons for aesthetic captions, statuses, bios and quiet messages. '
+                   'Tap Copy on any set to paste it straight into Instagram, WhatsApp or a chat.',
+                   'Filter by feeling or style: aesthetic sad, crying, captions and status, quiet days, heartbreak, '
+                   'missing someone, tired, or sad but smiling. Prefer a blended sticker image over text? Jump down to '
+                   'the Emoji Kitchen sad mashups below. If a low mood lasts or feels heavy, talking to a friend, '
+                   'family member or local support service helps more than any emoji.'],
+         'filters': [('aesthetic', '🖤 Aesthetic sad'),
+                     ('crying', '😭 Crying'),
+                     ('caption', '📝 Captions & status'),
+                     ('quiet', '🌧️ Quiet'),
                      ('heartbreak', '💔 Heartbreak'),
                      ('missing', '🥺 Missing you'),
                      ('tired', '😮\u200d💨 Tired'),
                      ('smile', '🥲 Sad but smiling')],
-         'combos': [('quiet', 'Rainy mood', '🌧️😔🤍'),
+         'combos': [('aesthetic', 'Monochrome rain', '🖤🌧️🥀'),
+                    ('aesthetic', 'Faded rose', '🥀🩶🌧️'),
+                    ('aesthetic', 'Midnight tears', '🌑😢🖤'),
+                    ('aesthetic', 'Muted dusk', '🌆🩶🌧️'),
+                    ('aesthetic', 'Pale moon', '🌘🥀🤍'),
+                    ('aesthetic', 'Soft storm', '⛈️🖤🫧'),
+                    ('aesthetic', 'Quiet ash', '🩶🕯️🌫️'),
+                    ('aesthetic', 'Clouded sky', '☁️🩶💧'),
+                    ('crying', 'Sobbing softly', '😭💧🤍'),
+                    ('crying', 'Tears at night', '😢🌙💧'),
+                    ('crying', 'Cute sad face', '🥺💧🌷'),
+                    ('crying', 'Watery eyes', '🥹💧🤍'),
+                    ('crying', 'Quietly weeping', '😥🌧️💧'),
+                    ('crying', "Can't stop crying", '😭🌊💔'),
+                    ('crying', 'Holding back tears', '🥹🌧️🥀'),
+                    ('crying', 'Crying alone', '😭🛏️🌙'),
+                    ('caption', 'Not okay today', '😔🩹🌧️'),
+                    ('caption', 'Offline for a bit', '📵🌫️🖤'),
+                    ('caption', 'Sad love song', '🎧💔🥀'),
+                    ('caption', 'Rainy story', '🌧️🪟🎧'),
+                    ('caption', 'Quiet status', '🌫️🌙😔'),
+                    ('caption', 'Heart heavy', '🫀💔🌧️'),
+                    ('caption', 'Soft goodbye', '🥀🕊️💔'),
+                    ('caption', 'Missing the old us', '⏳💔🥺'),
+                    ('quiet', 'Rainy mood', '🌧️😔🤍'),
                     ('quiet', 'Late-night thoughts', '🌙🥺💭'),
                     ('quiet', 'Low light', '🕯️😞🖤'),
                     ('quiet', 'Foggy head', '😶\u200d🌫️☁️🤍'),
@@ -247,6 +275,14 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                         'them, and tired or overthinking sets fit a status where friends already know the context.',
                         'Mixing one soft symbol, such as 🤍 or 🌙, into a sad set keeps it gentle. Piling on many '
                         'crying faces tends to read as a joke rather than a mood.']),
+                       ('Aesthetic Sad Emoji Combos for Captions and Statuses',
+                        ['For an Instagram story, TikTok caption or WhatsApp status, muted sets usually read better '
+                         'than a long row of crying faces. Monochrome pairs such as 🖤🌧️🥀 or 🩶🕯️🌫️ fit aesthetic '
+                         'sad posts, while 🎧💔🥀 or 🌧️🪟🎧 work well under a late-night song clip or rainy window '
+                         'photo.',
+                         'Keep a sad emoji text caption to three or four symbols so every app renders it cleanly on '
+                         'one line. If you are posting about heartbreak or missing someone, pairing 💔 or 🥺 with a '
+                         'softer icon like 🤍, 🌙 or 🥀 keeps the tone sincere rather than dramatic.']),
                       ('What the Common Sad Emojis Say',
                        ['🥺 asks for care, 😢 shows the sadness quietly and 😭 turns it up. 🥀 is a wilted flower, often '
                         'used for faded love, and 💔 is the broken heart. 🌧️ and 🌙 add weather and time of night to '
@@ -260,9 +296,10 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
          'faqs': [('What are sad emoji combos?',
                    'They are short groups of emojis, such as a crying face with rain or a wilted flower, used to '
                    'show a low or heartbroken mood in a message, status or caption.'),
-                  ('Which sad emoji combo is the most gentle?',
-                   'Sets that pair a soft face with a calm symbol, such as 🌧️😔🤍 or 🌙🥺💭, read as quiet sadness rather '
-                   'than a big reaction.'),
+                  ('What are good aesthetic sad emoji combos for a caption or status?',
+                   'Monochrome and muted sets work best for captions and statuses. Pair one expressive face or '
+                   'flower with rain, a moon or a monochrome heart, such as 🌧️😔🤍 for a quiet day or 🖤🌧️🥀 for an '
+                   'aesthetic sad mood, and keep it to three or four emojis so it stays readable.'),
                   ('Can I use these in an Instagram or WhatsApp status?',
                    'Yes. They are text characters, so they paste into statuses, captions, stories and chats. Preview '
                    'them first, because each app draws emoji in its own style.'),
@@ -421,16 +458,19 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
          'label': 'Bio',
          'badge': '✨ Emoji Combos for Bio',
          'title': 'Emoji Combos for Bio: Instagram, TikTok & Discord Sets',
-         'meta': 'Copy and paste emoji combos for your bio on Instagram, TikTok, Discord and WhatsApp, with sets for '
-                 'creators, students, gamers, travelers and more.',
+         'meta': 'Copy and paste emoji combos for your bio, sorted by app (Instagram, TikTok and Discord) and by vibe, plus '
+                 'ready-made bio layouts you can edit and use.',
          'h1': 'Emoji Combos for Your Bio: Instagram, TikTok, Discord and More',
          'intro': ['A bio gives you a few lines to say who you are, so each emoji has to earn its place. These emoji '
-                   'combos for bios are sorted by interest and style. Tap Copy, paste it into your profile and edit '
-                   'it to match you.',
+                   'combos for bios are sorted by app, with Instagram, TikTok and Discord sets, and by interest and style. '
+                   'Tap Copy, paste it into your profile and edit it to match you.',
                    'Use one emoji as a line starter, two or three as a divider, or a small set at the end of a short '
                    'line. Bio fields have their own length limits that differ by app, so check the limit before you '
                    'paste a long set.'],
-         'filters': [('creator', '📸 Creator'),
+         'filters': [('instagram', '📷 Instagram'),
+                     ('tiktok', '🎵 TikTok'),
+                     ('discord', '🎧 Discord'),
+                     ('creator', '📸 Creator'),
                      ('student', '📚 Student'),
                      ('gamer', '🎮 Gamer'),
                      ('fitness', '💪 Fitness'),
@@ -438,7 +478,25 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                      ('food', '🍕 Food'),
                      ('soft', '🤍 Soft'),
                      ('work', '💼 Work')],
-         'combos': [('creator', 'Photos', '📸✨🎞️'),
+         'combos': [('instagram', 'Grid and stories', '📷🗂️✨'),
+                    ('instagram', 'Link in bio', '👇🔗💫'),
+                    ('instagram', 'Reels', '🎞️🎬💗'),
+                    ('instagram', 'Coffee and camera', '☕📷🌿'),
+                    ('instagram', 'Golden hour', '🌇📷🧡'),
+                    ('instagram', 'Pinned post', '📌🖼️🤍'),
+                    ('tiktok', 'For You page', '🎵📱✨'),
+                    ('tiktok', 'Dance trends', '💃🎵🔥'),
+                    ('tiktok', 'Duets', '🎤🎶👯'),
+                    ('tiktok', 'Daily vlog', '📹☀️🫶'),
+                    ('tiktok', 'Lip sync', '👄🎵💫'),
+                    ('tiktok', 'Live tonight', '🔴📲🎉'),
+                    ('discord', 'Server mod', '🛡️⚙️💬'),
+                    ('discord', 'In voice', '🎙️🎧💜'),
+                    ('discord', 'Night owl', '🦉🌙💻'),
+                    ('discord', 'Anime fan', '🍥🎌✨'),
+                    ('discord', 'Bot builder', '🤖⚙️💻'),
+                    ('discord', 'Lurker', '👀🫥💤'),
+                    ('creator', 'Photos', '📸✨🎞️'),
                     ('creator', 'Art', '🎨🖌️🫧'),
                     ('creator', 'Music', '🎧🎶🎹'),
                     ('creator', 'Writer', '✍️📚☕'),
@@ -501,11 +559,18 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                         'something about you, not just decoration, and leave out any that you cannot explain in a '
                         'few words. Check your bio on your own phone after saving, since each app and device draws '
                         'emoji its own way.']),
-                      ('Emoji Combos for Different Apps',
-                       ['The same set works as plain text on Instagram, TikTok, Discord, WhatsApp, X and most other '
-                        'profile fields. For a Discord status or server name, keep it short. For a business or '
-                        'professional profile, stay with one or two clear symbols such as 📩 or 📍. A mashup from '
-                        'Emoji Kitchen is an image, so it cannot go into a bio field.'])],
+                      ('Bio Ideas for Instagram, TikTok and Discord',
+                       ['<strong>Instagram:</strong> a line for what you post, a line for you, and a pointer to your link. '
+                        'Line starters work well here because the bio sits right above your grid.',
+                        '📷 Film photos and city walks<br>☕ Coffee, books, slow mornings<br>👇 New reel every week',
+                        '<strong>TikTok:</strong> the bio field is short, so use one small set beside your niche and let your '
+                        'videos do the rest.',
+                        '🎵 Dance clips and duets<br>📲 Live on weekends',
+                        '<strong>Discord:</strong> your About Me can say what you do in a server and when you are around.',
+                        '🛡️ Mod in a cozy art server<br>🎧 In voice most evenings<br>💬 DMs open for collabs',
+                        'The same sets also paste into WhatsApp, X and most other profile fields as plain text. For a business '
+                        'profile, stay with one or two clear symbols such as 📩 or 📍. A mashup from Emoji Kitchen is an image, '
+                        'so it cannot go into a bio field.'])],
          'mashups': [('🦋', '🌸'), ('😎', '🔥'), ('🌈', '😎'), ('☕', '😌'), ('🎧', '😌'), ('🌸', '😌')],
          'mashup_note': 'Mashups are images, so use them as a profile picture, story sticker or post, not inside the '
                         'bio text.',
@@ -515,9 +580,9 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                   ('Can I paste these into Instagram, TikTok and Discord?',
                    'Yes. They are ordinary emoji characters, so they paste into most bio fields. Check the length '
                    'limit of the app you are using.'),
-                  ('Do emojis look the same on every phone?',
-                   'No. Apple, Google, Samsung and other makers draw emoji in their own style, and newer emojis may '
-                   'show as boxes on older devices. Check your bio on a phone after saving.'),
+                  ('Which emoji combos work for a TikTok or Discord bio?',
+                   'For TikTok, keep it to one small set next to what you post, such as 🎵📱✨, because the bio is short. '
+                   'For Discord, pick emojis that say what you do in a server, such as 🛡️ for a moderator or 🎧 for voice chat.'),
                   ('What emojis suit a professional bio?',
                    'One or two clear symbols, such as 📩 for contact or 📍 for location, are enough. Skip long '
                    'decorative chains.'),
@@ -533,15 +598,26 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
  'dark': {'slug': 'dark',
           'label': 'Dark',
           'badge': '🖤 Dark Emoji Combos',
-          'title': 'Dark Emoji Combos to Copy & Paste: Gothic & Moody Sets',
-          'meta': 'Copy and paste dark emoji combos in gothic, dark academia, witchy and dark feminine styles for '
-                  'bios, captions and moody edits. Tap Copy to use one.',
+          'title': 'Dark Emoji Combos: Dark Aesthetic & Dark Feminine Sets',
+          'meta': 'Copy and paste dark emoji combos 🖤🥀🕯️ for bios and captions: dark aesthetic, dark feminine, gothic '
+                  'and witchy sets, plus single dark emojis to copy.',
           'h1': 'Dark Emoji Combos to Copy and Paste',
           'intro': ['Dark emoji combos use black hearts, candles, roses, moons, bats and old books to build a moody '
                     'look for a bio, a caption or a profile edit. Tap Copy on a set and paste it where you need it.',
-                    'The sets are grouped by style: gothic, dark academia, witchy, dark feminine and edgy. They are '
-                    'about atmosphere, so pair them with short text that fits the mood. For jokes, see <a '
-                    'href="/emoji-combos/funny/">funny emoji combos</a>, which includes dark humor.'],
+                    'The sets are grouped by style: gothic, dark academia, witchy, dark feminine and edgy, so you can '
+                    'match a dark aesthetic bio or a single moody caption. Need one dark emoji rather than a set? See <a '
+                    'href="#all-dark-emojis">all dark emojis to copy</a>. Looking for jokes? The <a '
+                    'href="/emoji-combos/funny/#dark-humor">dark humor emoji combos</a> are on the funny page.'],
+          'singles': {
+              'id': 'all-dark-emojis',
+              'heading': 'All Dark Emojis to Copy and Paste',
+              'intro': 'Want a single dark emoji instead of a combo? Tap any of these to copy it. Each phone and app draws its '
+                       'own artwork, and newer ones such as the black bird and grey heart can show as a blank box on older '
+                       'phones.',
+              'emojis': ['🖤', '🩶', '🥀', '🌹', '🍷', '🕯️', '🦇', '🕸️', '🕷️', '🌑', '🌙', '🔮', '💀', '☠️', '⚰️', '🪦',
+                         '🗡️', '⛓️', '🐈\u200d⬛', '🐦\u200d⬛', '♠️', '⚫'],
+              'note': 'For a dark feminine look, start with 🖤, 🍷 and 🌹. For gothic, use 🦇, 🕸️ and 🕯️.',
+          },
           'filters': [('gothic', '🦇 Gothic'),
                       ('academia', '📖 Dark academia'),
                       ('witchy', '🔮 Witchy'),
@@ -610,11 +686,10 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                    ('What is the difference between dark academia and gothic sets?',
                     'Dark academia leans on books, candles, coffee and autumn. Gothic sets lean on roses, bats, webs '
                     'and graveyards. Both share black and deep red.'),
-                   ('Can I use these in a bio or a username?',
-                    'Yes. They are text characters. Some apps limit which characters a username can hold, so test '
-                    'the set before you commit.'),
-                   ('Are dark emoji combos only for a goth style?',
-                    'No. Many people use a single 🖤 or 🕯️ to add a calm, moody touch to an otherwise simple bio.'),
+                   ('Which emojis are dark?',
+                    'Common dark emojis include 🖤 black heart, 🥀 wilted flower, 🕯️ candle, 🦇 bat, 🕸️ spider web, 🌑 new moon, 🔮 crystal ball, 💀 skull and ⛓️ chains. They are text characters, so they paste into bios and usernames, though some apps limit username characters.'),
+                   ('What is a good dark feminine emoji combo?',
+                    'Try 🖤💋🍷, 🌹🗡️👑 or 🍒🍷🖤. Black, deep red and one sharp accent such as a dagger or a crown give the dark feminine look.'),
                    ('Is there a dark Emoji Kitchen mashup?',
                     'Some pairs exist, for example 🖤 + 🔥 and 🦇 + 🖤. Not every pair is supported, so check the '
                     'preview in the mixer.')],
@@ -623,7 +698,7 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                        ('funny', 'funny emoji combos')],
           'siblings_cta': 'For a lighter style, see <a href="/emoji-combos/aesthetic/">aesthetic emoji combos</a>. '
                           'For low-mood sets, browse <a href="/emoji-combos/sad/">sad emoji combos</a>. For dark '
-                          'humor, try <a href="/emoji-combos/funny/">funny emoji combos</a>.'},
+                          'humor, try <a href="/emoji-combos/funny/#dark-humor">funny emoji combos</a>.'},
  'christmas': {'slug': 'christmas',
                'label': 'Christmas',
                'badge': '🎄 Christmas Emoji Combos',

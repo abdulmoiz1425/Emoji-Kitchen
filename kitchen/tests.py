@@ -194,6 +194,8 @@ class PageTestCase(TestCase):
         """Map of internal target path -> list of anchor texts, body only (no header/footer/nav)."""
         links = {}
         for href, text, _attrs in self.parse(path).body_links:
+            if href.startswith('#'):
+                continue   # in-page jump links (single-emoji sections) are not page links
             target = urlparse(urljoin('http://testserver' + path, href))
             if target.netloc not in SITE_HOSTS or target.path.startswith(('/static/', '/media/')):
                 continue
@@ -1355,16 +1357,16 @@ COMBO_PAGE_TEXT = {
                        'Search and filter 100+ ready made emoji combo sets in one list, then tap Copy. Every cute, aesthetic, love, funny and pink set on the site is here.',
                        'This is the full Ready Made Emoji Combo list: every copy-and-paste set from our theme pages, gathered in one place you can search and filter.'),
     '/emoji-combos/love/': ('Love Emoji Combos to Copy & Paste for Texts & Captions',
-                            'Copy and paste love emoji combos with hearts, roses and soft faces for romantic texts, anniversaries, captions and bios. Tap Copy to use one.',
-                            'Love emoji combos bring hearts, faces, flowers and other symbols together to add tone to a message.'),
+                            'Copy and paste cute love emoji combos for him, for her, couples and I love you texts: romantic hearts, roses and deep love sets ready in one tap.',
+                            'Copy and paste cute love emoji combos, romantic couple text sets, deep love symbols and I love you sequences'),
     '/emoji-combos/cute/': (f"Cute Emoji Combos to Copy & Paste: {views.distinct_set_count('emoji_combos_cute.html')} Sets for Bios",
                             f"Tap to copy {views.distinct_set_count('emoji_combos_cute.html')} cute emoji combos like 🎀🌸✨ and 🐰🍓🤍 for Instagram bios, captions and texts: soft, coquette, kawaii, animal and Valentine's sets.",
                             'Cute emoji combos often use friendly faces, small animals, hearts, flowers, bows and soft colors.'),
-    '/emoji-combos/aesthetic/': ('Aesthetic Emoji Combos to Copy & Paste for Bios, Captions',
-                                 'Copy and paste aesthetic emoji combos sorted by mood, color and style, from soft and coquette to dark academia, for bios, captions and stories.',
+    '/emoji-combos/aesthetic/': ('Aesthetic Emoji Combos to Copy & Paste for Instagram Bios',
+                                 'Copy and paste aesthetic emoji combos ☁️🫧🤍 for your Instagram bio, captions and username: soft, coquette, pink, celestial and dark academia sets.',
                                  'Aesthetic emoji combos use a consistent visual mood, such as soft pastels, night skies, flowers, nature, minimal symbols or warm neutral tones.'),
     '/emoji-combos/funny/': ('Funny Emoji Combos to Copy & Paste: Reactions & Memes',
-                             'Copy and paste funny emoji combos for reactions, jokes, memes and group chats. Pick a playful set that fits the tone of your message and the moment.',
+                             'Copy and paste funny emoji combos for reactions, jokes, memes, dark humor and group chats. Pick a playful set that fits the tone of the moment.',
                              'Funny emoji combos bring faces, objects, animals and symbols together to make a reaction more playful.'),
     '/emoji-combos/pink/': ('Pink Emoji Combos to Copy & Paste: Cute, Aesthetic & Bios',
                             'Copy and paste cute & aesthetic pink emoji combos 🩷🎀🌸 plus single pink emojis & symbols for Instagram bios, captions & chats: baby pink & coquette.',
@@ -3192,6 +3194,7 @@ class InstagramBlogSeedTests(TestCase):
         '/',
         '/emoji-combos/',
         '/emoji-combos/aesthetic/',
+        '/emoji-combos/bio/',
         '/emoji-combos/cute/',
         '/emoji-combos/pink/',
         '/emoji-combos/love/',
@@ -7161,3 +7164,50 @@ class BlogBatch1SeedTests(PageTestCase):
             # New Year and Valentine's combo pages link to the new blog posts when published
             self.assertIn('/blog/emoji-kitchen-new-year/', self.body_links('/emoji-combos/new-year/'))
             self.assertIn('/blog/valentines-day-emoji-combos/', self.body_links('/emoji-combos/valentines/'))
+
+# ── Batch 2 SEO specs (2026-12-03 dark, 12-10 aesthetic, 12-16 tag pages, 12-17 bio) ──
+
+class Batch2SeoSpecTests(PageTestCase):
+    def test_dark_singles_and_funny_dark_humor_anchor(self):
+        html = self.fetch('/emoji-combos/dark/')
+        self.assertIn('id="all-dark-emojis"', html)
+        self.assertEqual(html.count('class="ec"'), 22)
+        self.assertIn('href="/emoji-combos/funny/#dark-humor"', html)
+        self.assertIn('id="dark-humor"', self.fetch('/emoji-combos/funny/'))
+        self.assertNotIn('class="ec"', self.fetch('/emoji-combos/sad/'))
+
+    def test_tag_pages_single_emoji_blocks(self):
+        expected = {
+            '/emoji-combos/preppy/': ('preppy-emojis', 24),
+            '/emoji-combos/cutecore/': ('cutecore-emojis', 22),
+            '/emoji-combos/kawaii/': ('kawaii-emojis', 22),
+            '/emoji-combos/coquette/': ('coquette-emojis', 22),
+        }
+        for path, (sid, count) in expected.items():
+            html = self.fetch(path)
+            self.assertIn(f'id="{sid}"', html, path)
+            self.assertEqual(html.count('class="ec"'), count, path)
+        self.assertNotIn('class="ec"', self.fetch('/emoji-combos/heart/'))
+
+    def test_bio_platform_filters_and_faq(self):
+        html = self.fetch('/emoji-combos/bio/')
+        page = self.parse('/emoji-combos/bio/')
+        self.assertIn('data-filter="instagram"', html)
+        self.assertIn('TikTok', html)
+        self.assertIn('Discord', html)
+        self.assertIn('Bio Ideas for Instagram, TikTok and Discord', html)
+        self.assertNotIn('&lt;strong&gt;', html)
+        self.assertEqual(_clean(page.title), 'Emoji Combos for Bio: Instagram, TikTok & Discord Sets')
+        self.assertEqual([_clean(h) for h in page.h1], ['Emoji Combos for Your Bio: Instagram, TikTok, Discord and More'])
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
+        names = [q['name'] for q in faq['mainEntity']]
+        self.assertIn('Which emoji combos work for a TikTok or Discord bio?', names)
+        self.assertEqual(len(names), 5)
+
+    def test_aesthetic_instagram_bio_sections(self):
+        html = self.fetch('/emoji-combos/aesthetic/')
+        self.assertIn('id="bios"', html)
+        self.assertIn('For Instagram Highlight Covers', html)
+        self.assertIn('Which aesthetic emojis work for Instagram highlight covers?', html)
+        self.assertIn('href="/emoji-combos/bio/"', html)
+

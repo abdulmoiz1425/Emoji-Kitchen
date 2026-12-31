@@ -34,18 +34,19 @@ def _meta(label):
     return third
 
 
-def _page(slug, label, icon, intro, filters, combos, section, faqs, mashups, siblings):
+def _page(slug, label, icon, intro, filters, combos, section, faqs, mashups, siblings,
+          *, title=None, meta=None, h1=None, singles=None):
     """Build the full page dict (same keys as COMBO_PAGES entries) from the per-tag essentials."""
     links = ', '.join(
         f'<a href="/emoji-combos/{s}/">{name.lower()} emoji combos</a>' for s, name in siblings
     )
-    return {
+    page = {
         'slug': slug,
         'label': label,
         'badge': f'{icon} {label} Emoji Combos',
-        'title': f'{label} Emoji Combos to Copy & Paste',
-        'meta': _meta(label),
-        'h1': f'{label} Emoji Combos to Copy and Paste',
+        'title': title or f'{label} Emoji Combos to Copy & Paste',
+        'meta': meta or _meta(label),
+        'h1': h1 or f'{label} Emoji Combos to Copy and Paste',
         'intro': intro,
         'filters': filters,
         'combos': combos,
@@ -56,6 +57,9 @@ def _page(slug, label, icon, intro, filters, combos, section, faqs, mashups, sib
         'siblings': siblings,
         'siblings_cta': f'Looking for something nearby? Browse {links}.',
     }
+    if singles:
+        page['singles'] = singles
+    return page
 
 
 TAG_PAGES = {}
@@ -104,7 +108,7 @@ _add(
     'kawaii', 'Kawaii', '🍡',
     ['Kawaii is the Japanese idea of cute: round shapes, bright pastels, smiling food and tiny characters. '
      'Kawaii emoji combos borrow that look for captions, profiles and chats.',
-     'Pick a style below: sweets, happy faces or pastel sparkle. Tap Copy to use a set, or open the mixer to turn '
+     'Pick a style below: sweets, happy faces or pastel sparkle, or grab one of the <a href="#kawaii-emojis">single kawaii emojis</a>. Tap Copy to use a set, or open the mixer to turn '
      'two emojis into a sticker that has the same cheerful feel.'],
     [('sweets', '🍡 Sweets'), ('faces', '😊 Happy faces'), ('pastel', '🌈 Pastel sparkle')],
     [
@@ -128,16 +132,27 @@ _add(
      ('What is a good kawaii emoji combo?',
       'Sets like 🧋🫧🩷 or 🍡🌸🍵 work well. Combine a sweet or a happy face with a pastel symbol.'),
      ('Can I make a kawaii sticker from two emojis?',
-      'Often, yes. Pick two supported emojis in the mixer and it will show the mashup if the pair exists.')],
+      'Often, yes. Pick two supported emojis in the mixer and it will show the mashup if the pair exists.'),
+     ('Which emojis are kawaii?', 'Popular kawaii emojis include 🍡 dango, 🍙 rice ball, 🧋 bubble tea, 🍓 strawberry, 🌸 cherry blossom, 🐰 bunny, 🥹 holding-back-tears face and 🫧 bubbles. Text faces such as (◕‿◕) are kaomoji, which are a different thing from emojis.')],
     [('🥰', '🌸'), ('🍩', '🌈'), ('🧁', '🌈'), ('🍒', '🌸'), ('🦄', '🌈'), ('😍', '🌸')],
     [('cute', 'Cute'), ('pink', 'Pink'), ('cutecore', 'Cutecore')],
+    title='Kawaii Emojis and Emoji Combos to Copy & Paste',
+    meta='Copy and paste kawaii emojis 🍡🧋🌸 one at a time, or a full kawaii emoji combo for captions and chats: cute sweets, happy faces and pastel sparkle sets.',
+    h1='Kawaii Emojis and Emoji Combos to Copy and Paste',
+    singles={
+        'id': 'kawaii-emojis',
+        'heading': 'Kawaii Emojis to Copy and Paste',
+        'intro': 'Want a single kawaii emoji instead of a set? Tap any of these to copy it. Each phone and app draws its own artwork, and newer ones such as the bubbles and the holding-back-tears face can show as a blank box on older phones.',
+        'emojis': ['🍡', '🍙', '🍥', '🧋', '🍩', '🍦', '🍭', '🍓', '🌸', '🌈', '⭐', '✨', '🎀', '🫧', '🐰', '🐱', '🐣', '🦄', '😊', '🥹', '☺️', '💕'],
+        'note': 'For a sweet-shop look, start with 🍡, 🧋 and 🍓. For pastel sparkle, use 🌈, ✨ and 🫧.',
+    },
 )
 
 _add(
     'cutecore', 'Cutecore', '🧸',
     ['Cutecore is an online style built on soft toys, pastel colors, stickers and childhood comfort. Its emoji '
      'combos are gentle and a little nostalgic, perfect for a bio that feels like a favorite bedroom shelf.',
-     'The sets are split into plush toys, sweet things and sleepy nights. Tap Copy on any of them and paste it into '
+     'The sets are split into plush toys, sweet things and sleepy nights, and the <a href="#cutecore-emojis">single cutecore emojis</a> are there if you only need one. Tap Copy on any of them and paste it into '
      'a profile, a story caption or a comment.'],
     [('plush', '🧸 Plush toys'), ('sweet', '🍰 Sweet things'), ('sleepy', '🌙 Sleepy nights')],
     [
@@ -164,13 +179,23 @@ _add(
       'They overlap, but cutecore leans on plush toys and a nostalgic, cozy mood, while kawaii is a wider Japanese cute style.')],
     [('🥺', '🎀'), ('🐰', '🌸'), ('🥰', '🌸'), ('🧁', '🌈'), ('💗', '🌸'), ('🍒', '🌸')],
     [('cute', 'Cute'), ('kawaii', 'Kawaii'), ('aesthetic', 'Aesthetic')],
+    title='Cutecore Emojis and Emoji Combos to Copy & Paste',
+    meta='Copy and paste cutecore emojis 🧸🎀🍰 one at a time, or a full cutecore emoji combo for your bio and captions: plush toys, sweet things and sleepy nights.',
+    h1='Cutecore Emojis and Emoji Combos to Copy and Paste',
+    singles={
+        'id': 'cutecore-emojis',
+        'heading': 'Cutecore Emojis to Copy and Paste',
+        'intro': 'Want a single cutecore emoji instead of a set? Tap any of these to copy it. Each phone and app draws its own artwork, and newer ones such as the bubbles and the pastel hearts can show as a blank box on older phones.',
+        'emojis': ['🧸', '🎀', '🍰', '🧁', '🍓', '🍒', '🍭', '🍼', '🐰', '🐻', '🐱', '🧶', '🎠', '🌸', '🫧', '☁️', '⭐', '🌙', '💗', '🤍', '🩷', '🩵'],
+        'note': 'For a plush-toy look, start with 🧸, 🎀 and 🤍. For sleepy nights, use 🌙, ☁️ and ⭐.',
+    },
 )
 
 _add(
     'coquette', 'Coquette', '🎀',
     ['Coquette is a soft, romantic style built on ribbons, lace, pearls, roses and a touch of vintage. Its emoji '
      'combos feel like a handwritten note tied with a bow.',
-     'Browse sets by mood: ribbons and bows, romantic flowers or dessert-table treats. Tap Copy and paste one into a '
+     'Browse sets by mood: ribbons and bows, romantic flowers or dessert-table treats, or copy one of the <a href="#coquette-emojis">single coquette emojis</a>. Tap Copy and paste one into a '
      'bio, a caption or a message that should feel delicate.'],
     [('ribbon', '🎀 Ribbons and bows'), ('romance', '🌹 Romantic'), ('dessert', '🍰 Dessert table')],
     [
@@ -194,16 +219,27 @@ _add(
      ('Which colors work for coquette?',
       'Blush pink, white, cream and pale red are the most common. The pink and white hearts do most of the work.'),
      ('Can I use coquette emoji combos in a caption?',
-      'Yes. Place the set at the end of a short line, or on its own line, so it reads like a soft sign-off.')],
+      'Yes. Place the set at the end of a short line, or on its own line, so it reads like a soft sign-off.'),
+     ('Which emojis are coquette?', 'Common coquette emojis include 🎀 ribbon, 🤍 white heart, 🩷 pink heart, 🦢 swan, 🌹 rose, 💌 love letter, 🩰 ballet shoes and 🍒 cherries. Soft, pale and slightly vintage symbols carry the look.')],
     [('💘', '🎀'), ('🥰', '🌸'), ('💗', '🌸'), ('🥺', '🎀'), ('🍒', '🌸'), ('💕', '🌈')],
     [('pink', 'Pink'), ('love', 'Love'), ('aesthetic', 'Aesthetic')],
+    title='Coquette Emojis and Emoji Combos to Copy & Paste',
+    meta='Copy and paste coquette emojis 🎀🦢🤍 one at a time, or a full coquette emoji combo for your bio and captions: ribbons, romantic flowers and dessert sets.',
+    h1='Coquette Emojis and Emoji Combos to Copy and Paste',
+    singles={
+        'id': 'coquette-emojis',
+        'heading': 'Coquette Emojis to Copy and Paste',
+        'intro': 'Want a single coquette emoji instead of a set? Tap any of these to copy it. Each phone and app draws its own artwork, and newer ones such as the pink heart, ballet shoes and mirror can show as a blank box on older phones.',
+        'emojis': ['🎀', '🩷', '🤍', '💗', '💌', '🌹', '🌷', '🌸', '🦢', '🕊️', '🦪', '🩰', '🪞', '🫖', '🍒', '🍓', '🧁', '💄', '💋', '👛', '🕯️', '✨'],
+        'note': 'For the classic coquette look, start with 🎀, 🤍 and 🦢. For a romantic feel, use 🌹, 💌 and 🕯️.',
+    },
 )
 
 _add(
     'preppy', 'Preppy', '🎾',
     ['Preppy style is clean, bright and a little sporty: tennis courts, summer drinks, pastel stripes and well-kept '
      'details. Its emoji combos feel like a fresh outfit with everything matching.',
-     'Browse sets for sport and school, summer days and getting ready. Tap Copy on a set to use it in a bio, a '
+     'Browse sets for sport and school, summer days and getting ready, or jump to <a href="#preppy-emojis">single preppy emojis</a> if you only need one. Tap Copy on a set to use it in a bio, a '
      'caption or a group chat.'],
     [('sport', '🎾 Sport and school'), ('summer', '🍹 Summer days'), ('ready', '💅 Getting ready')],
     [
@@ -227,9 +263,20 @@ _add(
      ('Which colors suit a preppy bio?',
       'Navy, baby blue, blush pink and yellow are common. Hearts and stars in those colors tie a set together.'),
      ('Do preppy emoji combos work in a username?',
-      'Short ones do. Stick to two or three emojis so the name stays readable.')],
+      'Short ones do. Stick to two or three emojis so the name stays readable.'),
+     ('Which emojis are preppy?', 'Common preppy emojis include 🎀 bow, 🎾 tennis ball, 🩵 light blue heart, 🩷 pink heart, 🍋 lemon, 👛 purse, 🕶️ sunglasses and ⛵ sailboat. Bright, clean colors and sporty or summery objects give the look.')],
     [('😎', '🌈'), ('🥰', '🌸'), ('🌟', '🌈'), ('💙', '🌊'), ('😍', '🔥'), ('🌊', '🌴')],
     [('aesthetic', 'Aesthetic'), ('pink', 'Pink'), ('bio', 'Bio')],
+    title='Preppy Emojis and Emoji Combos to Copy & Paste',
+    meta='Copy and paste preppy emojis 🎀🎾🩵 one at a time, or grab a full preppy emoji combo for your bio and captions: sport, summer and getting-ready sets.',
+    h1='Preppy Emojis and Emoji Combos to Copy and Paste',
+    singles={
+        'id': 'preppy-emojis',
+        'heading': 'Preppy Emojis to Copy and Paste',
+        'intro': 'Want a single preppy emoji instead of a set? Tap any of these to copy it. Each phone and app draws its own artwork, and newer ones such as the light blue and pink hearts can show as a blank box on older phones.',
+        'emojis': ['🎀', '🎾', '🩵', '🩷', '💙', '🤍', '💅', '👛', '👜', '🛍️', '🕶️', '🧢', '👟', '🍋', '🍓', '🌸', '🌷', '🦪', '⛵', '⛳', '📚', '☕', '🥂', '🐚'],
+        'note': 'For the classic preppy look, start with 🎀, 🩷 and 🎾. For a summer feel, use 🍋, 🐚 and ⛵.',
+    },
 )
 
 _add(
@@ -366,12 +413,29 @@ _add(
 
 _add(
     'heart', 'Heart', '💖',
-    ['Heart emoji combos say how you feel in color. Red is love, blue is calm, green is care, and the sparkle or '
-     'ribbon next to the heart changes the tone again.',
-     'Browse sets for sweet affection, heart color sets and heartbreak. Tap Copy to paste one into a text, a '
-     'caption or a note.'],
-    [('sweet', '💗 Sweet'), ('colors', '🌈 Heart colors'), ('broken', '💔 Heartbreak')],
+    ['Heart emoji combos say how you feel in color and style. From aesthetic pastel hearts and cute bow-and-heart '
+     'pairings to bold red, calm blue or quiet black, the symbols beside a heart set the whole mood.',
+     'Browse aesthetic, cute, bio and caption, sweet, colored heart and heartbreak sets below, then tap Copy to '
+     'paste into a bio, caption or chat. Want an image sticker instead? Try the Emoji Kitchen heart mashups '
+     'further down.'],
     [
+        ('aesthetic', '✨ Aesthetic'),
+        ('cute', '🎀 Cute'),
+        ('bio', '📝 Bios & captions'),
+        ('sweet', '💗 Sweet'),
+        ('colors', '🌈 Heart colors'),
+        ('broken', '💔 Heartbreak'),
+    ],
+    [
+        ('aesthetic', 'Pearl heart', '🤍🦪🫧'), ('aesthetic', 'Velvet rose', '❤️‍🔥🍷🕯️'), ('aesthetic', 'Sky drift', '🩵🪽🫧'),
+        ('aesthetic', 'Lavender mist', '💜🪻🌫️'), ('aesthetic', 'Amber dusk', '🧡🌆🕯️'), ('aesthetic', 'Midnight velvet', '🖤🥀🌌'),
+        ('aesthetic', 'Rose quartz', '🩷🪷💎'), ('aesthetic', 'Sage heart', '💚🪴🍵'),
+        ('cute', 'Bow and berry', '🩷🎀🫐'), ('cute', 'Teddy heart', '🧸💖🍓'), ('cute', 'Puppy heart', '🐶💛🌼'),
+        ('cute', 'Bunny love', '🐰🩷🥕'), ('cute', 'Sweet cherry', '🍒💗🍨'), ('cute', 'Sparkle kitty', '🐱💕✨'),
+        ('cute', 'Honey heart', '💛🍯🐝'), ('cute', 'Starry heart', '💖🌟🍬'),
+        ('bio', 'Heart sparkle bio', '💖✨🌙'), ('bio', 'Soft pastel bio', '🩷🩵🤍'), ('bio', 'Ivory dove', '🤍🕊️🪞'),
+        ('bio', 'Dark minimal', '🖤⛓️🌙'), ('bio', 'Two hearts note', '💕💌✨'), ('bio', 'Sunny caption', '💛🌻☁️'),
+        ('bio', 'Flame heart bio', '❤️‍🔥⚡🖤'), ('bio', 'Dreamy ribbon', '💜🎀🌙'),
         ('sweet', 'Heart and rose', '💗🌹✨'), ('sweet', 'Love letter', '💌💖🕊️'), ('sweet', 'Soft heart', '🩷🤍🌷'),
         ('sweet', 'Heart eyes', '😍💕🌷'), ('sweet', 'Forever', '💞♾️🤍'), ('sweet', 'Warm hug', '🤗💗🧸'),
         ('sweet', 'Kiss and heart', '😘💘🌹'), ('sweet', 'Heart ribbon', '💝🎀🩷'),
@@ -392,9 +456,19 @@ _add(
      ('Which heart emoji combo is best for a romantic text?',
       'Sets such as 💗🌹✨ or 💌💖🕊️ read as warm and clear.'),
      ('Can I use heart combos with friends?',
-      'Yes. Yellow, blue and green hearts are friendly and do not read as romantic.')],
+      'Yes. Yellow, blue and green hearts are friendly and do not read as romantic.'),
+     ('What are the best aesthetic or cute heart emoji combos for a bio?',
+      'Soft two- or three-emoji sets read cleanest in bios: try 🤍🦪🫧 or 🩵🪽🫧 for an aesthetic look, 🖤🥀🌌 for a '
+      'darker theme, or 🩷🎀🫐 and 🧸💖🍓 when you want something cute.'),
+     ('Can I make a heart Emoji Kitchen sticker instead of a text combo?',
+      'Yes. Text combos copy as regular emojis, while the Emoji Kitchen heart mashup links below open two emojis '
+      'blended into a single sticker image you can save and send.')],
     [('💘', '🎀'), ('💕', '🌈'), ('💗', '🌸'), ('💙', '🌊'), ('😭', '💔'), ('🥰', '🌸')],
     [('love', 'Love'), ('pink', 'Pink'), ('sad', 'Sad')],
+    meta=(
+        'Copy and paste heart emoji combos 💖🤍🖤 — aesthetic, cute, bio-ready, colored hearts and '
+        'heartbreak sets. Tap Copy, or mix heart stickers in Emoji Kitchen.'
+    ),
 )
 
 _add(
@@ -577,11 +651,13 @@ _SECOND_SECTIONS = {
              'something silly, and a sleeping cat tells people you are done for the day.',
              'Pet owners often keep one signature set for their own cat, such as a sunbeam or a yarn set. It becomes a '
              'small, recognizable sign under every photo they post.']),
-    'heart': ('Mixing Heart Colors on Purpose',
-              ['A single heart color can say a lot, and a row of different colors says something else: variety, a '
-               'rainbow mood or a group of friends. Pick the color first, then choose the supporting symbol.',
-               'For a bio, two matching hearts with one small symbol look tidy. For a message to someone close, one clear '
-               'heart with a flower or a letter feels personal.']),
+    'heart': ('Aesthetic and Cute Heart Emoji Combos for Bios and Captions',
+              ['For an aesthetic bio or profile line, keep the palette tight: pair one muted heart color like 🤍, 🩷, '
+               '🩵 or 🖤 with one or two soft symbols such as 🦪, 🦢, ☁️ or 🌙. Repeating the same tone makes a short '
+               'line look deliberate instead of crowded.',
+               'Cute heart combos work best when a small character or treat leads the heart — a bunny, teddy, bow or '
+               'cherry beside 🩷 or 💗 feels playful in comments, stories and notes to friends. For a message to someone '
+               'close, pick one clear color first, then add a flower, letter or sparkle to match the moment.']),
     'ribbon': ('Ribbon Sets for Messages and Captions',
                ['Ribbon sets work like gift wrap for words. After a thank-you, a congratulation or a birthday line, a '
                 'ribbon with a small gift or flower makes the message feel finished.',

@@ -7,6 +7,9 @@
 
 {% block extra_head %}
 {% include "kitchen/_social_meta.html" with page_title=page.title page_description=page.meta page_url=canonical_url %}
+<style>
+.ec{display:inline-block;background:var(--bg2,#f3f3f5);border:1px solid var(--border,#ddd);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:1.05rem;margin:2px}
+</style>
 {% endblock %}
 
 {% block content %}
@@ -64,9 +67,16 @@
 <section class="section" style="padding-top:48px">
   <div class="container container--narrow">
     <div class="blog-detail__content">
+      {% if page.singles %}
+      <h2 id="{{ page.singles.id }}">{{ page.singles.heading }}</h2>
+      <p>{{ page.singles.intro }}</p>
+      <p>{% for e in page.singles.emojis %}<span class="ec" title="Click to copy">{{ e }}</span> {% endfor %}</p>
+      {% if page.singles.note %}<p>{{ page.singles.note }}</p>{% endif %}
+      {% endif %}
+
       {% for heading, paragraphs in page.sections %}
       <h2>{{ heading }}</h2>
-      {% for paragraph in paragraphs %}<p>{{ paragraph }}</p>
+      {% for paragraph in paragraphs %}<p>{{ paragraph|safe }}</p>
       {% endfor %}{% endfor %}
 
       <h2>Emoji Kitchen Mashups to Try</h2>
@@ -205,6 +215,22 @@
         });
     }
   });
+
+  document.querySelectorAll('.ec').forEach(el => el.addEventListener('click', () => {
+    const t = el.textContent.trim();
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(t).then(() => window.showToast && window.showToast('Copied ' + t));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = t;
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (window.showToast) window.showToast('Copied ' + t);
+    }
+  }));
 
   render();
 })();
