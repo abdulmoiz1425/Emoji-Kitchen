@@ -41,6 +41,12 @@ COVER_FILES = {
     'emoji-kitchen-slack': 'emoji-kitchen-slack-cover.webp',
     'emoji-kitchen-gmail': 'emoji-kitchen-gmail-cover.webp',
     'emoji-kitchen-microsoft-teams': 'emoji-kitchen-microsoft-teams-cover.webp',
+    'what-is-emoji-kitchen': 'what-is-emoji-kitchen-cover.webp',
+    'how-to-combine-two-emojis': 'how-to-combine-two-emojis-cover.webp',
+    'emoji-kitchen-vs-genmoji': 'emoji-kitchen-vs-genmoji-cover.webp',
+    'emoji-kitchen-google-search': 'emoji-kitchen-google-search-cover.webp',
+    'emoji-kitchen-on-ipad': 'emoji-kitchen-on-ipad-cover.webp',
+    'emoji-kitchen-canva': 'emoji-kitchen-canva-cover.webp',
 }
 
 # Native pixel size of the original artwork, used to keep aspect ratio.
@@ -67,6 +73,12 @@ COVER_SOURCE_SIZE = {
     'emoji-kitchen-slack': (1672, 941),
     'emoji-kitchen-gmail': (1672, 941),
     'emoji-kitchen-microsoft-teams': (1672, 941),
+    'what-is-emoji-kitchen': (1672, 941),
+    'how-to-combine-two-emojis': (1672, 941),
+    'emoji-kitchen-vs-genmoji': (1672, 941),
+    'emoji-kitchen-google-search': (1672, 941),
+    'emoji-kitchen-on-ipad': (1672, 941),
+    'emoji-kitchen-canva': (1672, 941),
     'emoji-kitchen-iphone': (1536, 1024),
     'emoji-kitchen-whatsapp': (1536, 1024),
 }

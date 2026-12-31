@@ -2777,7 +2777,7 @@ class OnPcBlogSeedTests(TestCase):
             'https://emojikitchenhub.com/blog/emoji-kitchen-on-pc/',
         )
         from kitchen.seo import faq_pairs_from_html
-        self.assertEqual(len(faq_pairs_from_html(post.content)), 6)
+        self.assertEqual(len(faq_pairs_from_html(post.content)), 9)
 
         html = self.client.get(f'/blog/{self.SLUG}/').content.decode()
         blocks = []
@@ -2789,7 +2789,7 @@ class OnPcBlogSeedTests(TestCase):
         self.assertIn('BlogPosting', types)  # Article-style schema used sitewide
         self.assertIn('FAQPage', types)
         faq = next(b for b in blocks if b.get('@type') == 'FAQPage')
-        self.assertEqual(len(faq['mainEntity']), 6)
+        self.assertEqual(len(faq['mainEntity']), 9)
         self.assertIn(self.MARKER.strip('/').split('/')[-1], html)  # page renders
         self.assertIn('rel="canonical"', html)
         self.assertIn('/blog/emoji-kitchen-on-pc/', html)
@@ -5138,7 +5138,7 @@ FAQ_FIXTURE_COUNTS = {
     'emoji-kitchen-iphone-rewrite.html': 9,
     'emoji-kitchen-iphone.html': 9,
     'emoji-kitchen-not-working.html': 6,
-    'emoji-kitchen-on-pc.html': 6,
+    'emoji-kitchen-on-pc.html': 9,
     'emoji-kitchen-samsung.html': 9,
     'emoji-kitchen-whatsapp.html': 7,
     'how-to-save-download-emoji-kitchen-stickers.html': 6,
@@ -5156,6 +5156,12 @@ FAQ_FIXTURE_COUNTS = {
     'emoji-kitchen-slack.html': 7,
     'emoji-kitchen-gmail.html': 6,
     'emoji-kitchen-microsoft-teams.html': 5,
+    'what-is-emoji-kitchen.html': 7,
+    'how-to-combine-two-emojis.html': 5,
+    'emoji-kitchen-vs-genmoji.html': 7,
+    'emoji-kitchen-google-search.html': 6,
+    'emoji-kitchen-on-ipad.html': 6,
+    'emoji-kitchen-canva.html': 6,
 }
 
 # Legal footer language that must not appear in any extracted answer.
@@ -5540,7 +5546,7 @@ class CompressedBlogCoverTests(TestCase):
         from PIL import Image
         from io import BytesIO
 
-        self.assertEqual(len(COVER_FILES), 24)
+        self.assertEqual(len(COVER_FILES), 30)
         self.assertEqual(set(COVER_FILES), set(COVER_SOURCE_SIZE))
         for slug in COVER_FILES:
             path = fixture_cover_path(slug)
@@ -5605,7 +5611,7 @@ class CompressedBlogCoverTests(TestCase):
 
         first = io.StringIO()
         call_command('compress_blog_covers', '--apply', stdout=first)
-        self.assertIn('Updated 24', first.getvalue())
+        self.assertIn('Updated 30', first.getvalue())
         updated = {}
         for slug in COVER_FILES:
             post = BlogPost.objects.get(slug=slug)
@@ -7327,3 +7333,61 @@ class BlogBatch2SeedTests(PageTestCase):
                 ld_types = [b.get('@type') for b in _ld_blocks(html)]
                 self.assertIn('FAQPage', ld_types, slug)
                 self.assertIn(f'https://emojikitchenhub.com{url}', self.fetch('/sitemap.xml'))
+
+class BlogBatch3SeedTests(PageTestCase):
+    """2026-12-31: seed_blog_batch3 publishes six posts; PC post gains Mac and Chromebook sections."""
+
+    def _run(self, *args):
+        import io
+        out = io.StringIO()
+        call_command('seed_blog_batch3', *args, stdout=out)
+        return out.getvalue()
+
+    def test_dry_run_writes_nothing(self):
+        from .blog_seed_batch3 import BATCH3_SLUGS
+        out = self._run()
+        self.assertIn('Dry run only', out)
+        self.assertEqual(BlogPost.objects.filter(slug__in=BATCH3_SLUGS).count(), 0)
+
+    def test_apply_is_idempotent_and_renders_all_six_posts(self):
+        from .blog_seed_batch3 import BATCH3_POSTS, BATCH3_SLUGS
+        with override_settings(MEDIA_ROOT=tempfile.mkdtemp()):
+            self._run('--apply')
+            self.assertEqual(BlogPost.objects.filter(slug__in=BATCH3_SLUGS).count(), 6)
+            before = {
+                p.slug: (p.updated_at, p.featured_image.name, p.og_image.name)
+                for p in BlogPost.objects.filter(slug__in=BATCH3_SLUGS)
+            }
+            out2 = self._run('--apply')
+            self.assertIn('created=0, updated=0, unchanged=6', out2)
+            for p in BlogPost.objects.filter(slug__in=BATCH3_SLUGS):
+                self.assertEqual((p.updated_at, p.featured_image.name, p.og_image.name), before[p.slug])
+
+            for spec in BATCH3_POSTS:
+                slug = spec['slug']
+                url = f'/blog/{slug}/'
+                resp = self.client.get(url)
+                self.assertEqual(resp.status_code, 200, slug)
+                html = resp.content.decode('utf-8')
+                page = self.parse(url)
+                self.assertEqual(len(page.h1), 1, slug)
+                self.assertEqual(page.canonical, f'https://emojikitchenhub.com{url}', slug)
+                self.assertIn('unofficial', html.lower(), slug)
+                self.assertLessEqual(len(spec['fields']['seo_title']), 70, slug)
+                self.assertLessEqual(len(spec['fields']['seo_description']), 160, slug)
+                ld_types = [b.get('@type') for b in _ld_blocks(html)]
+                self.assertIn('FAQPage', ld_types, slug)
+                self.assertIn(f'https://emojikitchenhub.com{url}', self.fetch('/sitemap.xml'))
+                if slug in ('what-is-emoji-kitchen', 'how-to-combine-two-emojis'):
+                    self.assertIn('href="/"', html, slug)
+
+    def test_pc_post_keeps_title_and_gains_mac_and_chromebook_sections(self):
+        call_command('seed_on_pc_blog_post', '--apply')
+        post = BlogPost.objects.get(slug='emoji-kitchen-on-pc')
+        self.assertEqual(post.title, 'How to Use Emoji Kitchen on PC, Mac, and Chromebook')
+        self.assertEqual(post.seo_title, 'How to Use Emoji Kitchen on PC, Mac, and Chromebook')
+        self.assertIn('Using Emoji Kitchen stickers in Mac apps', post.content)
+        self.assertIn('Using Emoji Kitchen stickers on a Chromebook', post.content)
+        self.assertIn('Can I use Emoji Kitchen on a school Chromebook?', post.content)
+        page = self.parse('/blog/emoji-kitchen-on-pc/')
+        self.assertEqual(_clean(page.title), 'How to Use Emoji Kitchen on PC, Mac, and Chromebook')
