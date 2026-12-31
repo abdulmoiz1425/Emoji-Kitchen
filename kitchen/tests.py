@@ -5162,7 +5162,15 @@ FAQ_FIXTURE_COUNTS = {
     'emoji-kitchen-google-search.html': 6,
     'emoji-kitchen-on-ipad.html': 6,
     'emoji-kitchen-canva.html': 6,
+    'emoji-kitchen-christmas.html': 6,
+    'birthday-emoji-combos.html': 6,
+    'good-night-emoji-combos.html': 6,
+    'good-morning-emoji-combos.html': 6,
+    'get-well-soon-emoji-combos.html': 6,
+    'good-luck-emoji-combos.html': 6,
+    'miss-you-emoji-combos.html': 6,
 }
+
 
 # Legal footer language that must not appear in any extracted answer.
 _FAQ_DISCLAIMER_RE = re.compile(
@@ -5546,7 +5554,7 @@ class CompressedBlogCoverTests(TestCase):
         from PIL import Image
         from io import BytesIO
 
-        self.assertEqual(len(COVER_FILES), 30)
+        self.assertEqual(len(COVER_FILES), 37)
         self.assertEqual(set(COVER_FILES), set(COVER_SOURCE_SIZE))
         for slug in COVER_FILES:
             path = fixture_cover_path(slug)
@@ -5611,7 +5619,7 @@ class CompressedBlogCoverTests(TestCase):
 
         first = io.StringIO()
         call_command('compress_blog_covers', '--apply', stdout=first)
-        self.assertIn('Updated 30', first.getvalue())
+        self.assertIn('Updated 37', first.getvalue())
         updated = {}
         for slug in COVER_FILES:
             post = BlogPost.objects.get(slug=slug)
@@ -7391,3 +7399,74 @@ class BlogBatch3SeedTests(PageTestCase):
         self.assertIn('Can I use Emoji Kitchen on a school Chromebook?', post.content)
         page = self.parse('/blog/emoji-kitchen-on-pc/')
         self.assertEqual(_clean(page.title), 'How to Use Emoji Kitchen on PC, Mac, and Chromebook')
+
+
+class BlogBatch4SeedTests(PageTestCase):
+    """2026-12-31: seed_blog_batch4 publishes seven occasion posts."""
+
+    def _run(self, *args):
+        import io
+        out = io.StringIO()
+        call_command('seed_blog_batch4', *args, stdout=out)
+        return out.getvalue()
+
+    def test_dry_run_writes_nothing(self):
+        from .blog_seed_batch4 import BATCH4_SLUGS
+        out = self._run()
+        self.assertIn('Dry run only', out)
+        self.assertEqual(BlogPost.objects.filter(slug__in=BATCH4_SLUGS).count(), 0)
+
+    def test_apply_is_idempotent_and_renders_all_seven_posts(self):
+        from .blog_seed_batch4 import BATCH4_POSTS, BATCH4_SLUGS
+        with override_settings(MEDIA_ROOT=tempfile.mkdtemp()):
+            self._run('--apply')
+            self.assertEqual(BlogPost.objects.filter(slug__in=BATCH4_SLUGS).count(), 7)
+            before = {
+                p.slug: (p.updated_at, p.featured_image.name, p.og_image.name)
+                for p in BlogPost.objects.filter(slug__in=BATCH4_SLUGS)
+            }
+            out2 = self._run('--apply')
+            self.assertIn('created=0, updated=0, unchanged=7', out2)
+            for p in BlogPost.objects.filter(slug__in=BATCH4_SLUGS):
+                self.assertEqual((p.updated_at, p.featured_image.name, p.og_image.name), before[p.slug])
+
+            expected_links = {
+                'emoji-kitchen-christmas': '/emoji-combos/christmas/',
+                'birthday-emoji-combos': '/emoji-combos/birthday/',
+                'miss-you-emoji-combos': '/emoji-combos/love/',
+            }
+            for spec in BATCH4_POSTS:
+                slug = spec['slug']
+                url = f'/blog/{slug}/'
+                resp = self.client.get(url)
+                self.assertEqual(resp.status_code, 200, slug)
+                html = resp.content.decode('utf-8')
+                page = self.parse(url)
+                self.assertEqual(len(page.h1), 1, slug)
+                self.assertEqual(page.h1[0], spec['fields']['title'], slug)
+                self.assertEqual(page.canonical, f'https://emojikitchenhub.com{url}', slug)
+                self.assertIn('unofficial', html.lower(), slug)
+                self.assertLessEqual(len(spec['fields']['seo_title']), 70, slug)
+                self.assertLessEqual(len(spec['fields']['seo_description']), 160, slug)
+                ld_types = [b.get('@type') for b in _ld_blocks(html)]
+                self.assertIn('FAQPage', ld_types, slug)
+                self.assertIn(f'https://emojikitchenhub.com{url}', self.fetch('/sitemap.xml'))
+                if slug in expected_links:
+                    self.assertIn(f'href="{expected_links[slug]}"', html, slug)
+
+    def test_combo_pages_link_to_published_occasion_posts(self):
+        christmas = self.client.get('/emoji-combos/christmas/').content.decode('utf-8')
+        birthday = self.client.get('/emoji-combos/birthday/').content.decode('utf-8')
+        love = self.client.get('/emoji-combos/love/').content.decode('utf-8')
+        self.assertNotIn('/blog/emoji-kitchen-christmas/', christmas)
+        self.assertNotIn('/blog/birthday-emoji-combos/', birthday)
+        self.assertNotIn('/blog/miss-you-emoji-combos/', love)
+        with override_settings(MEDIA_ROOT=tempfile.mkdtemp()):
+            self._run('--apply')
+        christmas = self.client.get('/emoji-combos/christmas/').content.decode('utf-8')
+        birthday = self.client.get('/emoji-combos/birthday/').content.decode('utf-8')
+        love = self.client.get('/emoji-combos/love/').content.decode('utf-8')
+        self.assertIn('href="/blog/emoji-kitchen-christmas/"', christmas)
+        self.assertIn('href="/blog/birthday-emoji-combos/"', birthday)
+        self.assertIn('href="/blog/miss-you-emoji-combos/"', love)
+

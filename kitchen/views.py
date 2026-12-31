@@ -942,6 +942,18 @@ VALENTINES_COMBO_CTA = (
 )
 
 
+CHRISTMAS_POST_SLUG = 'emoji-kitchen-christmas'
+CHRISTMAS_COMBO_CTA = (
+    'Want sticker mashups for holiday wishes too? See our '
+    '<a href="/blog/emoji-kitchen-christmas/">Christmas wishes with Emoji Kitchen mashups</a>. '
+)
+BIRTHDAY_POST_SLUG = 'birthday-emoji-combos'
+BIRTHDAY_COMBO_CTA = (
+    'Want sticker mashups for birthday wishes too? See our '
+    '<a href="/blog/birthday-emoji-combos/">happy birthday wishes with Emoji Kitchen mashups</a>. '
+)
+
+
 def blog_post_is_published(slug):
     """True when the given blog post is published, so combo pages can link to it."""
     return BlogPost.objects.filter(
@@ -1126,6 +1138,7 @@ def emoji_combos_love(request):
         'faqs': LOVE_EMOJI_COMBOS_FAQS,
         'canonical_url': absolute_site_url(reverse('emoji_combos_love')),
         'combo_count': distinct_set_count('emoji_combos_love.html'),
+        'miss_you_post_live': blog_post_is_published('miss-you-emoji-combos'),
     }
     return render(request, 'kitchen/emoji_combos_love.html', context)
 
@@ -1194,6 +1207,10 @@ def emoji_combos_category(request, slug):
         raise Http404('No such emoji combo page')
     if slug == 'christmas' and thanksgiving_blog_is_published():
         page = {**page, 'siblings_cta': THANKSGIVING_COMBO_CTA + page['siblings_cta']}
+    if slug == 'christmas' and blog_post_is_published(CHRISTMAS_POST_SLUG):
+        page = {**page, 'siblings_cta': CHRISTMAS_COMBO_CTA + page['siblings_cta']}
+    elif slug == 'birthday' and blog_post_is_published(BIRTHDAY_POST_SLUG):
+        page = {**page, 'siblings_cta': BIRTHDAY_COMBO_CTA + page['siblings_cta']}
     elif slug == 'new-year' and blog_post_is_published(NEW_YEAR_POST_SLUG):
         page = {**page, 'siblings_cta': NEW_YEAR_COMBO_CTA + page['siblings_cta']}
     elif slug == 'valentines' and blog_post_is_published(VALENTINES_POST_SLUG):

@@ -47,6 +47,13 @@ COVER_FILES = {
     'emoji-kitchen-google-search': 'emoji-kitchen-google-search-cover.webp',
     'emoji-kitchen-on-ipad': 'emoji-kitchen-on-ipad-cover.webp',
     'emoji-kitchen-canva': 'emoji-kitchen-canva-cover.webp',
+    'emoji-kitchen-christmas': 'emoji-kitchen-christmas-cover.webp',
+    'birthday-emoji-combos': 'birthday-emoji-combos-cover.webp',
+    'good-night-emoji-combos': 'good-night-emoji-combos-cover.webp',
+    'good-morning-emoji-combos': 'good-morning-emoji-combos-cover.webp',
+    'get-well-soon-emoji-combos': 'get-well-soon-emoji-combos-cover.webp',
+    'good-luck-emoji-combos': 'good-luck-emoji-combos-cover.webp',
+    'miss-you-emoji-combos': 'miss-you-emoji-combos-cover.webp',
 }
 
 # Native pixel size of the original artwork, used to keep aspect ratio.
@@ -79,6 +86,13 @@ COVER_SOURCE_SIZE = {
     'emoji-kitchen-google-search': (1672, 941),
     'emoji-kitchen-on-ipad': (1672, 941),
     'emoji-kitchen-canva': (1672, 941),
+    'emoji-kitchen-christmas': (1200, 675),
+    'birthday-emoji-combos': (1200, 675),
+    'good-night-emoji-combos': (1200, 675),
+    'good-morning-emoji-combos': (1200, 675),
+    'get-well-soon-emoji-combos': (1200, 675),
+    'good-luck-emoji-combos': (1200, 675),
+    'miss-you-emoji-combos': (1200, 675),
     'emoji-kitchen-iphone': (1536, 1024),
     'emoji-kitchen-whatsapp': (1536, 1024),
 }
