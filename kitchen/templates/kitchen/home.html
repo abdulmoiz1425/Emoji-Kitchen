@@ -6,6 +6,31 @@
 
 {% block extra_head %}
 {% include "kitchen/_social_meta.html" with page_title="Emoji Kitchen Online: Free Emoji Mixer to Mix Two Emojis" page_description="Use Emoji Kitchen online with this free emoji mixer: combine two emojis into one sticker on iPhone, Android or PC, then copy or download it. No sign-up." %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "{{ SITE_URL }}/#emoji-mixer",
+  "name": "Emoji Kitchen Hub Emoji Mixer",
+  "url": "{{ SITE_URL }}/",
+  "description": "Free browser-based emoji mixer: combine two emojis into one sticker-style image on iPhone, Android or PC, then copy or download it. Unofficial and not affiliated with Google.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "image": "{{ SITE_URL }}{% static 'og-emoji-kitchen-hub.png' %}",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": [
+    "Mix two emojis into one sticker-style image",
+    "Copy the image or download it as WebP or PNG",
+    "Works in mobile and desktop browsers",
+    "Recent combinations saved in My Combos on your device"
+  ],
+  "isPartOf": {"@id": "{{ SITE_URL }}/#website"},
+  "publisher": {"@id": "{{ SITE_URL }}/#organization"}
+}
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200425003686406" crossorigin="anonymous"></script>
 {% endblock %}
 

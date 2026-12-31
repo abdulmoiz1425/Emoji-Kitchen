@@ -16,15 +16,40 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Emoji Kitchen Hub",
-    "url": "{{ SITE_URL }}"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ SITE_URL }}/#website",
+        "name": "Emoji Kitchen Hub",
+        "alternateName": ["EmojiKitchenHub", "emojikitchenhub.com"],
+        "url": "{{ SITE_URL }}/",
+        "inLanguage": "en",
+        "publisher": {"@id": "{{ SITE_URL }}/#organization"}
+      },
+      {
+        "@type": "Organization",
+        "@id": "{{ SITE_URL }}/#organization",
+        "name": "Emoji Kitchen Hub",
+        "url": "{{ SITE_URL }}/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{ SITE_URL }}{% static 'kitchen/img/logo-512.png' %}",
+          "width": 512,
+          "height": 512
+        },
+        "description": "Emoji Kitchen Hub is an unofficial, independent website for mixing emojis in a browser. It is not made by or affiliated with Google."
+      }
+    ]
   }
   </script>
   {% if faqs %}<script type="application/ld+json">{{ faqs|faq_schema|safe }}</script>{% endif %}
   <meta name="google-site-verification" content="b8jKIKep5Kcw_yM_JuG86-J0yiv4-H5CfNd5BoUsmBc" />
   <meta name="google-adsense-account" content="ca-pub-3200425003686406">
+  <link rel="icon" type="image/png" sizes="48x48" href="{% static 'kitchen/img/favicon-48x48.png' %}" />
+  <link rel="icon" type="image/png" sizes="96x96" href="{% static 'kitchen/img/favicon-96x96.png' %}" />
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'kitchen/img/favicon-192x192.png' %}" />
   <link rel="icon" type="image/svg+xml" href="{% static 'kitchen/img/favicon.svg' %}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'kitchen/img/apple-touch-icon.png' %}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />

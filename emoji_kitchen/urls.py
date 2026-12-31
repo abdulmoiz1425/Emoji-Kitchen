@@ -19,8 +19,8 @@ urlpatterns = [
     path('ckeditor/', include('ckeditor_uploader.urls')),
     path('sitemap.xml', public_sitemap, {'sitemaps': sitemaps}, name='sitemap'),
     # Browsers request /favicon.ico at the root regardless of the <link rel="icon">
-    # tag in base.html, so redirect it to the real favicon instead of 404ing.
-    path('favicon.ico', RedirectView.as_view(url=static_url('kitchen/img/favicon.svg')), name='favicon_ico'),
+    # tag in base.html, so redirect it to the 48px PNG favicon instead of 404ing.
+    path('favicon.ico', RedirectView.as_view(url=static_url('kitchen/img/favicon-48x48.png')), name='favicon_ico'),
     path('', include('kitchen.urls')),
 ]
 

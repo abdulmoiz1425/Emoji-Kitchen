@@ -371,8 +371,8 @@ CUTE_EMOJI_COMBOS_FAQS = [
         'answer': 'Two to four emojis work well for most messages and bios. Longer sequences can suit decorative profile layouts, borders, captions, or wallpapers where more visual decoration is expected.',
     },
     {
-        'question': 'What are cute Christmas emoji combos?',
-        'answer': 'Try 🎀🎄🩷 for a bow on the tree, 🐧🧣💙 for a penguin hug or 🧸🎁🎀 for a teddy gift. The Christmas emoji combos page has more cute, cozy and funny holiday sets.',
+        'question': "What are cute Valentine's Day emoji combos?",
+        'answer': "Try 🧸💝🎀 for a teddy with a gift, 🐰🤗💕 for a bunny hug or 🍓💋🩷 for a strawberry kiss. The Valentine's emoji combos page has more cute, crush, Galentine's and self-love sets.",
     },
     {
         'question': 'What is a cute emoji combo for a best friend or a crush?',
@@ -1068,10 +1068,16 @@ def emoji_combos_love(request):
 
 
 def emoji_combos_cute(request):
+    combo_count = distinct_set_count('emoji_combos_cute.html')
     context = {
         'faqs': CUTE_EMOJI_COMBOS_FAQS,
         'canonical_url': absolute_site_url(reverse('emoji_combos_cute')),
-        'combo_count': distinct_set_count('emoji_combos_cute.html'),
+        'combo_count': combo_count,
+        'page_title': f'Cute Emoji Combos to Copy & Paste: {combo_count} Sets for Bios',
+        'page_description': (
+            f'Tap to copy {combo_count} cute emoji combos like 🎀🌸✨ and 🐰🍓🤍 for Instagram bios, '
+            "captions and texts: soft, coquette, kawaii, animal and Valentine's sets."
+        ),
     }
     return render(request, 'kitchen/emoji_combos_cute.html', context)
 

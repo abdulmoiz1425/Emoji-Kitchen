@@ -1018,6 +1018,54 @@ class HomePageContentTests(PageTestCase):
         ]:
             self.assertIn(question, names)
 
+    def test_homepage_site_identity_schema_2026_12_27(self):
+        from pathlib import Path
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        blocks = _ld_blocks(html)
+        graph_nodes = [n for b in blocks if '@graph' in b for n in b['@graph']]
+        websites = [n for n in graph_nodes if n.get('@type') == 'WebSite']
+        self.assertEqual(len(websites), 1)
+        self.assertEqual(websites[0]['name'], 'Emoji Kitchen Hub')
+        self.assertIn('EmojiKitchenHub', websites[0]['alternateName'])
+        self.assertTrue(websites[0]['url'].endswith('/'))
+        orgs = [n for n in graph_nodes if n.get('@type') == 'Organization']
+        self.assertEqual(len(orgs), 1)
+        self.assertTrue(orgs[0]['logo']['url'].endswith('logo-512.png'))
+        self.assertIn('not made by or affiliated with Google', orgs[0]['description'])
+        webapps = [b for b in blocks if b.get('@type') == 'WebApplication']
+        self.assertEqual(len(webapps), 1)
+        self.assertEqual(webapps[0]['offers']['price'], '0')
+        raw_ld = json.dumps(blocks)
+        self.assertNotIn('aggregateRating', raw_ld)
+        self.assertNotIn('"review"', raw_ld)
+        for path in ('/', '/emoji-combos/'):
+            page_html = self.fetch(path)
+            self.assertIn('<link rel="icon" type="image/png" sizes="48x48"', page_html)
+            self.assertIn('rel="apple-touch-icon"', page_html)
+        ico = self.client.get('/favicon.ico')
+        self.assertIn(ico.status_code, (301, 302))
+        self.assertTrue(ico['Location'].endswith('favicon-48x48.png'))
+        img_dir = Path(settings.BASE_DIR) / 'kitchen' / 'static' / 'kitchen' / 'img'
+        expected = {
+            'favicon-48x48.png': (48, 48),
+            'favicon-96x96.png': (96, 96),
+            'favicon-192x192.png': (192, 192),
+            'apple-touch-icon.png': (180, 180),
+            'logo-512.png': (512, 512),
+        }
+        try:
+            from PIL import Image
+        except ImportError:
+            Image = None
+        for fname, dims in expected.items():
+            fpath = img_dir / fname
+            self.assertTrue(fpath.is_file(), f'missing {fpath}')
+            if Image is not None:
+                with Image.open(fpath) as im:
+                    self.assertEqual(im.size, dims, fname)
+
 
 # ── Emoji Maker and Emoji Generator: content from the "Emoji Updates" document ─
 
@@ -1309,8 +1357,8 @@ COMBO_PAGE_TEXT = {
     '/emoji-combos/love/': ('Love Emoji Combos to Copy & Paste for Texts & Captions',
                             'Copy and paste love emoji combos with hearts, roses and soft faces for romantic texts, anniversaries, captions and bios. Tap Copy to use one.',
                             'Love emoji combos bring hearts, faces, flowers and other symbols together to add tone to a message.'),
-    '/emoji-combos/cute/': ('Cute Emoji Combos & Combinations to Copy and Paste',   # 2026-12-02 ranking push
-                            'Copy and paste cute emoji combos 🎀🐰🤍 for bios, captions, usernames and texts: soft, kawaii, animal, food and Christmas sets. Tap Copy on any cute combo.',
+    '/emoji-combos/cute/': (f"Cute Emoji Combos to Copy & Paste: {views.distinct_set_count('emoji_combos_cute.html')} Sets for Bios",
+                            f"Tap to copy {views.distinct_set_count('emoji_combos_cute.html')} cute emoji combos like 🎀🌸✨ and 🐰🍓🤍 for Instagram bios, captions and texts: soft, coquette, kawaii, animal and Valentine's sets.",
                             'Cute emoji combos often use friendly faces, small animals, hearts, flowers, bows and soft colors.'),
     '/emoji-combos/aesthetic/': ('Aesthetic Emoji Combos to Copy & Paste for Bios, Captions',
                                  'Copy and paste aesthetic emoji combos sorted by mood, color and style, from soft and coquette to dark academia, for bios, captions and stories.',
@@ -1318,15 +1366,15 @@ COMBO_PAGE_TEXT = {
     '/emoji-combos/funny/': ('Funny Emoji Combos to Copy & Paste: Reactions & Memes',
                              'Copy and paste funny emoji combos for reactions, jokes, memes and group chats. Pick a playful set that fits the tone of your message and the moment.',
                              'Funny emoji combos bring faces, objects, animals and symbols together to make a reaction more playful.'),
-    '/emoji-combos/pink/': ('Pink Emoji Combos + Every Pink Emoji to Copy & Paste',
-                            'Copy and paste pink emoji combos and single pink emojis 🩷🎀🌸 for bios, captions and chats, with baby pink, pink and white, cute and aesthetic sets.',
+    '/emoji-combos/pink/': ('Pink Emoji Combos to Copy & Paste: Cute, Aesthetic & Bios',
+                            'Copy and paste cute & aesthetic pink emoji combos 🩷🎀🌸 plus single pink emojis & symbols for Instagram bios, captions & chats: baby pink & coquette.',
                             'Pink emoji combos bring together hearts, flowers, bows, ribbons and other symbols that suit a pink or pastel visual theme.'),
 }
 GUIDES = {   # page -> the guide the document adds before the FAQs
     '/emoji-combos/cute/': 'How to Choose a Cute Emoji Combo',
     '/emoji-combos/aesthetic/': 'How to Build a Consistent Emoji Style',
     '/emoji-combos/funny/': 'Choosing a Funny Emoji Reaction',
-    '/emoji-combos/pink/': 'How to Choose a Pink Emoji Combo',
+    '/emoji-combos/pink/': 'When and How to Use Pink Emoji Combos',
 }
 # collections that must never shrink: minimum emoji-list items / collection entries per page
 COLLECTION_MINIMUMS = {
@@ -1338,20 +1386,33 @@ COLLECTION_MINIMUMS = {
 class CuteComboRankingPushTests(PageTestCase):
     """2026-12-02: 'cute emoji combos' slipped 7.7 -> 8.7; the page also gets 'cute combo(s)' and 'cute emoji combinations'."""
 
-    def test_cute_page_answers_the_query_and_links_christmas(self):
+    def test_cute_page_answers_the_query_and_links_valentines(self):
         html = self.fetch('/emoji-combos/cute/')
         page = self.parse('/emoji-combos/cute/')
         self.assertEqual(_clean(page.h1[0]), 'Cute Emoji Combos to Copy and Paste')   # H1 unchanged
         self.assertIn('Looking for a cute emoji combo?', html)
-        self.assertIn('href="/emoji-combos/christmas/">cute Christmas emoji combos</a>', html)
-        self.assertIn('Last updated: December 2, 2026', html)
+        self.assertIn('href="/emoji-combos/valentines/">cute Valentine\'s emoji combos</a>', html)
+        self.assertIn('Last updated: December 31, 2026', html)
         faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
         names = [e['name'] for e in faq['mainEntity']]
         self.assertEqual(len(names), 13)
-        self.assertIn('What are cute Christmas emoji combos?', names)
-        christmas = {e for _c, _l, e in COMBO_PAGES_DATA['christmas']['combos']}
-        for emoji in ('🎀🎄🩷', '🐧🧣💙', '🧸🎁🎀'):
-            self.assertIn(emoji, christmas)
+        self.assertIn("What are cute Valentine's Day emoji combos?", names)
+        valentines = {e for _c, _l, e in COMBO_PAGES_DATA['valentines']['combos']}
+        for emoji in ('🧸💝🎀', '🐰🤗💕', '🍓💋🩷'):
+            self.assertIn(emoji, valentines)
+
+    def test_cute_title_meta_2026_12_28(self):
+        html = self.fetch('/emoji-combos/cute/')
+        page = self.parse('/emoji-combos/cute/')
+        combo_count = views.distinct_set_count('emoji_combos_cute.html')
+        title = _clean(page.title)
+        meta = page.meta['description']
+        self.assertLessEqual(len(title), 60)
+        self.assertIn(str(combo_count), title)
+        self.assertLessEqual(len(meta), 155)
+        self.assertNotIn('Christmas', meta)
+        self.assertEqual(page.meta.get('og:title'), title)
+        self.assertIn('href="/emoji-combos/christmas/"', html)
 
 
 class ChristmasSeasonalLinksTests(PageTestCase):
@@ -2276,8 +2337,9 @@ class SiteUrlCanonicalTests(PageTestCase):
         page, html = self.parse_with('/', HTTP_HOST='www.emojikitchenhub.com')
         self.assertEqual(page.canonical, 'https://example.test/')
         self.assertEqual(page.meta['og:url'], 'https://example.test/')
-        website = [b for b in _ld_blocks(html) if b.get('@type') == 'WebSite']
-        self.assertEqual(website[0]['url'], 'https://example.test')
+        graph_nodes = [n for b in _ld_blocks(html) if '@graph' in b for n in b['@graph']]
+        website = [n for n in graph_nodes if n.get('@type') == 'WebSite']
+        self.assertEqual(website[0]['url'], 'https://example.test/')
         page, html = self.parse_with('/blog/emoji-kitchen-iphone/', HTTP_HOST='staging.example.com')
         self.assertEqual(page.canonical, 'https://example.test/blog/emoji-kitchen-iphone/')
         articles = [b for b in _ld_blocks(html) if b.get('@type') == 'BlogPosting']
@@ -4813,7 +4875,10 @@ class ComboCategoryPageTests(PageTestCase):
             page = self.parse(path)
             claims = re.findall(r'(\d[\d,]*)\+?', _clean(page.title) + ' ' + page.meta['description'] + ' ' + page.h1[0])
             for claim in claims:
-                self.assertEqual(path, READY_MADE, f'{path} writes the number {claim} into its title/meta/H1')
+                if path == '/emoji-combos/cute/':
+                    self.assertEqual(int(claim.replace(',', '')), distinct, f'{path} writes {claim} != {distinct}')
+                else:
+                    self.assertEqual(path, READY_MADE, f'{path} writes the number {claim} into its title/meta/H1')
 
     def test_ready_made_hundred_plus_claim_is_true(self):
         page = self.parse(READY_MADE)
@@ -6954,7 +7019,11 @@ class PinkFriendshipCtrTests(PageTestCase):
         self.assertIn('<h2 id="all-pink-emojis">All Pink Emojis to Copy and Paste</h2>', html)
         self.assertIn('href="#all-pink-emojis"', html)
         self.assertLess(html.index('id="all-pink-emojis"'), html.index('<h2>Pink Emoji Sets</h2>'))
-        self.assertEqual(page.meta.get('og:title'), 'Pink Emoji Combos + Every Pink Emoji to Copy & Paste')
+        self.assertEqual(page.meta.get('og:title'), 'Pink Emoji Combos to Copy & Paste: Cute, Aesthetic & Bios')
+        self.assertIn('id="pink-instagram-symbols"', html)
+        self.assertIn('unofficial fan site', html.lower())
+        self.assertNotIn('<h2>How to Choose a Pink Emoji Combo</h2>', html)
+        self.assertNotIn('<h2>Conclusion</h2>', html)
         self.assertNotIn('🐽', combo_counts.template_sets('emoji_combos_pink.html'))
         faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
         self.assertIn('Which emojis are pink?', [q['name'] for q in faq['mainEntity']])
@@ -6963,17 +7032,21 @@ class PinkFriendshipCtrTests(PageTestCase):
     def test_friendship_snippet_filters_and_faq(self):
         page = self.parse(self.FRIENDS)
         html = self.fetch(self.FRIENDS)
-        self.assertEqual(_clean(page.title), 'Best Friend Emoji Combos to Copy & Paste: Bestie, BFF')
+        self.assertEqual(_clean(page.title), 'Friendship Emoji Combos to Copy & Paste: Best Friends, BFF')
         self.assertEqual(page.meta['description'],
-                         'Copy and paste friendship emoji combos for your best friend, bestie or friend group chat: '
-                         'sweet, funny, thank-you and long-distance sets for texts.')
+                         'Copy and paste cute, funny & aesthetic friendship emoji combos 👯🫶💛 for besties, BFFs, '
+                         'friend group chats & WhatsApp — plus friendship symbols & bios.')
         self.assertEqual([_clean(h) for h in page.h1], ['Best Friend and Friendship Emoji Combos to Copy and Paste'])
         self.assertIn('👯 Best friends', html)
+        self.assertIn('🎀 Aesthetic', html)
         self.assertIn('🍿 Friend group', html)
+        self.assertIn('Friendship Symbols, Matching Bios, and Friend Group Names', html)
+        self.assertIn('unofficial fan site and is not affiliated with Google', html)
         faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage'][0]
         names = [q['name'] for q in faq['mainEntity']]
         self.assertEqual(len(names), 5)
         self.assertIn('What is a good emoji combo for a friend group?', names)
+        self.assertIn('What aesthetic emoji combos work for best friend bios?', names)
         self.assertNotIn('Do these work in WhatsApp and Instagram?', names)
 
 

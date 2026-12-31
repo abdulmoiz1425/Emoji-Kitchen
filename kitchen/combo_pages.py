@@ -281,17 +281,18 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
  'friendship': {'slug': 'friendship',
                 'label': 'Friendship',
                 'badge': '🫶 Friendship Emoji Combos',
-                'title': 'Best Friend Emoji Combos to Copy & Paste: Bestie, BFF',
-                'meta': 'Copy and paste friendship emoji combos for your best friend, bestie or friend group chat: '
-                        'sweet, funny, thank-you and long-distance sets for texts.',
+                'title': 'Friendship Emoji Combos to Copy & Paste: Best Friends, BFF',
+                'meta': 'Copy and paste cute, funny & aesthetic friendship emoji combos 👯🫶💛 for besties, BFFs, '
+                        'friend group chats & WhatsApp — plus friendship symbols & bios.',
                 'h1': 'Best Friend and Friendship Emoji Combos to Copy and Paste',
                 'intro': ['Friendship emoji combos cover the things friends actually say: you matter to me, I am '
-                          'here, thank you, and I cannot believe you did that. Tap Copy on a set and paste it into a '
-                          'text, a caption or a group chat.',
-                          'The sets are split by situation: besties and BFFs, friend group chats, friends who live '
-                          'far away, thank-you messages and chaotic-duo jokes. Friends often pick one matching set to use '
-                          'together, which makes it feel like your own.'],
+                          'here, thank you, and I cannot believe you did that. Tap Copy on any set and paste it into '
+                          'a WhatsApp text, an Instagram bio, a caption or a friend group chat.',
+                          'The sets are split by vibe: besties and BFFs, aesthetic friendship bios, friend group '
+                          'chats, long-distance friends, thank-you notes and funny inside-joke duos. Friends often '
+                          'pick one matching combo to share across bios or group names.'],
                 'filters': [('bestie', '👯 Best friends'),
+                            ('aesthetic', '🎀 Aesthetic'),
                             ('group', '🍿 Friend group'),
                             ('far', '✈️ Long distance'),
                             ('thanks', '🙏 Thank you'),
@@ -308,6 +309,22 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                            ('bestie', 'Best friends', '🏅💖🧑\u200d🤝\u200d🧑'),
                            ('bestie', 'Ride or die', '🏍️🔥🤝'),
                            ('bestie', 'Little secrets', '🤫💌👭'),
+                           ('bestie', 'Childhood friends', '🪁💛♾️'),
+                           ('bestie', 'Soul sisters', '🪷💞👯'),
+                           ('bestie', 'Coffee date', '☕🫶🧁'),
+                           ('bestie', 'Safe space', '🏡🫂💛'),
+                           ('aesthetic', 'Coquette besties', '🎀🩰🫶'),
+                           ('aesthetic', 'Pastel besties', '🫧🩷👯'),
+                           ('aesthetic', 'Golden hour friends', '🌅🍯🫶'),
+                           ('aesthetic', 'Butterfly besties', '🦋🤍👯'),
+                           ('aesthetic', 'Starry duo', '⭐🌙👯'),
+                           ('aesthetic', 'Cherry besties', '🍒🎀👯'),
+                           ('aesthetic', 'Cloud nine friends', '☁️🫧🫶'),
+                           ('aesthetic', 'Matching bio', '🦢🤍♾️'),
+                           ('aesthetic', 'Soft girl duo', '🌷🧸👯'),
+                           ('aesthetic', 'Sparkle besties', '✨🪞👯'),
+                           ('aesthetic', 'Honey and tea', '🍯🫖💛'),
+                           ('aesthetic', 'Ocean besties', '🐚🌊🫶'),
                            ('group', 'Movie night', '🍿🎬👯'),
                            ('group', 'Game night', '🍕🎮😂'),
                            ('group', 'Study buddies', '☕📖🧑\u200d🤝\u200d🧑'),
@@ -320,6 +337,12 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                            ('group', 'Holiday crew', '✈️🧳🎉'),
                            ('group', 'Squad goals', '🙌🌟👯'),
                            ('group', 'Sleepover', '🛏️🍿🌙'),
+                           ('group', 'Bestie trio', '🌟💛👯'),
+                           ('group', 'Close friends', '💚🔒🫶'),
+                           ('group', 'Group chat', '💬😂🙌'),
+                           ('group', 'Coffee crew', '🧋🥐👯'),
+                           ('group', 'Late night talks', '🌙🛋️💬'),
+                           ('group', 'Core memories', '📸👯💛'),
                            ('far', 'Across the miles', '✈️💌🫶'),
                            ('far', 'Same sky', '🌍📱💛'),
                            ('far', 'Time zones apart', '🌙☀️🤝'),
@@ -358,19 +381,28 @@ COMBO_PAGES = {'birthday': {'slug': 'birthday',
                              ('What the Common Friendship Emojis Say',
                               ['🤝 usually means a deal or support rather than only friendship, so pair it with a '
                                'heart or smile. 🫶 and 🤍 carry warmth, 👯 is the playful best-friend pair and 🥹 shows '
-                               'you are touched. 😂 and 🤪 set a joking tone.'])],
+                               'you are touched. 😂 and 🤪 set a joking tone.']),
+                             ('Friendship Symbols, Matching Bios, and Friend Group Names',
+                              ['Looking for a single friends emoji or friendship symbol to copy and paste? Classic '
+                               'picks are 🫶, 👯, 🤝, 🫂, 💛 and ♾️, or pair them with text symbols like ♡, ☆ and '
+                               '₊˚⊹ for a matching best-friend bio on Instagram or TikTok.',
+                               'For a WhatsApp or iMessage friends group name, keep the combo short so it stays '
+                               'readable on a phone screen: 💚🔒🫶 works for a close-friends chat, 🌟💛👯 fits a '
+                               'trio, and 💬😂🙌 or 🧋🥐👯 suits a larger friend group.'])],
                 'mashups': [('🤗', '💕'), ('🥰', '🤗'), ('🤗', '💛'), ('😂', '🥰'), ('😂', '😭'), ('🥰', '💛')],
                 'mashup_note': 'Mashups are pictures, so send them as an image or sticker rather than pasting them '
-                               'as text.',
+                               'as text. Emoji Kitchen Hub is an unofficial fan site and is not affiliated with '
+                               'Google.',
                 'faqs': [('What emoji combo means friendship?',
                           'There is no single one. 👯💗✨ and 🤝💛😊 are common for close friends. The hug and heart '
                           'emojis carry most of the warmth.'),
                          ('What can I send a friend who lives far away?',
                           'Sets with a plane, a globe or a phone, such as ✈️💌🫶 or 🌍📱💛, say you are thinking of them '
                           'across the distance.'),
-                         ('Can I use the same combo with my friends in a group chat?',
-                          'Yes. A shared set works like a small sign for the group. Pick something short so it is '
-                          'easy to type or paste.'),
+                         ('What aesthetic emoji combos work for best friend bios?',
+                          'Soft two- or three-emoji sets such as 🎀🩰🫶, 🦋🤍👯, 🦢🤍♾️ or 🫧🩷👯 fit neatly in '
+                          'Instagram and TikTok bios. Two best friends can paste the same combo at the end of their '
+                          'bio or next to each other’s handle.'),
                          ('What is a good emoji combo for a friend group?',
                           'Pick one short set that fits what the group does together, such as 🍿🎬👯 for movie '
                           'nights or 🙌🌟👯 for a squad. Paste it as the group name or at the end of plans so it '
