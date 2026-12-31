@@ -34,6 +34,13 @@ COVER_FILES = {
     'sorry-emoji-combos': 'sorry-emoji-combos-cover.webp',
     'congratulations-emoji-combos': 'congratulations-emoji-combos-cover.webp',
     'emoji-kitchen-google-docs': 'emoji-kitchen-google-docs-cover.webp',
+    'emoji-kitchen-telegram': 'emoji-kitchen-telegram-cover.webp',
+    'emoji-kitchen-snapchat': 'emoji-kitchen-snapchat-cover.webp',
+    'emoji-kitchen-tiktok': 'emoji-kitchen-tiktok-cover.webp',
+    'emoji-kitchen-messenger': 'emoji-kitchen-messenger-cover.webp',
+    'emoji-kitchen-slack': 'emoji-kitchen-slack-cover.webp',
+    'emoji-kitchen-gmail': 'emoji-kitchen-gmail-cover.webp',
+    'emoji-kitchen-microsoft-teams': 'emoji-kitchen-microsoft-teams-cover.webp',
 }
 
 # Native pixel size of the original artwork, used to keep aspect ratio.
@@ -53,6 +60,13 @@ COVER_SOURCE_SIZE = {
     'sorry-emoji-combos': (1672, 941),
     'congratulations-emoji-combos': (1672, 941),
     'emoji-kitchen-google-docs': (1672, 941),
+    'emoji-kitchen-telegram': (1672, 941),
+    'emoji-kitchen-snapchat': (1672, 941),
+    'emoji-kitchen-tiktok': (1672, 941),
+    'emoji-kitchen-messenger': (1672, 941),
+    'emoji-kitchen-slack': (1672, 941),
+    'emoji-kitchen-gmail': (1672, 941),
+    'emoji-kitchen-microsoft-teams': (1672, 941),
     'emoji-kitchen-iphone': (1536, 1024),
     'emoji-kitchen-whatsapp': (1536, 1024),
 }

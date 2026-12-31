@@ -5106,6 +5106,13 @@ FAQ_FIXTURE_COUNTS = {
     'sorry-emoji-combos.html': 6,
     'congratulations-emoji-combos.html': 6,
     'emoji-kitchen-google-docs.html': 9,
+    'emoji-kitchen-telegram.html': 6,
+    'emoji-kitchen-snapchat.html': 7,
+    'emoji-kitchen-tiktok.html': 6,
+    'emoji-kitchen-messenger.html': 6,
+    'emoji-kitchen-slack.html': 7,
+    'emoji-kitchen-gmail.html': 6,
+    'emoji-kitchen-microsoft-teams.html': 5,
 }
 
 # Legal footer language that must not appear in any extracted answer.
@@ -5490,7 +5497,7 @@ class CompressedBlogCoverTests(TestCase):
         from PIL import Image
         from io import BytesIO
 
-        self.assertEqual(len(COVER_FILES), 17)
+        self.assertEqual(len(COVER_FILES), 24)
         self.assertEqual(set(COVER_FILES), set(COVER_SOURCE_SIZE))
         for slug in COVER_FILES:
             path = fixture_cover_path(slug)
@@ -5555,7 +5562,7 @@ class CompressedBlogCoverTests(TestCase):
 
         first = io.StringIO()
         call_command('compress_blog_covers', '--apply', stdout=first)
-        self.assertIn('Updated 17', first.getvalue())
+        self.assertIn('Updated 24', first.getvalue())
         updated = {}
         for slug in COVER_FILES:
             post = BlogPost.objects.get(slug=slug)
@@ -7211,3 +7218,49 @@ class Batch2SeoSpecTests(PageTestCase):
         self.assertIn('Which aesthetic emojis work for Instagram highlight covers?', html)
         self.assertIn('href="/emoji-combos/bio/"', html)
 
+
+class BlogBatch2SeedTests(PageTestCase):
+    """2026-12-31: seed_blog_batch2 publishes seven platform blog posts idempotently."""
+
+    def _run(self, *args):
+        import io
+        out = io.StringIO()
+        call_command('seed_blog_batch2', *args, stdout=out)
+        return out.getvalue()
+
+    def test_dry_run_writes_nothing(self):
+        from .blog_seed_batch2 import BATCH2_SLUGS
+        out = self._run()
+        self.assertIn('Dry run only', out)
+        self.assertEqual(BlogPost.objects.filter(slug__in=BATCH2_SLUGS).count(), 0)
+
+    def test_apply_is_idempotent_and_renders_all_seven_posts(self):
+        from .blog_seed_batch2 import BATCH2_POSTS, BATCH2_SLUGS
+        with override_settings(MEDIA_ROOT=tempfile.mkdtemp()):
+            self._run('--apply')
+            self.assertEqual(BlogPost.objects.filter(slug__in=BATCH2_SLUGS).count(), 7)
+            before = {
+                p.slug: (p.updated_at, p.featured_image.name, p.og_image.name)
+                for p in BlogPost.objects.filter(slug__in=BATCH2_SLUGS)
+            }
+            out2 = self._run('--apply')
+            self.assertIn('created=0, updated=0, unchanged=7', out2)
+            for p in BlogPost.objects.filter(slug__in=BATCH2_SLUGS):
+                self.assertEqual((p.updated_at, p.featured_image.name, p.og_image.name), before[p.slug])
+
+            for spec in BATCH2_POSTS:
+                slug = spec['slug']
+                url = f'/blog/{slug}/'
+                resp = self.client.get(url)
+                self.assertEqual(resp.status_code, 200, slug)
+                html = resp.content.decode('utf-8')
+                page = self.parse(url)
+                self.assertEqual(len(page.h1), 1, slug)
+                self.assertEqual(page.canonical, f'https://emojikitchenhub.com{url}', slug)
+                self.assertIn('unofficial', html.lower(), slug)
+                self.assertIn('fan-made', html.lower(), slug)
+                self.assertLessEqual(len(spec['fields']['seo_title']), 70, slug)
+                self.assertLessEqual(len(spec['fields']['seo_description']), 160, slug)
+                ld_types = [b.get('@type') for b in _ld_blocks(html)]
+                self.assertIn('FAQPage', ld_types, slug)
+                self.assertIn(f'https://emojikitchenhub.com{url}', self.fetch('/sitemap.xml'))
