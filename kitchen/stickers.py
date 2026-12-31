@@ -33,7 +33,10 @@ ALLOWED_PREFIX = 'https://www.gstatic.com/android/keyboard/emojikitchen/'
 MAX_DOWNLOAD_BYTES = 3 * 1024 * 1024
 MAX_SOURCE_PIXELS = 4096 * 4096
 FETCH_TIMEOUT = (3, 6)         # connect, read (seconds)
-FORMATS = ('webp', 'png')
+CUSTOM_EMOJI_SIZE = 128        # square PNG for custom emoji uploads (Discord, Slack)
+CUSTOM_EMOJI_MARGIN = 4        # transparent space around the artwork
+MAX_CUSTOM_EMOJI_BYTES = 128 * 1024   # Slack's guidance; Discord allows 256 KB
+FORMATS = ('webp', 'png', 'emoji')
 
 
 class StickerError(Exception):
@@ -111,14 +114,41 @@ def build_sticker_image(source):
     return sticker
 
 
+def build_custom_emoji_image(source):
+    """RGBA 128 x 128 custom emoji: the trimmed mashup centred on a transparent square. No outline or shadow,
+    because they turn to mush at chat size."""
+    try:
+        opened = Image.open(io.BytesIO(source))
+        if opened.width * opened.height > MAX_SOURCE_PIXELS:
+            raise StickerError('source image is too large')
+        art = opened.convert('RGBA')
+    except StickerError:
+        raise
+    except Exception as exc:
+        raise StickerError(f'source is not a readable image: {exc}') from exc
+    box = art.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+    if box is None:
+        raise StickerError('source image is empty')
+    art = art.crop(box)
+    room = CUSTOM_EMOJI_SIZE - 2 * CUSTOM_EMOJI_MARGIN
+    scale = room / max(art.size)
+    art = art.resize((max(1, round(art.width * scale)), max(1, round(art.height * scale))), Image.LANCZOS)
+    canvas = Image.new('RGBA', (CUSTOM_EMOJI_SIZE, CUSTOM_EMOJI_SIZE), (0, 0, 0, 0))
+    canvas.alpha_composite(art, ((CUSTOM_EMOJI_SIZE - art.width) // 2, (CUSTOM_EMOJI_SIZE - art.height) // 2))
+    return canvas
+
+
 def encode(image, fmt):
     """File bytes for the sticker. WebP is squeezed under WhatsApp's 100 KB limit."""
     if fmt not in FORMATS:
         raise StickerError(f'unknown format {fmt!r}')
     out = io.BytesIO()
-    if fmt == 'png':
+    if fmt in ('png', 'emoji'):
         image.save(out, 'PNG', optimize=True)
-        return out.getvalue()
+        data = out.getvalue()
+        if fmt == 'emoji' and len(data) > MAX_CUSTOM_EMOJI_BYTES:
+            raise StickerError('custom emoji is larger than expected')
+        return data
     data = b''
     for quality in WEBP_QUALITIES:
         out = io.BytesIO()
@@ -132,4 +162,6 @@ def encode(image, fmt):
 @lru_cache(maxsize=128)
 def make_sticker(url, fmt):
     """Sticker file bytes for a mashup address. Cached, so a popular pair is only built once."""
-    return encode(build_sticker_image(fetch_source(url)), fmt)
+    source = fetch_source(url)
+    image = build_custom_emoji_image(source) if fmt == 'emoji' else build_sticker_image(source)
+    return encode(image, fmt)

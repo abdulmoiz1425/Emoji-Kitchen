@@ -71,6 +71,7 @@ EXPECTED_H2 = [
     'What Is an Emoji Keyboard on a PC?',
     'How to Open the Emoji Keyboard for PC',
     'What Is the Windows Emoji Keyboard Shortcut?',
+    'Emoji Shortcuts on Mac and Chromebook',
     'How to Type Emojis on a Windows PC',
     'Windows Emoji Panel vs. Online Emoji Keyboard',
     'Why Is My Emoji Keyboard Not Working?',
@@ -220,16 +221,16 @@ class EmojiKeyboardForPcPageTests(PageTestCase):
 
     def test_seo_basics(self):
         page = self.parse(PC)
-        self.assertEqual(_clean(page.title), 'Emoji Keyboard for PC - Windows Shortcuts and Help')
+        self.assertEqual(_clean(page.title), 'Windows Emoji Shortcut (Win + .): Emoji Keyboard for PC')
         self.assertEqual(
             page.meta['description'],
-            'Open the Windows emoji panel, search for a character, and learn how to troubleshoot '
-            'common emoji keyboard problems, including shortcuts for Windows PCs.',
+            'Press Windows + . (period) or Windows + ; to open the emoji keyboard on Windows 10 and 11. '
+            'Plus the Mac and Chromebook emoji shortcuts and quick fixes.',
         )
         self.assertEqual(urlparse(page.canonical).path, PC)
         self.assertEqual(urlparse(page.meta['og:url']).path, PC)
         self.assertNotIn('noindex', page.meta.get('robots') or '')
-        self.assertEqual([_clean(h) for h in page.h1], ['Emoji Keyboard for PC: Shortcuts & How to Use'])
+        self.assertEqual([_clean(h) for h in page.h1], ['Emoji Keyboard Shortcut for PC: Windows, Mac and Chromebook'])
 
     def test_headings_match_the_article(self):
         page = self.parse(PC)
@@ -239,15 +240,15 @@ class EmojiKeyboardForPcPageTests(PageTestCase):
     def test_tables_faqs_and_schema(self):
         html = self.fetch(PC)
         page = self.parse(PC)
-        self.assertEqual(page.tables, 2)
-        self.assertEqual(page.details, 8)
-        self.assertEqual(len(views.EMOJI_KEYBOARD_PC_FAQS), 8)
+        self.assertEqual(page.tables, 3)
+        self.assertEqual(page.details, 10)
+        self.assertEqual(len(views.EMOJI_KEYBOARD_PC_FAQS), 10)
         for faq in views.EMOJI_KEYBOARD_PC_FAQS:
             self.assertIn(faq['question'], html)
         schemas = [json.loads(block) for block in page.ld_json]
         faq_pages = [s for s in schemas if s.get('@type') == 'FAQPage']
         self.assertEqual(len(faq_pages), 1)
-        self.assertEqual(len(faq_pages[0]['mainEntity']), 8)
+        self.assertEqual(len(faq_pages[0]['mainEntity']), 10)
         self.assertNotIn('{{', html)
         self.assertNotIn('{%', html)
 
@@ -946,18 +947,19 @@ class HomePageContentTests(PageTestCase):
         self.assertIn('href="#kitchen"', card)
         self.assertIn('Try the 🎲 button', card)
 
-    def test_faqs_are_the_eleven_questions_from_the_brief(self):
+    def test_faqs_are_the_twelve_questions_from_the_brief(self):
         self.assertEqual([f['question'] for f in views.FAQS], [
             'What is Emoji Kitchen?', 'Is Emoji Kitchen Hub free?', 'Do I need to install an app?',
-            'Can I combine any two emojis?', 'Are the results real Unicode emojis?', 'Can I use the tool on my phone?',
+            'Can I combine any two emojis?', 'What are some popular Emoji Kitchen combinations?',
+            'Are the results real Unicode emojis?', 'Can I use the tool on my phone?',
             'Can I use Emoji Kitchen on iPhone?', 'Why is Emoji Kitchen not showing on my keyboard?',
             'Can I download my emoji mashup?', 'Can I save favourite combinations?',
             'Is Emoji Kitchen Hub operated by Google?'])
         html = self.home()
-        self.assertEqual(html.count('class="faq-item animate-up"'), 11)
+        self.assertEqual(html.count('class="faq-item animate-up"'), 12)
         ld = json.loads(re.search(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "FAQPage".*?)</script>', html).group(1))
-        self.assertEqual(len(ld['mainEntity']), 11)
-        self.assertEqual(sum(1 for e in ld['mainEntity'] if e.get('@type') == 'Question'), 11)
+        self.assertEqual(len(ld['mainEntity']), 12)
+        self.assertEqual(sum(1 for e in ld['mainEntity'] if e.get('@type') == 'Question'), 12)
         self.assertNotIn('Google Search mixer', html)
 
     def test_closing_call_to_action_follows_the_faqs(self):
@@ -1004,14 +1006,29 @@ class HomePageContentTests(PageTestCase):
         self.assertIn('Instagram', section)
         self.assertIn('custom Discord emoji', section)
 
-    def test_homepage_faq_json_ld_has_eleven_questions(self):
+    def test_searched_mashups_section_2026_12_07(self):
+        html = self.home()
+        self.assertIn('Popular Emoji Kitchen Mashups to Try', html)
+        self.assertIn('id="popular-mashups"', html)
+        self.assertIn('emoji1=', html)
+        self.assertGreater(html.index('id="popular-mashups"'), html.index('id="popular"'))
+        pairs = views.EMOJI_COMBOS['pairs']
+        def cp(emoji):
+            return '-'.join(hex(ord(ch))[2:].lower() for ch in emoji if ch != '️')
+        for first, second, _label in views.SEARCHED_MASHUPS:
+            key = ','.join(sorted([cp(first), cp(second)]))
+            self.assertIn(key, pairs, (first, second))
+        page = self.parse('/?emoji1=😍&emoji2=😇')
+        self.assertEqual(page.canonical, 'https://emojikitchenhub.com/')
+
+    def test_homepage_faq_json_ld_has_twelve_questions(self):
         html = self.home()
         ld = json.loads(re.search(
             r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "FAQPage".*?)</script>',
             html,
         ).group(1))
         questions = [e for e in ld['mainEntity'] if e.get('@type') == 'Question']
-        self.assertEqual(len(questions), 11)
+        self.assertEqual(len(questions), 12)
         names = [e['name'] for e in questions]
         for question in [
             'What is Emoji Kitchen?',
@@ -1080,7 +1097,7 @@ EDITOR_NOTES = [   # instructions to the editor in the document; they must never
 class MakerAndGeneratorContentTests(PageTestCase):
     MAKER_H2 = ['What Is an Emoji Maker?', 'How to Make Your Own Emoji', 'Choose Emoji Pairs That Express an Idea',
                 'Emoji Maker vs. Standard Emoji vs. AI Image Generator', 'Can You Make an Emoji From a Photo?',
-                'Can You Create a New Keyboard Emoji?', 'Copying and Sharing Your Custom Emoji', 'Troubleshooting',
+                'Can You Create a New Keyboard Emoji?', 'Copying and Sharing Your Custom Emoji', 'Make a Custom Emoji for Discord or Slack', 'Troubleshooting',
                 'Emoji Maker FAQs', 'Create Your Next Custom Emoji']
     GENERATOR_H2 = ['What Is an Emoji Generator?', 'How to Use the Emoji Generator', 'Get a Random Emoji Mashup',
                     'How to Choose Better Emoji Combinations', 'Emoji Generator vs. Emoji Keyboard',
@@ -1095,8 +1112,8 @@ class MakerAndGeneratorContentTests(PageTestCase):
         maker, generator = self.parse('/emoji-maker/'), self.parse('/emoji-generator/')
         self.assertEqual(_clean(maker.title), 'Free Emoji Maker: Create Your Own Custom Emoji')
         self.assertEqual(maker.meta['description'],
-                         'Make your own custom emoji sticker in this free emoji maker. '
-                         'Choose two emojis, preview the result, then copy or download it. No sign-up needed.')
+                         'Make your own custom emoji in this free emoji maker. '
+                         'Mix two emojis, then copy it, save a sticker, or get a 128 × 128 PNG for Discord or Slack.')
         self.assertEqual(_clean(generator.title), 'Free Emoji Generator: Instant Random Mashups')
         self.assertEqual(generator.meta['description'],
                          'Generate instant emoji mashups with this free emoji generator. '
@@ -1108,7 +1125,7 @@ class MakerAndGeneratorContentTests(PageTestCase):
             self.assertLessEqual(len(meta), 160)
             self.assertLessEqual(len(title), 60)
             self.assertEqual(len(title), 46 if path == '/emoji-maker/' else 44, path)
-            self.assertEqual(len(meta), 144 if path == '/emoji-maker/' else 153, path)
+            self.assertEqual(len(meta), 143 if path == '/emoji-maker/' else 153, path)
             self.assertEqual(page.meta['og:title'], title)
             self.assertEqual(page.meta['og:description'], meta)
             self.assertEqual(len(page.h1), 1)
@@ -1136,7 +1153,7 @@ class MakerAndGeneratorContentTests(PageTestCase):
         self.assertEqual(generator.count('<li><strong>'), 9)    # four steps + five idea groups
         self.assertEqual(maker.count('<li><strong>'), 4)    # the four numbered steps
         for h3 in ['Express a Feeling', 'Make a Playful Reaction', 'Create a Themed Sticker', 'Unsupported Combinations',
-                   'Loading Problems', 'Copying Failures', 'Download Problems']:
+                   'Loading Problems', 'Copying Failures', 'Download Problems', 'Custom Emoji Upload Rejected']:
             self.assertIn(f'<h3>{h3}</h3>', maker)
 
     def test_old_repetitive_sections_are_gone(self):
@@ -1148,11 +1165,12 @@ class MakerAndGeneratorContentTests(PageTestCase):
                     'How to Generate an Emoji Mix', 'How to Choose a Useful Pair', 'Emoji Mix Ideas to Try']:
             self.assertNotIn(old, generator)
 
-    def test_faqs_are_six_each_and_match_faqpage_json_ld(self):
+    def test_faqs_are_maker_seven_generator_six_and_match_faqpage_json_ld(self):
         maker_questions = [
             'What does an emoji maker do?', 'Can I make my own emoji for free?',
             'Can I customize facial features or upload a photo?', 'Does this emoji maker use AI?',
             "Why doesn't my emoji combination work?", 'How do I use my custom emoji in messages and apps?',
+            'How do I make a custom emoji for Discord or Slack?',
         ]
         generator_questions = [
             'Is this emoji generator free?', 'How do I generate a random emoji mashup?',
@@ -1168,11 +1186,12 @@ class MakerAndGeneratorContentTests(PageTestCase):
                          'No. You cannot change eyes, mouths, or other details, and you cannot upload a photograph. You only choose which two emojis to combine.')
         for path, questions in (('/emoji-maker/', maker_questions), ('/emoji-generator/', generator_questions)):
             html = self.fetch(path)
-            self.assertEqual(html.count('class="faq-item animate-up"'), 6, path)
+            expected = 7 if path == '/emoji-maker/' else 6
+            self.assertEqual(html.count('class="faq-item animate-up"'), expected, path)
             blocks = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage']
             self.assertEqual(len(blocks), 1, path)
             entities = [e for e in blocks[0]['mainEntity'] if e.get('@type') == 'Question']
-            self.assertEqual(len(entities), 6, path)
+            self.assertEqual(len(entities), expected, path)
             self.assertEqual([e['name'] for e in entities], questions)
             self.assertEqual([e['acceptedAnswer']['text'] for e in entities],
                              [answers[q] for q in questions])
@@ -1926,7 +1945,7 @@ class BlogUpdateCommandTests(BlogUpdateTestCase):
 
     def test_a_single_post_can_be_selected(self):
         self.run_command('--apply', '--post', 'emoji-kitchen-iphone')
-        self.assertEqual(self.post('emoji-kitchen-iphone').title, 'How to Use Emoji Kitchen on iPhone')
+        self.assertEqual(self.post('emoji-kitchen-iphone').title, 'How to Use Emoji Kitchen on iPhone (Safari, iMessage and WhatsApp)')
         self.assertEqual(self.post('emoji-kitchen-gboard').title, OLD_TITLES['emoji-kitchen-gboard'])
 
     def test_reading_time_is_recalculated(self):
@@ -2013,6 +2032,24 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
             self.assertIn(href, content)
         blocks = blog_updates.split_blocks(content)
         self.assertTrue(blog_updates.norm(blocks[0].text).startswith('emoji kitchen is built into gboard'))
+
+    def test_samsung_ctr_and_faq_refresh_spec_2026_12_26(self):
+        call_command('seed_combo_page_links', '--apply', stdout=io.StringIO())
+        self.run_command('--apply', '--post', 'emoji-kitchen-samsung')
+        out = self.run_command('--post', 'emoji-kitchen-samsung')
+        self.assertIn('everything is already up to date', out)
+        post = self.post('emoji-kitchen-samsung')
+        self.assertEqual(post.seo_title, 'Emoji Kitchen on Samsung: Get It on Galaxy With Gboard')
+        self.assertEqual(post.title, 'Emoji Kitchen on Samsung: How to Get & Use It on Galaxy')
+        self.assertLessEqual(len(post.seo_description), 150)
+        self.assertLessEqual(len(post.excerpt), 150)
+        self.assertIn("No—Samsung Keyboard does not include Google's Emoji Kitchen.", post.content)
+        self.assertIn('href="/blog/emoji-kitchen-iphone/"', post.content)
+        faq = [b for b in _ld_blocks(self.fetch('/blog/emoji-kitchen-samsung/')) if b.get('@type') == 'FAQPage'][0]
+        names = [e['name'] for e in faq['mainEntity']]
+        self.assertEqual(len(names), 11)
+        self.assertIn('How do I combine two emojis on a Samsung phone?', names)
+        self.assertIn('Does Samsung Keyboard have its own emoji combiner like Emoji Kitchen?', names)
 
     def test_samsung_snippet_spec_2026_11_23(self):
         content = self.post('emoji-kitchen-samsung').content
@@ -2131,7 +2168,7 @@ class BlogUpdateContentTests(BlogUpdateTestCase):
                 self.assertNotIn(note, text, f'{slug}: {note}')
         whatsapp = blog_updates.plain(self.post('emoji-kitchen-whatsapp').content)
         self.assertIn('WhatsApp does not create the mashup itself.', whatsapp)
-        self.assertIn('they are not the same product.', blog_updates.plain(self.post('emoji-kitchen-samsung').content))
+        self.assertIn("No—Samsung Keyboard does not include Google's Emoji Kitchen.", blog_updates.plain(self.post('emoji-kitchen-samsung').content))
 
     def test_samsung_replaces_the_first_two_paragraphs_and_the_unverified_dated_claim(self):
         text = blog_updates.plain(self.post('emoji-kitchen-samsung').content)
@@ -2599,7 +2636,13 @@ class NotWorkingBlogSeedTests(TestCase):
         call_command('seed_not_working_blog_post', '--apply', stdout=io.StringIO())
         self.assertEqual(BlogPost.objects.filter(slug=self.SLUG).count(), 1)
         post = BlogPost.objects.get(slug=self.SLUG)
-        self.assertEqual(post.title, 'Emoji Kitchen Not Working? 9 Fixes to Try')
+        self.assertEqual(post.title, 'Emoji Kitchen Not Working or Showing Up? 9 Fixes')
+        self.assertEqual(post.seo_title, 'Emoji Kitchen Not Working or Showing Up? 9 Fixes')
+        self.assertEqual(post.og_title, 'Emoji Kitchen Not Working or Showing Up? 9 Fixes')
+        self.assertNotIn('Gboard', post.title)
+        self.assertNotIn('Gboard', post.seo_title)
+        self.assertNotIn('Gboard', post.og_title)
+        self.assertLessEqual(len(post.seo_description), 150)
         self.assertEqual(post.status, BlogPost.STATUS_PUBLISHED)
         self.assertIn('unofficial, fan-made', post.content)
         self.assertIn('not run by Google', post.content)
@@ -5092,7 +5135,7 @@ FAQ_FIXTURE_COUNTS = {
     'emoji-kitchen-gboard.html': 9,
     'emoji-kitchen-google-messages.html': 6,
     'emoji-kitchen-instagram.html': 6,
-    'emoji-kitchen-iphone-rewrite.html': 6,
+    'emoji-kitchen-iphone-rewrite.html': 9,
     'emoji-kitchen-iphone.html': 9,
     'emoji-kitchen-not-working.html': 6,
     'emoji-kitchen-on-pc.html': 6,
@@ -6650,7 +6693,7 @@ class StickerEncodeTests(SimpleTestCase):
     def test_the_spec_numbers_are_what_whatsapp_asks_for(self):
         self.assertEqual(stickers.STICKER_SIZE, 512)
         self.assertEqual(stickers.MAX_WEBP_BYTES, 100 * 1024)
-        self.assertEqual(stickers.FORMATS, ('webp', 'png'))
+        self.assertEqual(stickers.FORMATS, ('webp', 'png', 'emoji'))
 
 
 class StickerFetchTests(SimpleTestCase):
@@ -6769,6 +6812,26 @@ class StickerEndpointTests(PageTestCase):
         self.assertEqual(self.get(emoji1='😂', emoji2='💀', format='PNG')['Content-Type'], 'image/png')
         self.assertEqual(self.get(emoji1='😂', emoji2='💀', format='webp')['Content-Type'], 'image/webp')
         self.assertEqual(self.get(emoji1='😂', emoji2='💀')['Content-Type'], 'image/webp')
+
+    def test_custom_emoji_format_is_a_128_png(self):
+        from . import stickers
+        for fmt in ('emoji', 'EMOJI'):
+            response = self.get(emoji1='😂', emoji2='💀', format=fmt)
+            self.assertEqual(response.status_code, 200, fmt)
+            self.assertEqual(response['Content-Type'], 'image/png')
+            self.assertEqual(response['Content-Disposition'], 'attachment; filename="custom-emoji-1f480-1f602.png"')
+            body = response.content
+            self.assertEqual(body[:8], b"\x89PNG\r\n\x1a\n")
+            image = _Image.open(_io.BytesIO(body))
+            self.assertEqual(image.size, (128, 128))
+            self.assertEqual(image.mode, 'RGBA')
+            self.assertEqual(image.getpixel((0, 0))[3], 0)
+            self.assertLessEqual(len(body), 128 * 1024)
+
+    def test_custom_emoji_button_is_only_on_the_maker(self):
+        self.assertIn('id="btn-download-emoji"', self.fetch('/emoji-maker/'))
+        for path in ('/', '/emoji-generator/'):
+            self.assertNotIn('id="btn-download-emoji"', self.fetch(path), path)
 
     def test_a_pair_without_a_mashup_is_a_404_and_nothing_is_fetched(self):
         for first, second in [('abc', 'def'), ('😂', 'x'), ('https://evil.example/a.png', '💀')]:

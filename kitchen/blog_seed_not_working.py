@@ -9,26 +9,26 @@ from pathlib import Path
 SLUG = 'emoji-kitchen-not-working'
 
 FIELDS = {
-    'title': 'Emoji Kitchen Not Working? 9 Fixes to Try',
+    'title': 'Emoji Kitchen Not Working or Showing Up? 9 Fixes',
     'excerpt': (
-        'Emoji Kitchen not showing up or not pasting? Try these simple fixes for Gboard, '
-        'Google Search, and the mixer on Android, iPhone, and desktop.'
+        'Emoji Kitchen not working or showing up in Gboard? Fix missing stickers, '
+        'paste errors & Google Search issues on Android, iPhone & PC, or mix online.'
     ),
-    'seo_title': 'Emoji Kitchen Not Working? 9 Fixes to Try',
+    'seo_title': 'Emoji Kitchen Not Working or Showing Up? 9 Fixes',
     'seo_description': (
-        'Emoji Kitchen not showing up or not pasting? Try these simple fixes for Gboard, '
-        'Google Search, and the mixer on Android, iPhone, and desktop.'
+        'Emoji Kitchen not working or showing up in Gboard? Fix missing stickers, '
+        'paste errors & Google Search issues on Android, iPhone & PC, or mix online.'
     ),
     'focus_keyword_title': 'emoji kitchen not working',
     'focus_keyword_description': 'emoji kitchen not working',
     'seo_keywords': (
-        'emoji kitchen not working, emoji kitchen not showing, gboard emoji kitchen not working, '
-        'emoji kitchen won\'t paste, emoji kitchen combination not available'
+        'emoji kitchen not working, emoji kitchen not showing up, gboard emoji kitchen not working, '
+        'emoji kitchen won\'t paste, bring emoji kitchen back gboard'
     ),
-    'og_title': 'Emoji Kitchen Not Working? 9 Fixes to Try',
+    'og_title': 'Emoji Kitchen Not Working or Showing Up? 9 Fixes',
     'og_description': (
-        'Nine simple fixes when Emoji Kitchen is not showing up, not pasting, or a pair is '
-        'unavailable. Unofficial fan-made troubleshooting guide.'
+        'Fix Emoji Kitchen not working or not showing up in Gboard, Google Search, '
+        'or your browser. 9 quick fixes for missing stickers and paste errors.'
     ),
     'canonical_url': 'https://emojikitchenhub.com/blog/emoji-kitchen-not-working/',
 }

@@ -859,7 +859,7 @@ async function fetchSticker(format) {
   const res = await fetch(`/api/sticker/?${params}`);
   if (!res.ok) throw new Error(`Sticker request failed (${res.status})`);
   const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/);
-  return { blob: await res.blob(), filename: match ? match[1] : `emoji-kitchen-sticker.${format}` };
+  return { blob: await res.blob(), filename: match ? match[1] : (format === 'emoji' ? 'custom-emoji.png' : `emoji-kitchen-sticker.${format}`) };
 }
 
 function saveBlob(blob, filename) {
@@ -902,7 +902,7 @@ async function downloadSticker(format) {
   try {
     const { blob, filename } = await fetchSticker(format);
     saveBlob(blob, filename);
-    window.showToast(format === 'png' ? 'Image saved as PNG!' : 'Image saved!', '⬇️');
+    window.showToast(format === 'emoji' ? 'Custom emoji saved (128 × 128 PNG)!' : format === 'png' ? 'Image saved as PNG!' : 'Image saved!', '⬇️');
     trackSticker('download', format);
   } catch (err) {
     console.error('Sticker download failed, saving the plain image:', err);
@@ -923,6 +923,15 @@ if (btnDownloadPng) {
   new MutationObserver(mirrorDisabled).observe(btnDownload, { attributes: true, attributeFilter: ['disabled'] });
   mirrorDisabled();
   btnDownloadPng.addEventListener('click', () => downloadSticker('png'));
+}
+
+const btnDownloadEmoji = document.getElementById('btn-download-emoji');
+if (btnDownloadEmoji) {
+  // Only on /emoji-maker/: a 128 × 128 PNG to upload as a custom emoji. Enabled only when there is a result.
+  const mirrorEmoji = () => { btnDownloadEmoji.disabled = btnDownload.disabled; };
+  new MutationObserver(mirrorEmoji).observe(btnDownload, { attributes: true, attributeFilter: ['disabled'] });
+  mirrorEmoji();
+  btnDownloadEmoji.addEventListener('click', () => downloadSticker('emoji'));
 }
 
 // Send: opens the phone's share menu with the sticker attached, so it can go to any app.

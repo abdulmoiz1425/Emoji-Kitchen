@@ -2,10 +2,10 @@
 {% load static %}
 
 {% block title %}Free Emoji Maker: Create Your Own Custom Emoji{% endblock %}
-{% block meta_description %}Make your own custom emoji sticker in this free emoji maker. Choose two emojis, preview the result, then copy or download it. No sign-up needed.{% endblock %}
+{% block meta_description %}Make your own custom emoji in this free emoji maker. Mix two emojis, then copy it, save a sticker, or get a 128 × 128 PNG for Discord or Slack.{% endblock %}
 
 {% block extra_head %}
-{% include "kitchen/_social_meta.html" with page_title="Free Emoji Maker: Create Your Own Custom Emoji" page_description="Make your own custom emoji sticker in this free emoji maker. Choose two emojis, preview the result, then copy or download it. No sign-up needed." %}
+{% include "kitchen/_social_meta.html" with page_title="Free Emoji Maker: Create Your Own Custom Emoji" page_description="Make your own custom emoji in this free emoji maker. Mix two emojis, then copy it, save a sticker, or get a 128 × 128 PNG for Discord or Slack." %}
 {% endblock %}
 
 {% block content %}
@@ -16,13 +16,13 @@
     <div class="section-head section-head--center animate-up">
       <span class="section-badge">🪄 Emoji Maker</span>
       <h1>Free Emoji Maker: Create Your Own Custom Emoji</h1>
-      <p>Want to create your own custom emoji instead of sending a plain keyboard symbol? This free emoji maker builds a sticker-style image from two emojis you choose yourself. Pick a face, animal, heart, food, or object, then add a second emoji to change the mood or meaning. When the pair is supported, preview, copy, or download the sticker in your browser, with no sign-up.</p>
+      <p>Want to create your own custom emoji instead of sending a plain keyboard symbol? This free emoji maker builds a sticker-style image from two emojis you choose yourself. Pick a face, animal, heart, food, or object, then add a second emoji to change the mood or meaning. When the pair is supported, preview, copy, or download the sticker in your browser, with no sign-up. Need it as a custom emoji? Download a small square PNG and upload it to Discord or Slack.</p>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════ EMOJI MIXER TOOL ══ -->
-{% include 'kitchen/_mixer.html' with mixer_badge="🛠️ The tool" mixer_title="Make Your Own Emoji" mixer_desc="Choose two emojis in the mixer to explore supported combinations." %}
+{% include 'kitchen/_mixer.html' with mixer_badge="🛠️ The tool" mixer_title="Make Your Own Emoji" mixer_desc="Choose two emojis, then copy the image, save a sticker, or download it as a custom emoji." mixer_custom_emoji=True %}
 
 <!-- ══════════════════════════════════════════════════════ ARTICLE BODY ══ -->
 <section class="section" style="padding-top:0">
@@ -74,6 +74,15 @@
       <h2>Copying and Sharing Your Custom Emoji</h2>
       <p>Copy places the image on your clipboard; Download saves it as a file. For the full steps, see <a href="/blog/how-to-save-download-emoji-kitchen-stickers/" style="text-decoration:underline;text-underline-offset:3px">how to save and download Emoji Kitchen stickers</a>. You can then add it to <a href="/blog/emoji-kitchen-instagram/" style="text-decoration:underline;text-underline-offset:3px">Instagram Stories, DMs, and posts</a>, use it as a <a href="/blog/emoji-kitchen-discord/" style="text-decoration:underline;text-underline-offset:3px">custom Discord emoji</a>, or send it from an <a href="/blog/emoji-kitchen-iphone/" style="text-decoration:underline;text-underline-offset:3px">iPhone</a> or a <a href="/blog/emoji-kitchen-on-pc/" style="text-decoration:underline;text-underline-offset:3px">PC</a>. If pasting fails, attach the downloaded file.</p>
 
+      <h2>Make a Custom Emoji for Discord or Slack</h2>
+      <p>Server and workspace emoji need a small square image, not a big sticker. After you mix a pair, choose <strong>Download as a custom emoji</strong>. You get a 128 × 128 PNG with a see-through background and no outline, trimmed so the artwork fills the square.</p>
+      <ol>
+        <li>Choose Download as a custom emoji under the result.</li>
+        <li>In Discord, open your server's emoji settings and upload the file. Discord accepts PNG files under 256 KB, and the emoji name needs at least two characters (letters, numbers or underscores).</li>
+        <li>In Slack, add it as a custom emoji for your workspace. Slack says square images under 128 KB with transparent backgrounds work best, which this file is.</li>
+      </ol>
+      <p>Only add emoji where you have permission to manage them. The artwork comes from Google's Emoji Kitchen designs; Emoji Kitchen Hub is an unofficial fan-made site and is not made by Google. More Discord tips are in our <a href="/blog/emoji-kitchen-discord/" style="text-decoration:underline;text-underline-offset:3px">Emoji Kitchen on Discord guide</a>.</p>
+
       <h2>Troubleshooting</h2>
       <h3>Unsupported Combinations</h3>
       <p>Only supported pairs produce a result. If you see "No combo found", change one emoji. Pairs in Explore Combinations are always supported.</p>
@@ -83,6 +92,8 @@
       <p>Some browsers and apps block image copying. Try another browser or use Download instead.</p>
       <h3>Download Problems</h3>
       <p>If a download does not start, allow downloads from this site and try again.</p>
+      <h3>Custom Emoji Upload Rejected</h3>
+      <p>Use the custom emoji download, not the 512 × 512 sticker. Check that the emoji name only uses letters, numbers or underscores.</p>
 
     </div>
   </div>

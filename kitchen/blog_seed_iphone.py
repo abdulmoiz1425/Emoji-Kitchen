@@ -10,19 +10,18 @@ from pathlib import Path
 SLUG = 'emoji-kitchen-iphone'
 
 FIELDS = {
-    'title': 'How to Use Emoji Kitchen on iPhone',
+    'title': 'How to Use Emoji Kitchen on iPhone (Safari, iMessage and WhatsApp)',
     'excerpt': (
-        'Make sticker-style Emoji Kitchen mashups on iPhone in Safari or Chrome. Learn the '
-        'browser workflow, how to copy or download results, and common fixes.'
+        'Use Emoji Kitchen on iPhone in Safari: mix two emojis, save the sticker to Photos, and send it in iMessage or WhatsApp. No app install needed.'
     ),
-    'seo_title': 'How to Use Emoji Kitchen on iPhone (Browser Guide)',
+    'seo_title': 'Emoji Kitchen on iPhone: How to Mix Emojis (No App Needed)',
     'seo_description': (
-        'Browser guide for sticker-style emoji mashups on iPhone: pick two emojis, preview, then copy or download. Steps, sharing tips, and fixes.'
+        'Use Emoji Kitchen on iPhone in Safari: mix two emojis, save the sticker to Photos, and send it in iMessage or WhatsApp. No app install needed.'
     ),
     'focus_keyword_title': 'emoji kitchen iphone',
     'focus_keyword_description': 'emoji kitchen iphone browser',
     'seo_keywords': 'emoji kitchen iphone, emoji mashup iphone, emoji stickers safari',
-    'og_title': 'How to Use Emoji Kitchen on iPhone',
+    'og_title': 'Emoji Kitchen on iPhone: How to Mix Emojis (No App Needed)',
     'og_description': (
         'Browser workflow for sticker-style mashups on iPhone: pick two emojis, preview, '
         'then copy or download. Unofficial fan-made guide.'

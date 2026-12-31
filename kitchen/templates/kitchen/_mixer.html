@@ -110,6 +110,10 @@
           </div>
           <p class="cook__dlnote">Saved as a 512 × 512 image with a see-through background and a white outline. It also works in WhatsApp and Telegram sticker apps. <strong>Copy image</strong> pastes it into a chat.
             <button type="button" class="linklike" id="btn-download-png" disabled>Need a PNG instead?</button></p>
+          {% if mixer_custom_emoji %}
+          <p class="cook__dlnote cook__dlnote--emoji">
+            <button type="button" class="linklike" id="btn-download-emoji" disabled>Download as a custom emoji (128 × 128 PNG for Discord or Slack)</button></p>
+          {% endif %}
         </div>
 
         <!-- RIGHT PICKER -->

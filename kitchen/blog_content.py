@@ -156,12 +156,12 @@ POST_UPDATES = {
     # ──────────────────────────────────────────────────────────────── Samsung
     'emoji-kitchen-samsung': {
         'fields': {
-            'title': 'How to Use Emoji Kitchen on Samsung Galaxy Phones',
-            'excerpt': 'Samsung Keyboard has no Emoji Kitchen. Switch to Gboard on your Galaxy, send mashup stickers, or '
-                       'use a browser mixer and keep Samsung Keyboard.',
-            'seo_title': 'Emoji Kitchen on Samsung: How to Get It on Galaxy Phones',
-            'seo_description': "Samsung Keyboard doesn't include Emoji Kitchen, but Gboard does. Here's how to switch on "
-                               'a Galaxy phone, send mashups, and fix missing suggestions.',
+            'title': 'Emoji Kitchen on Samsung: How to Get & Use It on Galaxy',
+            'excerpt': "No—Samsung Keyboard doesn't have Emoji Kitchen, but Galaxy phones get it free via Gboard or a "
+                       'browser mixer. Follow 5 quick steps to combine emojis.',
+            'seo_title': 'Emoji Kitchen on Samsung: Get It on Galaxy With Gboard',
+            'seo_description': "No—Samsung Keyboard doesn't have Emoji Kitchen, but Galaxy phones get it free via Gboard "
+                               'or a browser mixer. Follow 5 quick steps to combine emojis.',
         },
         'operations': [
             # spec 2026-11-23: lead=0 also drops the duplicate "Emoji Kitchen Samsung: ..." title line
@@ -180,11 +180,12 @@ POST_UPDATES = {
             ])),
             ('"Does Samsung Have Emoji Kitchen?" explanation', partial(bu.replace_under_heading,
                 heading='Does Samsung Have Emoji Kitchen?', first=0, count=2, new_blocks=[
-                p("Samsung Galaxy phones can use Google's Emoji Kitchen through supported Gboard experiences. Samsung "
-                  'Keyboard is a separate application with its own emoji and sticker features. Although some features may '
-                  'look similar, they are not the same product.'),
-                p("If you want Google's Emoji Kitchen, check the active keyboard and follow the current Gboard "
-                  'instructions for your device.'),
+                p("No—Samsung Keyboard does not include Google's Emoji Kitchen. Samsung's built-in keyboard has its own "
+                  "emoji tools (such as Emoji Pairs on supported One UI versions), which are separate from Google's "
+                  'mashup stickers.'),
+                p('You can still use Emoji Kitchen on any Samsung Galaxy phone in two ways: install Gboard from the '
+                  'Play Store and set it as your default keyboard, or combine emojis in Samsung Internet or Chrome '
+                  'with a browser mixer while keeping Samsung Keyboard.'),
             ])),
             ('unverified dated claim', partial(bu.replace_paragraph_containing,
                 heading='Does Samsung Have Emoji Kitchen?', needle='June 2026 Android update', new_block=p(
@@ -223,17 +224,36 @@ POST_UPDATES = {
                 new_block=bu.raw_p('<p>A browser mixer is the simplest alternative when you do not want to change keyboards. '
                                    'Our free <a href="/">Emoji Kitchen online mixer</a> runs in Samsung Internet or Chrome, '
                                    'so Samsung Keyboard can stay as your everyday keyboard.</p>'))),
+            # 2026-12-26 CTR & query refresh: combine-emoji and Samsung Keyboard Emoji Pairs FAQs
+            ('combine-emoji and Samsung Keyboard FAQs', partial(bu.insert_before_heading,
+                heading='Can I use Emoji Kitchen in WhatsApp on Samsung?', level='h3', new_blocks=[
+                bu.h3('How do I combine two emojis on a Samsung phone?'),
+                p('Switch your default keyboard to Gboard in Settings > General management > Keyboard list and default, '
+                  'then open any chat app, tap the emoji icon, and tap two emojis to see mashup stickers above the '
+                  'keyboard. If you want to keep Samsung Keyboard, open the browser mixer on this site, pick two '
+                  'emojis, and copy or save the sticker.'),
+                bu.h3('Does Samsung Keyboard have its own emoji combiner like Emoji Kitchen?'),
+                p("Samsung Keyboard does not have Google's Emoji Kitchen, though supported One UI versions include "
+                  "Samsung's own Emoji Pairs feature for combining select emojis. For Google's full mashup sticker set "
+                  'while typing, use Gboard instead.'),
+            ])),
+            # 2026-12-07 iPhone refresh: inbound link from the Samsung post
+            ('iPhone guide link', partial(bu.insert_before_heading,
+                heading='Why Is Emoji Kitchen Not Working on Samsung?', level='h2', new_blocks=[
+                bu.raw_p('<p>On an iPhone instead? The same browser mixer works in Safari. See '
+                         '<a href="/blog/emoji-kitchen-iphone/">Emoji Kitchen on iPhone</a>.</p>'),
+            ])),
         ],
     },
     # ───────────────────────────────────────────────────────────────── iPhone
     'emoji-kitchen-iphone': {
         'fields': {
-            'title': 'How to Use Emoji Kitchen on iPhone',
-            'excerpt': 'Learn how to explore Emoji Kitchen mashups on iPhone in a browser, check results, save images '
-                       'where supported, and share them in compatible apps.',
-            'seo_title': 'How to Use Emoji Kitchen on iPhone',
-            'seo_description': 'Learn how to explore supported emoji mashups on iPhone in a browser, '
-                               'then how to save or share the result where supported.',
+            # 2026-12-07 iPhone refresh is applied by seed_iphone_blog_post. These fields match that
+            # refresh so a later update_blog_posts run does not restore the old title.
+            'title': 'How to Use Emoji Kitchen on iPhone (Safari, iMessage and WhatsApp)',
+            'excerpt': 'Use Emoji Kitchen on iPhone in Safari: mix two emojis, save the sticker to Photos, and send it in iMessage or WhatsApp. No app install needed.',
+            'seo_title': 'Emoji Kitchen on iPhone: How to Mix Emojis (No App Needed)',
+            'seo_description': 'Use Emoji Kitchen on iPhone in Safari: mix two emojis, save the sticker to Photos, and send it in iMessage or WhatsApp. No app install needed.',
         },
         'operations': [
             ('introduction and quick answer', partial(bu.replace_intro, lead=0, new_blocks=[

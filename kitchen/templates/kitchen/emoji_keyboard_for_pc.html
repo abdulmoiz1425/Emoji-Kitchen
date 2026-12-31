@@ -1,11 +1,11 @@
 {% extends "kitchen/base.html" %}
 {% load static %}
 
-{% block title %}Emoji Keyboard for PC - Windows Shortcuts and Help{% endblock %}
-{% block meta_description %}Open the Windows emoji panel, search for a character, and learn how to troubleshoot common emoji keyboard problems, including shortcuts for Windows PCs.{% endblock %}
+{% block title %}Windows Emoji Shortcut (Win + .): Emoji Keyboard for PC{% endblock %}
+{% block meta_description %}Press Windows + . (period) or Windows + ; to open the emoji keyboard on Windows 10 and 11. Plus the Mac and Chromebook emoji shortcuts and quick fixes.{% endblock %}
 
 {% block extra_head %}
-{% include "kitchen/_social_meta.html" with page_title="Emoji Keyboard for PC - Windows Shortcuts and Help" page_description="Open the Windows emoji panel, search for a character, and learn how to troubleshoot common emoji keyboard problems, including shortcuts for Windows PCs." %}
+{% include "kitchen/_social_meta.html" with page_title="Windows Emoji Shortcut (Win + .): Emoji Keyboard for PC" page_description="Press Windows + . (period) or Windows + ; to open the emoji keyboard on Windows 10 and 11. Plus the Mac and Chromebook emoji shortcuts and quick fixes." %}
 <style>
 /* ── hero ── */
 .ek-hero{background:linear-gradient(135deg,#eef2ff 0%,#f0f4ff 50%,#e8f4fd 100%);padding:56px 0 40px;text-align:center}
@@ -56,10 +56,10 @@
 <!-- HERO -->
 <section class="ek-hero">
   <div class="container">
-    <h1>Emoji Keyboard for PC: Shortcuts &amp; How to Use</h1>
-    <p>Have you ever needed an emoji on your computer and could not find it quickly? Windows already includes an emoji panel, but the shortcut is easy to miss.</p>
+    <h1>Emoji Keyboard Shortcut for PC: Windows, Mac and Chromebook</h1>
+    <p>Every Windows 10 and 11 PC has a built-in emoji keyboard, but the shortcut is easy to miss. Here is how to open it, plus the matching shortcuts for Mac and Chromebook.</p>
     <div class="ek-quickbox">
-      <strong>Quick answer:</strong> The emoji keyboard for pc is simple to use once you know the right keys. Click inside a text field, then press <kbd>Windows + .</kbd> (period). The emoji panel opens, where you can browse or search for an emoji. Microsoft also lists <kbd>Windows + ;</kbd> (semicolon) as an alternative shortcut.
+      <strong>Quick answer:</strong> On Windows, click inside a text field and press <kbd>Windows + .</kbd> (period). The emoji panel opens, and you can type a word to search. <kbd>Windows + ;</kbd> (semicolon) opens the same panel. On a Mac, press <kbd>Fn/Globe + E</kbd>. On a Chromebook, press <kbd>Search + Shift + Space</kbd>.
     </div>
   </div>
 </section>
@@ -97,8 +97,22 @@
 </div>
 <p>The first two shortcuts come directly from Microsoft's Windows keyboard documentation. After opening the panel, you can select an emoji with the mouse or search by typing.</p>
 
+<h2>Emoji Shortcuts on Mac and Chromebook</h2>
+<p>Not on Windows? Macs and Chromebooks have their own built-in emoji pickers, and each opens with one shortcut while you are typing.</p>
+<div class="ek-table-wrap">
+  <table class="ek-table">
+    <thead><tr><th>Computer</th><th>Shortcut</th><th>What opens</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10 or 11</td><td><kbd>Windows + .</kbd> or <kbd>Windows + ;</kbd></td><td>Emoji panel</td></tr>
+      <tr><td>Mac</td><td><kbd>Fn/Globe + E</kbd>, or Edit &gt; Emoji &amp; Symbols</td><td>Character Viewer</td></tr>
+      <tr><td>Chromebook</td><td><kbd>Search + Shift + Space</kbd>, or right-click a text field and select Emoji</td><td>Emoji picker</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>On a Chromebook with a Windows-style keyboard, the Windows key works as the Search key, so <kbd>Windows + Shift + Space</kbd> does the same job. Want Emoji Kitchen mashups on a computer instead of standard emojis? See <a href="/blog/emoji-kitchen-on-pc/" style="color:var(--accent-dk);text-decoration:none">how to use Emoji Kitchen on PC, Mac, and Chromebook</a>.</p>
+
 <h2>How to Type Emojis on a Windows PC</h2>
-<p>For many users, the emoji keyboard for pc is easiest when they are already typing in an app. Put the cursor where the emoji should go, open the panel, and choose the character.</p>
+<p>The panel is easiest to use when you are already typing in an app. Put the cursor where the emoji should go, open the panel, and choose the character. The same panel also has a Symbols section: press <kbd>Windows + .</kbd>, then select Symbols.</p>
 <p>Search for words such as heart, laughing, fire, or party. Windows filters available results as you type. Microsoft also documents keyboard navigation with Tab, arrow keys, and Enter.</p>
 <p>For browser-based copy and paste, you can use an online <a href="{% url 'emoji_keyboard' %}" style="color:var(--accent-dk);text-decoration:none">emoji keyboard</a> instead. Emoji Kitchen Hub lets you search, browse categories, select multiple emojis, and copy the selection without installing an app.</p>
 

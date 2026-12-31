@@ -78,6 +78,10 @@ FAQS = [
         'answer': 'No. Only supported pairs produce a result, and the tool combines two emojis at a time. If a combination is not available, try changing one of the emojis.',
     },
     {
+        'question': 'What are some popular Emoji Kitchen combinations?',
+        'answer': 'Pairs people often try include 😍 + 😇, 😳 + 😳, 🦩 + 🌸, 🥰 + 🐻 and 🐍 + 🐍. Not every pair is supported, so pick two emojis in the mixer and it will tell you whether a result exists. For more ideas, see the how to use Emoji Kitchen guide.',
+    },
+    {
         'question': 'Are the results real Unicode emojis?',
         'answer': 'No. The results are sticker-style images, not new Unicode characters. For standard emoji characters that you can type as text, use the online emoji keyboard.',
     },
@@ -163,6 +167,31 @@ CREATE_STEPS = [
         'description': 'Check the generated image. If the result looks right, copy or download it using the available controls.',
     },
 ]
+
+SEARCHED_MASHUPS = [
+    ('😍', '😇', 'Heart eyes + angel'),
+    ('😍', '🍕', 'Heart eyes + pizza'),
+    ('😳', '😳', 'Flushed + flushed'),
+    ('😳', '🥺', 'Flushed + pleading'),
+    ('😳', '😭', 'Flushed + crying'),
+    ('🦩', '🦩', 'Flamingo + flamingo'),
+    ('🦩', '🌸', 'Flamingo + blossom'),
+    ('🦩', '💖', 'Flamingo + sparkling heart'),
+    ('🐍', '🐍', 'Snake + snake'),
+    ('🥰', '🥰', 'Smiling hearts + smiling hearts'),
+    ('🥰', '🐻', 'Smiling hearts + bear'),
+    ('🍳', '🍞', 'Frying pan + bread'),
+]
+SEARCHED_MASHUP_LINKS = [
+    {
+        'emoji1': a,
+        'emoji2': b,
+        'label': label,
+        'url': '/?' + urlencode({'emoji1': a, 'emoji2': b}) + '#kitchen',
+    }
+    for a, b, label in SEARCHED_MASHUPS
+]
+
 
 POPULAR_COMBOS = [
     {
@@ -326,6 +355,10 @@ EMOJI_MAKER_FAQS = [
         'question': 'How do I use my custom emoji in messages and apps?',
         'answer': 'Copy the image and paste it into an app that accepts images, or download the file and attach it. Steps differ by app; the Instagram, Discord, iPhone, and PC guides on this site walk through common cases.',
     },
+    {
+        'question': 'How do I make a custom emoji for Discord or Slack?',
+        'answer': 'Mix a supported pair, then choose Download as a custom emoji. You get a 128 × 128 PNG with a see-through background, under Discord\'s 256 KB limit and Slack\'s 128 KB guidance. Upload it in your server or workspace emoji settings.',
+    },
 ]
 
 
@@ -431,12 +464,20 @@ EMOJI_KEYBOARD_FAQS = [
 
 EMOJI_KEYBOARD_PC_FAQS = [
     {
-        'question': 'How do I open the emoji keyboard for PC?',
+        'question': 'How do I open the emoji keyboard on a PC?',
         'answer': 'Click inside a text field and press Windows + . (period). You can also press Windows + ; (semicolon) to open the Windows emoji panel.',
     },
     {
         'question': 'What is the shortcut for emojis on Windows?',
         'answer': 'Use Windows + . as the main shortcut. Microsoft also lists Windows + ; as an alternative shortcut for the emoji panel.',
+    },
+    {
+        'question': 'What is the emoji shortcut on a Mac?',
+        'answer': 'Press Fn/Globe + E while typing to open the Character Viewer, or choose Edit > Emoji & Symbols from the menu bar. Then search or click an emoji to add it.',
+    },
+    {
+        'question': 'What is the emoji shortcut on a Chromebook?',
+        'answer': 'Press Search + Shift + Space, or right-click a text field and select Emoji. On a Windows-style keyboard, the Windows key works as the Search key.',
     },
     {
         'question': 'How do I type emojis on a computer?',
@@ -739,6 +780,7 @@ def home(request):
         'features': FEATURES,
         'create_steps': CREATE_STEPS,
         'popular_combos': POPULAR_COMBOS,
+        'searched_mashups': SEARCHED_MASHUP_LINKS,
         'how_to_web': HOW_TO_WEB,
         'comparison_rows': COMPARISON_ROWS,
         'faq_json_ld': faq_json_ld,
@@ -1332,7 +1374,10 @@ def get_combo(request):
 
 
 def get_sticker(request):
-    """Download a supported mashup as a sticker: 512 x 512, transparent, white outline (WebP by default)."""
+    """Download a supported mashup as a sticker: 512 x 512, transparent, white outline (WebP by default).
+
+    format=emoji returns a 128 x 128 transparent PNG for custom emoji uploads.
+    """
     if request.method != 'GET':
         return JsonResponse({'error': 'GET only'}, status=405)
     emoji1 = request.GET.get('emoji1', '').strip()
@@ -1344,7 +1389,7 @@ def get_sticker(request):
     if len(emoji1) > 32 or len(emoji2) > 32:
         return JsonResponse({'error': 'Invalid emoji characters'}, status=400)
     if fmt not in stickers.FORMATS:
-        return JsonResponse({'error': 'format must be webp or png'}, status=400)
+        return JsonResponse({'error': 'format must be webp, png or emoji'}, status=400)
 
     url = combo_image_url(emoji1, emoji2)
     if not url:
@@ -1357,8 +1402,12 @@ def get_sticker(request):
         return JsonResponse({'error': 'Could not make the sticker. Please try again.'}, status=502)
 
     first, second = sorted([_emoji_to_codepoints(emoji1), _emoji_to_codepoints(emoji2)])
-    response = HttpResponse(data, content_type=f'image/{fmt}')
-    response['Content-Disposition'] = f'attachment; filename="emoji-kitchen-sticker-{first}-{second}.{fmt}"'
+    if fmt == 'emoji':
+        response = HttpResponse(data, content_type='image/png')
+        response['Content-Disposition'] = f'attachment; filename="custom-emoji-{first}-{second}.png"'
+    else:
+        response = HttpResponse(data, content_type=f'image/{fmt}')
+        response['Content-Disposition'] = f'attachment; filename="emoji-kitchen-sticker-{first}-{second}.{fmt}"'
     response['Cache-Control'] = 'public, max-age=86400'
     return response
 
